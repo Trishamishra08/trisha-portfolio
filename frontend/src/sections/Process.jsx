@@ -35,7 +35,7 @@ export default function Process({ section, num, site }) {
                 data-cursor
                 className="relative flex h-[42vh] min-h-[270px] w-[min(78vw,34rem)] shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] border border-ink/15 bg-white/60 p-8 backdrop-blur-sm md:p-10"
               >
-                <span className="font-serif text-8xl text-brand italic md:text-9xl">{String(i + 1).padStart(2, '0')}</span>
+                <span className="font-serif text-7xl text-brand italic md:text-8xl">{String(i + 1).padStart(2, '0')}</span>
                 <div>
                   <h3 className="font-display text-2xl font-extrabold md:text-3xl">{s.title}</h3>
                   <p className="mt-3 max-w-md leading-relaxed text-mute">{s.body}</p>

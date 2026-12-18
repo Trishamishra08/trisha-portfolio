@@ -43,7 +43,7 @@ export default function About({ section, num, site }) {
 
       {/* always mounted: useScroll needs its target ref even when the statement is empty */}
       <div ref={ref} className="max-w-5xl">
-        <p className="font-display text-3xl leading-[1.2] font-semibold md:text-5xl">
+        <p className="font-display text-2xl leading-[1.3] font-semibold md:text-4xl">
           {words.map((w, i) => (
             <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
               {w}
@@ -74,7 +74,7 @@ export default function About({ section, num, site }) {
         <div className="mt-24 grid grid-cols-2 border-y border-ink/15 md:grid-cols-4">
           {site.stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08} y={30} className={`px-2 py-10 md:px-8 ${i ? 'md:border-l md:border-ink/15' : ''}`}>
-              <div className="font-serif text-6xl text-brand md:text-8xl">
+              <div className="font-serif text-5xl text-brand md:text-7xl">
                 <Counter to={s.value} suffix={s.suffix} />
               </div>
               <div className="mt-3 text-sm font-medium text-mute">{s.label}</div>

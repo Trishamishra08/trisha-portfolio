@@ -28,7 +28,7 @@
         "presentedBy": "Presented by",
         "skipLabel": "Scroll to begin"
       },
-      "images": { "portrait": null, "banner": null }
+      "images": { "portrait": { "id": "bundled-portrait", "url": "/images/trisha-portrait.jpg", "width": 1000, "height": 1000, "alt": "Portrait of Trisha Mishra", "lqip": null }, "banner": null }
     },
     {
       "key": "hero", "enabled": true, "navLabel": "", "label": "", "title": "",
@@ -50,7 +50,7 @@
           "I care about the parts that keep a shop running: money that adds up, orders that reach the customer and pages that search engines can read."
         ]
       },
-      "images": { "portrait": null, "banner": null }
+      "images": { "portrait": { "id": "bundled-portrait", "url": "/images/trisha-portrait.jpg", "width": 1000, "height": 1000, "alt": "Portrait of Trisha Mishra", "lqip": null }, "banner": null }
     },
     {
       "key": "services", "enabled": true, "navLabel": "Expertise", "label": "Expertise", "title": "What I _build & _solve",

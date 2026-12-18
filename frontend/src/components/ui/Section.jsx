@@ -6,7 +6,7 @@ export default function Section({ id, variant = 'light', bleed = false, children
   const dark = variant === 'dark'
   return (
     <section id={id} className={`relative ${dark ? 'z-10 -mt-10 overflow-hidden rounded-t-[2.5rem] bg-ink text-cream md:-mt-16 md:rounded-t-[4rem]' : ''}`}>
-      {bleed ? children : <div className="mx-auto max-w-[1400px] px-6 py-28 md:px-12 md:py-40">{children}</div>}
+      {bleed ? children : <div className="mx-auto max-w-[1280px] px-6 py-24 md:px-12 md:py-32">{children}</div>}
     </section>
   )
 }

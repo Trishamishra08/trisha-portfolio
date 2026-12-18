@@ -66,7 +66,7 @@ export default function Contact({ section, num, site }) {
           <span className="text-xs font-semibold tracking-[0.3em] text-cream/60 uppercase">{section.label}</span>
         </div>
 
-        <h2 className="mt-10 font-display text-[10.5vw] leading-[0.95] font-black tracking-tight uppercase md:text-[7.5vw]">
+        <h2 className="mt-10 font-display text-[9vw] leading-[0.95] font-black tracking-tight uppercase md:text-[5.5vw]">
           <SplitWords text={headingTop} stagger={0.1} />
           <br />
           <SplitWords text={headingBottom} delay={0.2} stagger={0.1} />
@@ -114,7 +114,7 @@ export default function Contact({ section, num, site }) {
         <div aria-hidden className="mt-28 overflow-hidden select-none">
           <motion.div
             style={{ y: markY }}
-            className="text-gold text-center font-display text-[17vw] leading-[0.85] font-black tracking-tight whitespace-nowrap uppercase md:text-[14vw]"
+            className="text-gold text-center font-display text-[15vw] leading-[0.85] font-black tracking-tight whitespace-nowrap uppercase md:text-[11vw]"
           >
             {settings.firstName}
           </motion.div>

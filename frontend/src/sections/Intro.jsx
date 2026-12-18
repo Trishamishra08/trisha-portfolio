@@ -52,7 +52,7 @@ export default function Intro({ section, site }) {
         <motion.h1
           style={{ scale: wordScale, opacity: wordOpacity }}
           aria-label={word}
-          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center font-display text-[10vw] leading-none tracking-tight select-none mix-blend-multiply"
+          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center font-display text-[8.5vw] leading-none tracking-tight select-none mix-blend-multiply"
         >
           <span aria-hidden>
             {word.split('').map((c, i) => (

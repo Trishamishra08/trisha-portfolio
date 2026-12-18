@@ -79,7 +79,7 @@ function Scene({ p, i, n, progress }) {
             <span className="font-serif text-5xl italic opacity-70 md:text-7xl">{String(i + 1).padStart(2, '0')}</span>
             <span className="text-[11px] font-semibold tracking-[0.25em] uppercase opacity-70">{p.kind}</span>
           </div>
-          <h3 className="mt-2 font-display text-4xl leading-none font-black tracking-tight md:text-6xl">{p.name}</h3>
+          <h3 className="mt-2 font-display text-3xl leading-none font-black tracking-tight md:text-5xl">{p.name}</h3>
           <p className="mt-3 text-sm leading-relaxed opacity-80 md:text-base">{p.summary}</p>
           <ul className="mt-4 hidden text-sm md:block">
             {p.highlights.slice(0, 3).map((h) => (

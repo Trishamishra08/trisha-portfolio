@@ -26,7 +26,7 @@ export default function Experience({ section, num, site }) {
           >
             <span className="absolute top-2 -left-[7px] h-3.5 w-3.5 rounded-full border-2 border-brand bg-base" />
             <div className="font-serif text-2xl text-brand italic">{t.when}</div>
-            <h3 className="mt-2 font-display text-4xl font-extrabold md:text-5xl">{t.title}</h3>
+            <h3 className="mt-2 font-display text-2xl font-extrabold md:text-4xl">{t.title}</h3>
             <div className="mt-1 font-medium text-ink/70">{t.sub}</div>
             <p className="mt-3 max-w-xl leading-relaxed text-mute">{t.body}</p>
           </motion.div>

@@ -55,7 +55,7 @@ export function SectionHead({ num, label, title, dark = false }) {
         <span className={`text-xs font-semibold tracking-[0.3em] uppercase ${dark ? 'text-cream/60' : 'text-mute'}`}>{label}</span>
       </div>
       <h2
-        className={`mt-10 max-w-5xl font-display text-[7.4vw] leading-[1.05] font-bold tracking-tight uppercase md:text-6xl lg:text-7xl ${dark ? 'text-cream' : ''}`}
+        className={`mt-10 max-w-5xl font-display text-[6.6vw] leading-[1.08] font-bold tracking-tight uppercase md:text-5xl lg:text-6xl ${dark ? 'text-cream' : ''}`}
       >
         <SplitWords text={title} />
       </h2>

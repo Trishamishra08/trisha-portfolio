@@ -66,7 +66,7 @@ export default function Hero({ section, site, ready: loaded }) {
       />
       <motion.div
         style={{ y: yShape, scale: pushIn }}
-        className="absolute top-[14%] right-[-18%] z-[1] h-[22rem] w-[22rem] sm:right-[-6%] md:right-[2%] md:h-[34rem] md:w-[34rem] lg:h-[40rem] lg:w-[40rem]"
+        className="absolute top-[14%] right-[-18%] z-[1] opacity-30 md:opacity-100 h-[22rem] w-[22rem] sm:right-[-6%] md:right-[2%] md:h-[34rem] md:w-[34rem] lg:h-[40rem] lg:w-[40rem]"
       >
         {banner ? (
           <Media media={banner} sizes="(min-width: 1024px) 40rem, (min-width: 768px) 34rem, 22rem" className="h-full w-full rounded-[3rem] object-cover" />
@@ -95,7 +95,7 @@ export default function Hero({ section, site, ready: loaded }) {
           </motion.p>
         )}
 
-        <h1 className="font-display text-[14vw] leading-[0.95] font-black tracking-tight uppercase sm:text-[12vw] lg:text-[10vw]">
+        <h1 className="font-display text-[12vw] leading-[0.95] font-black tracking-tight uppercase sm:text-[9.5vw] lg:text-[7.5vw]">
           <Line ready={ready} delay={0.15}>
             {settings.firstName}
           </Line>
@@ -104,12 +104,12 @@ export default function Hero({ section, site, ready: loaded }) {
           </Line>
         </h1>
 
-        <div className="mt-12 grid items-end gap-8 md:grid-cols-[1.2fr_1fr]">
+        <div className="mt-10 flex max-w-xl flex-col gap-8">
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.7, duration: 0.9, ease }}
-            className="max-w-xl text-lg leading-relaxed text-mute md:text-xl"
+            className="max-w-xl text-base leading-relaxed text-mute md:text-lg"
           >
             <span className="font-semibold text-ink">
               {settings.role} ({settings.stack}).
@@ -120,7 +120,7 @@ export default function Hero({ section, site, ready: loaded }) {
             initial={{ opacity: 0, y: 30 }}
             animate={ready ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.85, duration: 0.9, ease }}
-            className="flex flex-wrap gap-4 md:justify-end"
+            className="flex flex-wrap gap-4"
           >
             {hasWork && ctaPrimary && (
               <button onClick={() => scrollToId('work')} className="group rounded-full bg-ink px-8 py-4 font-semibold text-cream transition hover:bg-brand">

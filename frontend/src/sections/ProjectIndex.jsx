@@ -20,7 +20,7 @@ export default function ProjectIndex({ section, site }) {
           >
             <span className="absolute inset-0 origin-left scale-x-0 bg-white/80 transition-transform duration-500 ease-out group-hover:scale-x-100" />
             <span className="relative font-serif text-2xl text-brand italic">{String(i + 1).padStart(2, '0')}</span>
-            <h3 className="relative font-display text-3xl font-extrabold transition-transform duration-500 group-hover:translate-x-3 md:text-5xl">{p.name}</h3>
+            <h3 className="relative font-display text-2xl font-extrabold transition-transform duration-500 group-hover:translate-x-3 md:text-4xl">{p.name}</h3>
             <p className="relative col-span-2 text-mute md:col-span-1">{p.kind}</p>
             <span className="relative hidden text-sm font-semibold md:block">{p.period} ↗</span>
           </motion.div>

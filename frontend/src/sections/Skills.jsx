@@ -44,7 +44,7 @@ export default function Skills({ section, num, site }) {
       </div>
 
       <div className="relative overflow-hidden pb-28">
-        <div className="flex w-max animate-marquee gap-10 font-display text-7xl font-black md:text-9xl" style={{ animationDuration: '45s' }}>
+        <div className="flex w-max animate-marquee gap-10 font-display text-5xl font-black md:text-7xl" style={{ animationDuration: '45s' }}>
           {[...marquee, ...marquee].map((m, i) => (
             <span key={i} className={`whitespace-nowrap ${i % 2 ? 'font-serif font-normal text-brand-light italic' : 'text-stroke-cream'}`}>
               {m}

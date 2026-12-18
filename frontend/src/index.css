@@ -39,7 +39,8 @@
 }
 .bg-gold-sheen { background: linear-gradient(120deg, #8a5d17, #c9973f 35%, #f3d896 50%, #c9973f 65%, #8a5d17); }
 
-html { scroll-behavior: auto; }
+/* 15px base (from the browser's 16px) tightens every rem-based size and spacing; % keeps the visitor's own font setting */
+html { scroll-behavior: auto; font-size: 93.75%; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
