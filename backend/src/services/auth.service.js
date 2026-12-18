@@ -76,6 +76,6 @@ export async function upsertAdmin(email, password) {
   return Admin.findOneAndUpdate(
     { email: email.toLowerCase() },
     { $set: { passwordHash, failedAttempts: 0, lockUntil: null }, $inc: { tokenVersion: 1 } },
-    { upsert: true, new: true },
+    { upsert: true, returnDocument: 'after' },
   )
 }

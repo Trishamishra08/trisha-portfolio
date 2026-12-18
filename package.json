@@ -5,7 +5,8 @@
   "workspaces": [
     "shared",
     "backend",
-    "frontend"
+    "frontend",
+    "admin"
   ],
   "scripts": {
     "dev:frontend": "npm run dev -w frontend",

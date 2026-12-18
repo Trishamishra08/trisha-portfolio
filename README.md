@@ -4,13 +4,14 @@ A React portfolio whose every word and image can be edited from an admin panel, 
 
 ```
 portfolio/
-├─ frontend/   Public site: Vite + React 19 + TypeScript + Tailwind + Framer Motion
+├─ frontend/   Public site: Vite + React 19 + Tailwind + Framer Motion
 ├─ backend/    REST API: Express 5 + Mongoose, MVC (routes → controllers → services → models → views)
-├─ shared/     zod schemas + TypeScript types used by both (@portfolio/shared)
+├─ admin/      Admin panel: Vite + React 19 + React Router + Tailwind (MVC on the client)
+├─ shared/     zod schemas used by the API and the admin forms (@portfolio/shared)
 └─ package.json  npm workspaces
 ```
 
-An `admin/` app (the panel's UI) is the next piece; every API it needs already exists and is tested.
+The whole project is plain JavaScript (ES modules): MongoDB, Express, React and Node, with no TypeScript.
 
 ## How content flows
 
@@ -26,25 +27,27 @@ Older snapshots are revision history: `POST /api/v1/admin/revisions/:id/restore`
 Needs Node 24+ and MongoDB (local, Docker, or a free Atlas cluster).
 
 ```bash
-npm install                                   # installs all three workspaces
+npm install                                   # installs all workspaces
 
 cp backend/.env.example backend/.env          # fill MONGO_URI and the three secrets
 cp frontend/.env.example frontend/.env.local
+cp admin/.env.example admin/.env.local
 
 npm run seed                                  # loads frontend/src/content/site.json into MongoDB and publishes it
 npm run create-admin -- --email you@example.com --password "a long passphrase"
 
 npm run dev:backend                           # http://localhost:4000
 npm run dev:frontend                          # http://localhost:5173
+npm run dev:admin                             # http://localhost:5174  (sign in with the admin you created)
 ```
 
 Without `VITE_API_URL` the site runs purely on `frontend/src/content/site.json`: editing that file is the no-backend way to change content.
 
 | Command | What it does |
 | --- | --- |
-| `npm run typecheck` | Type-checks shared, backend and frontend |
+| `npm run lint` | oxlint over frontend, admin, backend and shared |
 | `npm test` | End-to-end API tests against an in-memory MongoDB |
-| `npm run build` | Production build of the site into `frontend/dist` |
+| `npm run build` | Production builds: `frontend/dist` and `admin/dist` |
 | `npm run seed -- --force` | Resets content collections from `site.json` (keeps uploads, messages, admins) |
 
 ## Backend layout (MVC)
@@ -59,9 +62,24 @@ backend/src/
 ├─ routes/        public, auth, admin (one generic router serves all six list collections)
 ├─ middlewares/   requireAdmin, checkOrigin, validate, rate limits, upload, errorHandler
 ├─ scripts/       seed, createAdmin
-├─ app.ts         helmet, CORS allowlist, compression, routes
-└─ server.ts      connect, listen, graceful shutdown
+├─ app.js         helmet, CORS allowlist, compression, routes
+└─ server.js      connect, listen, graceful shutdown
 ```
+
+## Admin panel layout (MVC on the client)
+
+```
+admin/src/
+├─ models/        M: the only code that talks to the API (http.js with cookie auth + silent refresh, one model per resource) and forms.js, which describes every editable field
+├─ controllers/   C: React hooks that hold state and actions (auth, media library, forms, lists, publishing)
+├─ views/         V: layouts, pages and presentational components; no fetching, no business rules
+├─ App.jsx        routes; everything except /login requires a session
+└─ main.jsx
+```
+
+Pages: Dashboard, Site settings, Sections (show/hide/reorder/edit), Projects, Expertise, Skills, Process, Timeline, Stats, Media library, Messages, Publish history. The **Publish** button in the header makes saved edits live; saving alone only changes the draft.
+
+Forms are validated in the browser with the same zod schemas the API enforces (`@portfolio/shared`).
 
 ## API
 
@@ -81,6 +99,7 @@ All responses use `{ success, data }` or `{ success: false, message, details? }`
 
 ## Deploying
 
+- **admin** → Vercel (or any static host) with Root Directory `admin`. Env: `VITE_API_URL` (the API's public URL). Add its origin to the backend's `CORS_ORIGINS`.
 - **frontend** → Vercel with Root Directory `frontend`. Env: `VITE_API_URL`, `CONTENT_API_URL`.
 - **backend** → Docker (`backend/Dockerfile`, build from repo root) on Coolify, Render or a VPS. Put it on the same registrable domain as the admin panel (e.g. `api.example.com` + `admin.example.com`) so the strict cookies work.
 - **database** → MongoDB Atlas. **images** → local disk by default; set `CLOUDINARY_URL` for Cloudinary.

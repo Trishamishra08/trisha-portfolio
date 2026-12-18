@@ -7,4 +7,4 @@ export async function getSettings() {
   return doc
 }
 
-export const updateSettings = (input) => Settings.findOneAndUpdate({ key: 'site' }, { $set: input }, { new: true, upsert: true, runValidators: true })
+export const updateSettings = (input) => Settings.findOneAndUpdate({ key: 'site' }, { $set: input }, { returnDocument: 'after', upsert: true, runValidators: true })

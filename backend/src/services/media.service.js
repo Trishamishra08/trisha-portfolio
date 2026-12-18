@@ -56,7 +56,7 @@ export const listMedia = () => Media.find().sort({ createdAt: -1 })
 
 export async function updateMediaAlt(id, alt) {
   if (!isValidObjectId(id)) throw ApiError.badRequest('Invalid id')
-  const doc = await Media.findByIdAndUpdate(id, { alt: alt.trim().slice(0, 300) }, { new: true })
+  const doc = await Media.findByIdAndUpdate(id, { alt: alt.trim().slice(0, 300) }, { returnDocument: 'after' })
   if (!doc) throw ApiError.notFound()
   return doc
 }

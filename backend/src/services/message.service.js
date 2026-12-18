@@ -45,7 +45,7 @@ export const listMessages = (status) =>
 
 export async function setMessageStatus(id, status) {
   if (!isValidObjectId(id)) throw ApiError.badRequest('Invalid id')
-  const doc = await Message.findByIdAndUpdate(id, { status }, { new: true, runValidators: true })
+  const doc = await Message.findByIdAndUpdate(id, { status }, { returnDocument: 'after', runValidators: true })
   if (!doc) throw ApiError.notFound()
   return doc
 }
