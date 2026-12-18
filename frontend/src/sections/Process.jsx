@@ -1,55 +1,46 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
+import { useSlide } from '../state/deck'
+import { Glow, Kicker, SlideBody, Title } from '../components/ui/Slide'
+import { ease } from '../components/ui/styles'
 
-import Section from '../components/ui/Section'
-import { SectionHead } from '../components/ui/Reveal'
-
-/** Pinned: vertical scroll drives a horizontal track, one step at a time. */
+/** Steps laid out in a row; a line draws through the numbers, then each card lands on it. */
 export default function Process({ section, num, site }) {
+  const { active } = useSlide()
   const steps = site.steps
-  const ref = useRef(null)
-  const track = useRef(null)
-  const [dist, setDist] = useState(0)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-
-  useEffect(() => {
-    const measure = () => track.current && setDist(Math.max(0, track.current.scrollWidth - window.innerWidth))
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [steps.length])
-
-  const x = useTransform(scrollYProgress, [0, 1], [0, -dist])
-
   return (
-    <Section id="process" bleed>
-      <div ref={ref} className="relative" style={{ height: `${steps.length * 85}vh` }}>
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-          <div className="mx-auto w-full max-w-[1400px] px-6 md:px-12">
-            <SectionHead num={num} label={section.label} title={section.title} />
-          </div>
-          <motion.div ref={track} style={{ x }} className="flex w-max gap-6 px-6 md:px-[max(3rem,calc((100vw-1400px)/2+3rem))]">
-            {steps.map((s, i) => (
-              <article
-                key={s.title}
-                data-cursor
-                className="relative flex h-[42vh] min-h-[270px] w-[min(78vw,34rem)] shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] border border-ink/15 bg-white/60 p-8 backdrop-blur-sm md:p-10"
-              >
-                <span className="font-serif text-7xl text-brand italic md:text-8xl">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3 className="font-display text-2xl font-extrabold md:text-3xl">{s.title}</h3>
-                  <p className="mt-3 max-w-md leading-relaxed text-mute">{s.body}</p>
-                </div>
-              </article>
-            ))}
-          </motion.div>
-          <div className="mx-auto mt-10 w-full max-w-[1400px] px-6 md:px-12">
-            <div className="h-px overflow-hidden bg-ink/15">
-              <motion.div style={{ scaleX: scrollYProgress }} className="h-px origin-left bg-brand" />
-            </div>
-          </div>
+    <SlideBody wide>
+      <Glow className="right-0 -bottom-40 h-[34rem] w-[34rem]" />
+      <Kicker num={num} label={section.label} />
+      <Title text={section.title} className="text-[clamp(2rem,4.4vw,3.6rem)]" />
+
+      <div className="relative mt-12">
+        <motion.div
+          className="absolute top-7 right-0 left-0 hidden h-px origin-left bg-terra/60 lg:block"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: active ? 1 : 0 }}
+          transition={{ duration: 1.4, ease, delay: active ? 0.5 : 0 }}
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => (
+            <motion.article
+              key={s.title}
+              data-cursor
+              initial={{ opacity: 0, y: 50 }}
+              animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+              transition={{ duration: 0.8, ease, delay: active ? 0.7 + i * 0.15 : 0 }}
+              className="relative"
+            >
+              <span className="relative z-10 grid h-14 w-14 place-items-center rounded-full border border-terra/60 bg-forest font-display text-xl text-terra-light">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div className="mt-5 rounded-[1.6rem] border border-cream/10 bg-forest-2 p-6">
+                <h3 className="text-xl font-bold">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-sand">{s.body}</p>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
-    </Section>
+    </SlideBody>
   )
 }

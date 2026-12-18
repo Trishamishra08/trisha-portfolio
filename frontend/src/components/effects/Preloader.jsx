@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { getLenis } from '../../hooks/useLenis'
 import { useSite } from '../../state/SiteProvider'
 
 const YEAR = new Date().getFullYear()
@@ -32,7 +31,6 @@ export default function Preloader({ onDone }) {
     } catch {
       /* private mode */
     }
-    getLenis()?.stop()
     const start = performance.now()
     const dur = 1200
     let raf = 0
@@ -56,19 +54,14 @@ export default function Preloader({ onDone }) {
   }, [])
 
   return (
-    <AnimatePresence
-      onExitComplete={() => {
-        getLenis()?.start()
-        onDone()
-      }}
-    >
+    <AnimatePresence onExitComplete={onDone}>
       {show && (
         <motion.div
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-ink p-6 text-cream md:p-10"
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-forest-deep p-6 text-cream md:p-10"
           exit={{ y: '-100%' }}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         >
-          <div className="flex justify-between text-xs tracking-[0.3em] uppercase">
+          <div className="flex justify-between text-xs tracking-[0.3em] text-sand uppercase">
             <span>Portfolio</span>
             <span>{YEAR}</span>
           </div>
@@ -77,15 +70,15 @@ export default function Preloader({ onDone }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15, duration: 0.7 }}
-              className="font-display text-2xl text-brand-light md:text-3xl"
+              className="font-display text-xl tracking-wide text-terra-light uppercase md:text-2xl"
             >
               {settings.preloaderText}
             </motion.p>
-            <div className="mt-6 h-px w-full overflow-hidden bg-cream/20">
-              <div className="bg-gold-sheen h-full transition-[width] duration-100" style={{ width: `${count}%` }} />
+            <div className="mt-6 h-px w-full overflow-hidden bg-cream/15">
+              <div className="h-full bg-terra transition-[width] duration-100" style={{ width: `${count}%` }} />
             </div>
           </div>
-          <div className="text-gold text-right font-display text-[18vw] leading-none font-black tabular-nums md:text-[11vw]">{String(count).padStart(3, '0')}</div>
+          <div className="text-right font-display text-[18vw] leading-none tabular-nums md:text-[11vw]">{String(count).padStart(3, '0')}</div>
         </motion.div>
       )}
     </AnimatePresence>

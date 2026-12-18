@@ -1,87 +1,89 @@
 import { useEffect, useRef } from 'react'
-import { animate, motion, useInView, useScroll, useTransform } from 'framer-motion'
-import Portrait from '../components/ui/Portrait'
-import Section from '../components/ui/Section'
-import { Reveal, SectionHead } from '../components/ui/Reveal'
+import { animate, motion } from 'framer-motion'
+import { useSlide } from '../state/deck'
+import { Glow, In, Kicker, Photo, SlideBody, Title } from '../components/ui/Slide'
+import { btn, ease } from '../components/ui/styles'
 
-function Counter({ to, suffix }) {
+/** Counts up from zero each time the slide arrives. */
+function Counter({ to, suffix, run }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-50px' })
   useEffect(() => {
-    if (!inView || !ref.current) return
+    if (!ref.current) return
+    if (!run) {
+      ref.current.textContent = `0${suffix}`
+      return
+    }
     const c = animate(0, to, {
-      duration: 2,
+      duration: 1.8,
+      delay: 0.8,
       ease: 'easeOut',
-      onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = Math.round(v) + suffix
-      },
+      onUpdate: (v) => ref.current && (ref.current.textContent = Math.round(v) + suffix),
     })
     return () => c.stop()
-  }, [inView, to, suffix])
+  }, [run, to, suffix])
   return <span ref={ref}>0{suffix}</span>
-}
-
-function Word({ children, progress, range }) {
-  const opacity = useTransform(progress, range, [0.18, 1])
-  const color = useTransform(progress, range, ['#14110b', '#9a6b1f'])
-  return (
-    <motion.span style={{ opacity, color }} className="mr-[0.28em] inline-block">
-      {children}
-    </motion.span>
-  )
 }
 
 export default function About({ section, num, site }) {
   const { statement, greeting, paragraphs } = section.content
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.55'] })
-  const words = statement.split(' ').filter(Boolean)
+  const { active } = useSlide()
+  const resume = site.settings.resume
 
   return (
-    <Section id="about">
-      <SectionHead num={num} label={section.label} title={section.title} />
+    <SlideBody>
+      <Glow className="top-1/2 -left-40 h-[40rem] w-[40rem] -translate-y-1/2" />
+      <div className="relative grid items-center gap-10 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-16">
+        <motion.div
+          initial={{ x: -60, opacity: 0, rotate: -4 }}
+          animate={active ? { x: 0, opacity: 1, rotate: 0 } : { x: -60, opacity: 0, rotate: -4 }}
+          transition={{ duration: 1.1, ease, delay: active ? 0.4 : 0 }}
+          className="relative mx-auto w-[min(70vw,22rem)]"
+        >
+          <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] border border-terra/50" />
+          <Photo media={section.images.portrait} sizes="(min-width: 768px) 22rem, 70vw" className="aspect-[4/5] w-full rounded-[2rem]" />
+        </motion.div>
 
-      {/* always mounted: useScroll needs its target ref even when the statement is empty */}
-      <div ref={ref} className="max-w-5xl">
-        <p className="font-display text-2xl leading-[1.3] font-semibold md:text-4xl">
-          {words.map((w, i) => (
-            <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
-              {w}
-            </Word>
-          ))}
-        </p>
-      </div>
-
-      <div className="mt-24 grid items-center gap-14 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-24">
-        <Reveal y={60}>
-          <Portrait media={section.images.portrait} sizes="(min-width: 768px) 26rem, 100vw" className="mx-auto aspect-[4/5] w-full max-w-md" />
-        </Reveal>
-        <div className="space-y-6">
+        <div>
+          <Kicker num={num} label={section.label} />
+          <Title text={section.title} className="text-[clamp(2rem,4.4vw,3.6rem)]" />
+          {statement && (
+            <In delay={0.3}>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cream md:text-xl">{statement}</p>
+            </In>
+          )}
           {greeting && (
-            <Reveal>
-              <p className="font-serif text-3xl leading-snug italic md:text-4xl">{greeting}</p>
-            </Reveal>
+            <In delay={0.4}>
+              <p className="mt-5 font-semibold text-terra-light">{greeting}</p>
+            </In>
           )}
           {paragraphs.map((p, i) => (
-            <Reveal key={i} delay={0.08 * (i + 1)}>
-              <p className="text-lg leading-relaxed text-mute">{p}</p>
-            </Reveal>
+            <In key={i} delay={0.45 + i * 0.08}>
+              <p className="mt-3 max-w-2xl leading-relaxed text-sand">{p}</p>
+            </In>
           ))}
+
+          {site.stats.length > 0 && (
+            <In delay={0.6} className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-cream/10 bg-cream/10 sm:grid-cols-4">
+              {site.stats.map((s) => (
+                <div key={s.label} className="bg-forest px-4 py-4">
+                  <div className="font-display text-3xl text-terra-light">
+                    <Counter to={s.value} suffix={s.suffix} run={active} />
+                  </div>
+                  <div className="mt-1 text-xs leading-snug text-sand">{s.label}</div>
+                </div>
+              ))}
+            </In>
+          )}
+
+          {resume && (
+            <In delay={0.7} className="mt-8">
+              <a href={resume.url} target="_blank" rel="noreferrer" className={btn.ghost}>
+                Résumé <span aria-hidden>↗</span>
+              </a>
+            </In>
+          )}
         </div>
       </div>
-
-      {site.stats.length > 0 && (
-        <div className="mt-24 grid grid-cols-2 border-y border-ink/15 md:grid-cols-4">
-          {site.stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.08} y={30} className={`px-2 py-10 md:px-8 ${i ? 'md:border-l md:border-ink/15' : ''}`}>
-              <div className="font-serif text-5xl text-brand md:text-7xl">
-                <Counter to={s.value} suffix={s.suffix} />
-              </div>
-              <div className="mt-3 text-sm font-medium text-mute">{s.label}</div>
-            </Reveal>
-          ))}
-        </div>
-      )}
-    </Section>
+    </SlideBody>
   )
 }
