@@ -13,7 +13,8 @@ import { z } from 'zod'
 
 /* ───────────── primitives ───────────── */
 
-export const objectId = z.string().regex(/^[a-f\d]{24}$/i, 'Invalid id')
+/** Ids travel as strings: numeric (SQL backend) or 24-hex (the earlier Mongo backend). */
+export const objectId = z.string().regex(/^(\d+|[a-f\d]{24})$/i, 'Invalid id')
 const text = (max) => z.string().trim().max(max)
 const optionalUrl = z.union([z.url(), z.literal('')]).default('')
 const optionalEmail = z.union([z.email(), z.literal('')]).default('')

@@ -32,3 +32,6 @@ backend/uploads/*
 
 # local dev database
 backend/.devdb
+
+# backend build output
+backend/target/

@@ -1,20 +1,19 @@
 # Build from the repo root:  docker build -f backend/Dockerfile -t portfolio-api .
-FROM node:24-slim
-ENV NODE_ENV=production
+# (the root is the context because the seed content lives in frontend/src/content/site.json)
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /src
+COPY backend/pom.xml backend/pom.xml
+RUN cd backend && mvn -B -q dependency:go-offline
+COPY frontend/src/content/site.json frontend/src/content/site.json
+COPY backend/src backend/src
+RUN cd backend && mvn -B -q -DskipTests package
+
+FROM eclipse-temurin:21-jre
+RUN useradd --system --uid 10001 app && mkdir -p /data/uploads && chown app /data/uploads
+USER app
 WORKDIR /app
-
-# install only the backend + shared workspaces (no frontend deps)
-COPY package.json package-lock.json ./
-COPY shared/package.json shared/
-COPY backend/package.json backend/
-RUN npm ci --omit=dev -w backend -w shared
-
-COPY shared shared
-COPY backend backend
-WORKDIR /app/backend
-RUN mkdir -p uploads && chown -R node:node uploads
-USER node
-
+COPY --from=build /src/backend/target/portfolio-api-*.jar app.jar
+ENV SPRING_PROFILES_ACTIVE=prod UPLOAD_DIR=/data/uploads PORT=4000
+VOLUME /data/uploads
 EXPOSE 4000
-HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://localhost:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
-CMD ["node", "src/server.js"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

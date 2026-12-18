@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:portfolio-test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+app:
+  public-url: http://api.test
+  upload-dir: ${java.io.tmpdir}/portfolio-test-uploads
+  cors-origins: http://localhost:5173,http://localhost:5174
+  admin:
+    email: admin@example.com
+    password: correct horse battery staple
+  rate-limit:
+    login: 1000
+    message: 1000
+    api: 100000

@@ -1,88 +1,76 @@
 # Trisha Mishra — portfolio
 
-A React portfolio whose every word and image can be edited from an admin panel, backed by an Express + MongoDB API in MVC layers.
+A React portfolio whose every word and image can be edited from an admin panel, backed by a **Spring Boot + SQL** API.
 
 ```
 portfolio/
 ├─ frontend/   Public site: Vite + React 19 + Tailwind + Framer Motion
-├─ backend/    REST API: Express 5 + Mongoose, MVC (routes → controllers → services → models → views)
 ├─ admin/      Admin panel: Vite + React 19 + React Router + Tailwind (MVC on the client)
-├─ shared/     zod schemas used by the API and the admin forms (@portfolio/shared)
-└─ package.json  npm workspaces
+├─ backend/    REST API: Spring Boot 3.5 (Java 21), JPA/Hibernate, Flyway, PostgreSQL
+├─ shared/     zod schemas the admin forms validate with (@portfolio/shared)
+└─ package.json  npm workspaces for the three JavaScript apps
 ```
-
-The whole project is plain JavaScript (ES modules): MongoDB, Express, React and Node, with no TypeScript.
 
 ## How content flows
 
-1. You edit content through the admin API. Edits are saved in MongoDB but **not visible to visitors**.
-2. **Publish** (`POST /api/v1/admin/publish`) assembles the whole site into one JSON snapshot, with image URLs resolved, and calls the Vercel deploy hook.
+1. You edit content in the admin panel. Edits are saved in the SQL database but **are not visible to visitors**.
+2. **Publish** (`POST /api/v1/admin/publish`) assembles the whole site into one JSON snapshot, with image URLs resolved, stores it, and calls the Vercel deploy hook.
 3. The frontend build runs `scripts/fetch-content.mjs`, which bakes the latest snapshot into `src/content/site.json`, so visitors get content with zero API latency.
 4. In the browser, `SiteProvider` paints from that bundled copy and quietly checks `GET /api/v1/site` in case something was published after the build. If the API is down, the site still renders.
 
-Older snapshots are revision history: `POST /api/v1/admin/revisions/:id/restore` rolls the live site back.
+Older snapshots are the revision history: `POST /api/v1/admin/revisions/:id/restore` rolls the live site back.
 
 ## Getting started
 
-Needs Node 24+ and MongoDB (local, Docker, or a free Atlas cluster).
+You need **Node 24+** (frontend, admin) and **a JDK 21+** (backend). No database install: development uses an H2 file database in PostgreSQL mode, created and seeded on first start.
 
 ```bash
-npm install                                   # installs all workspaces
+npm install                 # installs frontend, admin, shared
 
-cp backend/.env.example backend/.env          # fill MONGO_URI and the three secrets
-cp frontend/.env.example frontend/.env.local
-cp admin/.env.example admin/.env.local
-
-npm run seed                                  # loads frontend/src/content/site.json into MongoDB and publishes it
-npm run create-admin -- --email you@example.com --password "a long passphrase"
-
-npm run dev:backend                           # http://localhost:4000
-# no MongoDB installed? this starts a local one (data kept in backend/.devdb), seeds it and creates
-# admin@example.com / admin-password-123. For development only.
-npm run dev:backend:local
-npm run dev:frontend                          # http://localhost:5173
-npm run dev:admin                             # http://localhost:5174  (sign in with the admin you created)
+npm run dev:backend         # http://localhost:4000   (first run downloads Maven + dependencies)
+npm run dev:frontend        # http://localhost:5173
+npm run dev:admin           # http://localhost:5174
 ```
 
-Without `VITE_API_URL` the site runs purely on `frontend/src/content/site.json`: editing that file is the no-backend way to change content.
+Sign in to the admin with **admin@example.com / admin-password-123** (development only; it is created on first start from `app.admin` in `backend/src/main/resources/application.yml`).
+
+Without `VITE_API_URL` the public site runs purely on `frontend/src/content/site.json`: editing that file is the no-backend way to change content.
 
 | Command | What it does |
 | --- | --- |
-| `npm run lint` | oxlint over frontend, admin, backend and shared |
-| `npm test` | End-to-end API tests against an in-memory MongoDB |
-| `npm run build` | Production builds: `frontend/dist` and `admin/dist` |
-| `npm run seed -- --force` | Resets content collections from `site.json` (keeps uploads, messages, admins) |
+| `npm test` | 22 backend integration tests on H2, plus one end-to-end run on a real PostgreSQL |
+| `npm run build` | Production builds of the site and the admin (`dist/`) |
+| `npm run build:backend` | Packages the API into `backend/target/portfolio-api-1.0.0.jar` |
+| `npm run lint` | oxlint over frontend, admin and shared |
+
+The dev database lives in `backend/.devdb`; delete that folder to start from the bundled content again.
 
 ## Backend layout (MVC)
 
 ```
-backend/src/
-├─ config/        env (validated with zod at startup), db
-├─ models/        M: Settings, Section, Project, Service, SkillGroup, Step, TimelineItem, Stat, Media, Snapshot, Message, Admin
-├─ views/         V: public response shapes (internal fields never leave the API)
-├─ controllers/   C: thin request → service → response
-├─ services/      business rules: publishing, section validation, uploads, auth, storage drivers
-├─ routes/        public, auth, admin (one generic router serves all six list collections)
-├─ middlewares/   requireAdmin, checkOrigin, validate, rate limits, upload, errorHandler
-├─ scripts/       seed, createAdmin
-├─ app.js         helmet, CORS allowlist, compression, routes
-└─ server.js      connect, listen, graceful shutdown
+backend/src/main/java/com/portfolio/
+├─ controller/      C: thin HTTP layer (public + admin/): request in, service call, response out
+├─ service/         business rules: publishing, section validation, uploads, auth, seeding
+├─ repository/      Spring Data JPA interfaces (the queries)
+├─ model/           M: JPA entities, one per table, with their validation rules
+├─ dto/             V: what the browser may see (requests, and responses that differ from the entity)
+├─ security/        JWT cookie filter, origin check, rate limiter, Spring Security config
+├─ storage/         StorageDriver interface + local-disk driver
+├─ exception/       ApiException + one handler that shapes every error response
+└─ config/          typed, validated configuration (AppProperties), static /uploads
+backend/src/main/resources/
+├─ application.yml          development defaults (H2)
+├─ application-prod.yml     production: PostgreSQL, secrets from the environment, no fallbacks
+└─ db/migration/V1__init.sql   the schema (Flyway); Hibernate never creates or alters tables
 ```
 
-## Admin panel layout (MVC on the client)
+### Database
 
-```
-admin/src/
-├─ models/        M: the only code that talks to the API (http.js with cookie auth + silent refresh, one model per resource) and forms.js, which describes every editable field
-├─ controllers/   C: React hooks that hold state and actions (auth, media library, forms, lists, publishing)
-├─ views/         V: layouts, pages and presentational components; no fetching, no business rules
-├─ App.jsx        routes; everything except /login requires a session
-└─ main.jsx
-```
+PostgreSQL in production, H2 (PostgreSQL mode) in development and most tests. Both run the same Flyway migration. Tables: `admins`, `media`, `site_settings`, `sections`, `projects`, `services`, `skill_groups`, `steps`, `timeline_items`, `stats`, `messages`, `snapshots`.
 
-Pages: Dashboard, Site settings, Sections (show/hide/reorder/edit), Projects, Expertise, Skills, Process, Timeline, Stats, Media library, Messages, Publish history. The **Publish** button in the header makes saved edits live; saving alone only changes the draft.
-
-Forms are validated in the browser with the same zod schemas the API enforces (`@portfolio/shared`).
+- Images are foreign keys to `media` with `ON DELETE RESTRICT`: the database itself refuses to delete a file that is in use (the API checks first and says where it is used).
+- Short lists (a project's tech stack, a section's paragraphs) are stored as JSON text in one column; everything else is a real column.
+- To change the schema, add `V2__something.sql`; never edit `V1`.
 
 ## API
 
@@ -90,20 +78,24 @@ Public: `GET /api/v1/site`, `POST /api/v1/messages`, `GET /health`.
 Auth: `POST /api/v1/auth/login | refresh | logout`, `GET /api/v1/auth/me`.
 Admin (signed in): `settings`, `sections` (+ `/order`), `projects | services | skills | steps | timeline | stats` (CRUD + `/order`), `media` (upload, alt text, usage, delete), `messages`, `preview`, `publish`, `revisions`.
 
-All responses use `{ success, data }` or `{ success: false, message, details? }`, except `GET /site`, which returns the bare site JSON.
+All responses use `{ success, data }` or `{ success: false, message, details? }`, except `GET /site`, which returns the bare site JSON. Ids are numbers in the database and **strings in JSON**.
 
 ## Security
 
-- Admin sessions: 15-minute access and 7-day refresh cookies, `httpOnly`, `SameSite=Strict`, `Secure` in production. Logout revokes all refresh tokens.
-- Lockout after 5 failed logins, rate limits on login and the contact form, honeypot field on the form.
-- Every request body is validated with the shared zod schemas. Writes from origins outside `CORS_ORIGINS` are refused.
-- Uploads: 5 MB max, type checked from the file's bytes (JPEG, PNG, WebP, PDF; never SVG), re-encoded to strip EXIF/GPS, capped at 2400 px. Files in use can't be deleted.
+- Admin sessions: 15-minute access and 7-day refresh JWTs in `httpOnly`, `SameSite=Strict` cookies (`Secure` in production). Logout revokes every refresh token.
+- Passwords are BCrypt (cost 12). Five failed logins lock the account for 15 minutes; unknown emails take the same time as wrong passwords.
+- Rate limits per IP: login, contact form, and the API as a whole. A honeypot field on the contact form.
+- Every request body is validated (Jakarta Validation). Writes from origins outside `CORS_ORIGINS` are refused.
+- Uploads: 5 MB max, type checked from the file's bytes (JPEG, PNG, WebP, PDF; never SVG), re-encoded to strip EXIF/GPS and capped at 2400 px. WebP uploads are stored as PNG (if transparent) or JPEG.
 - The site ships a Content-Security-Policy and other security headers (`frontend/vercel.json`).
 
 ## Deploying
 
-- **admin** → Vercel (or any static host) with Root Directory `admin`. Env: `VITE_API_URL` (the API's public URL). Add its origin to the backend's `CORS_ORIGINS`.
-- **frontend** → Vercel with Root Directory `frontend`. Env: `VITE_API_URL`, `CONTENT_API_URL`.
-- **backend** → Docker (`backend/Dockerfile`, build from repo root) on Coolify, Render or a VPS. Put it on the same registrable domain as the admin panel (e.g. `api.example.com` + `admin.example.com`) so the strict cookies work.
-- **database** → MongoDB Atlas. **images** → local disk by default; set `CLOUDINARY_URL` for Cloudinary.
+- **frontend / admin** → Vercel with Root Directory `frontend` / `admin`. Env: `VITE_API_URL` (the API's public URL); the frontend also takes `CONTENT_API_URL`.
+- **backend** → anywhere that runs Java or Docker. Put it on the same registrable domain as the admin (e.g. `api.example.com` + `admin.example.com`) so the strict cookies work.
+  - `docker compose up --build` starts the API and PostgreSQL together (set the secrets listed in `backend/.env.example` in a `.env` file first). The Docker setup is written but not yet run on this machine.
+  - Or run the jar: `SPRING_PROFILES_ACTIVE=prod java -jar portfolio-api-1.0.0.jar` with the environment variables from `backend/.env.example`.
+- **database** → any PostgreSQL 14+ (Neon, Supabase, RDS, or the compose file).
+- **images** → local disk (`UPLOAD_DIR`; mount a persistent volume). A Cloudinary/S3 driver can implement `StorageDriver`; none exists yet.
 - Create a Vercel deploy hook and set it as `VERCEL_DEPLOY_HOOK` so Publish rebuilds the site.
+- First deploy: set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters); the admin is created on start if missing and the empty database is filled from the bundled content.

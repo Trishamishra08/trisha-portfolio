@@ -1,0 +1,18 @@
+# SPRING_PROFILES_ACTIVE=prod. Everything secret comes from the environment; nothing has a fallback.
+spring:
+  datasource:
+    url: ${DATABASE_URL}            # jdbc:postgresql://host:5432/portfolio
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
+
+app:
+  cookie-secure: true
+  ip-hash-salt: ${IP_HASH_SALT}
+  jwt:
+    access-secret: ${JWT_ACCESS_SECRET}
+    refresh-secret: ${JWT_REFRESH_SECRET}
+  seed:
+    enabled: ${SEED_ON_EMPTY:true}   # fills an empty database from the bundled site.json, never overwrites
+  admin:
+    email: ${ADMIN_EMAIL:}           # created on start if missing; leave empty once you have an admin
+    password: ${ADMIN_PASSWORD:}
