@@ -1,8 +1,8 @@
 import { isValidObjectId } from 'mongoose'
+import { collectionModels } from '../models/collections.model.js'
 import { ApiError } from '../utils/ApiError.js'
 
 /** CRUD + reorder shared by every list collection (projects, services, skills, steps, timeline, stats). */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function createCollectionService(model) {
   const findOr404 = async (id) => {
     if (!isValidObjectId(id)) throw ApiError.badRequest('Invalid id')
@@ -42,3 +42,6 @@ export function createCollectionService(model) {
     },
   }
 }
+
+/** One ready-made service per list collection, keyed by its URL name. */
+export const collectionServices = Object.fromEntries(Object.entries(collectionModels).map(([name, model]) => [name, createCollectionService(model)]))

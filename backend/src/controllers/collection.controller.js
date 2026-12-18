@@ -1,3 +1,4 @@
+import { collectionServices } from '../services/collection.service.js'
 import { ok } from '../utils/http.js'
 
 /** One controller shape for every list collection; the service decides which model it touches. */
@@ -25,3 +26,6 @@ export function createCollectionController(service) {
     },
   }
 }
+
+/** One ready-made controller per list collection, keyed by its URL name. */
+export const collectionControllers = Object.fromEntries(Object.entries(collectionServices).map(([name, service]) => [name, createCollectionController(service)]))

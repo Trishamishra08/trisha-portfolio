@@ -37,6 +37,9 @@ npm run seed                                  # loads frontend/src/content/site.
 npm run create-admin -- --email you@example.com --password "a long passphrase"
 
 npm run dev:backend                           # http://localhost:4000
+# no MongoDB installed? this starts a local one (data kept in backend/.devdb), seeds it and creates
+# admin@example.com / admin-password-123. For development only.
+npm run dev:backend:local
 npm run dev:frontend                          # http://localhost:5173
 npm run dev:admin                             # http://localhost:5174  (sign in with the admin you created)
 ```

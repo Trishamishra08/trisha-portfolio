@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router'
 import { useAuth } from '../../controllers/useAuth.jsx'
-import { API_URL } from '../../models/http.js'
 
 export default function LoginPage() {
-  const { status, login } = useAuth()
+  const { status, login, apiUrl } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -47,7 +46,7 @@ export default function LoginPage() {
             {busy ? 'Signing in…' : 'Sign in'}
           </button>
         </div>
-        <p className="mt-8 text-xs text-cream/40">API: {API_URL}</p>
+        <p className="mt-8 text-xs text-cream/40">API: {apiUrl}</p>
       </form>
     </div>
   )

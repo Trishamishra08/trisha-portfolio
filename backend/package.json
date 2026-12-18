@@ -8,7 +8,8 @@
     "start": "node --env-file-if-exists=.env src/server.js",
     "test": "node --test test/*.test.js",
     "seed": "node --env-file-if-exists=.env src/scripts/seed.js",
-    "create-admin": "node --env-file-if-exists=.env src/scripts/createAdmin.js"
+    "create-admin": "node --env-file-if-exists=.env src/scripts/createAdmin.js",
+    "dev:local": "node --env-file-if-exists=.env src/scripts/devServer.js"
   },
   "dependencies": {
     "@portfolio/shared": "*",

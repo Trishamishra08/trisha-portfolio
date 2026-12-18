@@ -16,6 +16,7 @@
     "lint": "oxlint frontend/src admin/src backend/src shared/src",
     "test": "npm test -w backend",
     "seed": "npm run seed -w backend",
-    "create-admin": "npm run create-admin -w backend"
+    "create-admin": "npm run create-admin -w backend",
+    "dev:backend:local": "npm run dev:local -w backend"
   }
 }

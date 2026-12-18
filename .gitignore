@@ -29,3 +29,6 @@ backend/uploads/*
 # deploy
 .vercel
 .claude/settings.local.json
+
+# local dev database
+backend/.devdb

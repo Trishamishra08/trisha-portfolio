@@ -1,8 +1,6 @@
 import { isProd } from '../config/env.js'
 import { ACCESS_COOKIE, REFRESH_COOKIE } from '../middlewares/auth.js'
-import { Admin } from '../models/admin.model.js'
 import * as auth from '../services/auth.service.js'
-import { ApiError } from '../utils/ApiError.js'
 import { ok } from '../utils/http.js'
 
 const base = { httpOnly: true, secure: isProd, sameSite: 'strict' }
@@ -38,7 +36,5 @@ export const logout = async (req, res) => {
 }
 
 export const me = async (req, res) => {
-  const admin = await Admin.findById(req.admin.sub)
-  if (!admin) throw ApiError.unauthorized()
-  ok(res, admin)
+  ok(res, await auth.getAdmin(req.admin.sub))
 }

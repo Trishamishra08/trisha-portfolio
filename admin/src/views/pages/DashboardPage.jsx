@@ -1,8 +1,5 @@
 import { Link } from 'react-router'
-import { MessagesModel } from '../../models/messages.model.js'
-import { PublishModel } from '../../models/publish.model.js'
-import { collections } from '../../models/forms.js'
-import { useResource } from '../../controllers/useResource.js'
+import { useDashboardController } from '../../controllers/useDashboardController.js'
 import { useMedia } from '../../controllers/useMedia.jsx'
 import { Card, ErrorNote, PageHeader, Spinner } from '../components/ui.jsx'
 import { formatDate } from '../format.js'
@@ -17,23 +14,15 @@ const SHORTCUTS = [
 
 export default function DashboardPage() {
   const media = useMedia()
-  const { data, loading, error } = useResource(async () => {
-    const [newMessages, revisions, projects] = await Promise.all([
-      MessagesModel.list('new'),
-      PublishModel.revisions(),
-      collections.projects.model.list(),
-    ])
-    return { newMessages, revisions, projects }
-  }, [])
+  const { newMessages, lastPublish: last, projects, loading, error } = useDashboardController()
 
   if (loading) return <Spinner />
   if (error) return <ErrorNote error={error} />
 
-  const last = data.revisions[0]
   const tiles = [
     { label: 'Last published', value: last ? formatDate(last.createdAt) : 'Never', to: '/revisions', note: last?.note },
-    { label: 'New messages', value: data.newMessages.length, to: '/messages' },
-    { label: 'Projects', value: `${data.projects.filter((p) => p.published).length} live · ${data.projects.length} total`, to: '/collections/projects' },
+    { label: 'New messages', value: newMessages.length, to: '/messages' },
+    { label: 'Projects', value: `${projects.filter((p) => p.published).length} live · ${projects.length} total`, to: '/collections/projects' },
     { label: 'Media files', value: media.items.length, to: '/media' },
   ]
 
@@ -62,11 +51,11 @@ export default function DashboardPage() {
           </ul>
         </Card>
         <Card title="Latest messages" actions={<Link to="/messages" className="text-sm font-semibold text-brand">All messages →</Link>}>
-          {data.newMessages.length === 0 ? (
+          {newMessages.length === 0 ? (
             <p className="text-mute">No new messages.</p>
           ) : (
             <ul className="grid gap-3">
-              {data.newMessages.slice(0, 4).map((m) => (
+              {newMessages.slice(0, 4).map((m) => (
                 <li key={m.id} className="rounded-2xl bg-cream/60 px-4 py-3">
                   <p className="font-semibold">{m.name} <span className="font-normal text-mute">· {formatDate(m.createdAt)}</span></p>
                   <p className="mt-1 line-clamp-2 text-sm text-mute">{m.message}</p>

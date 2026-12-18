@@ -79,3 +79,10 @@ export async function upsertAdmin(email, password) {
     { upsert: true, returnDocument: 'after' },
   )
 }
+
+/** The signed-in admin's profile, or 401 if the account no longer exists. */
+export async function getAdmin(id) {
+  const admin = await Admin.findById(id)
+  if (!admin) throw ApiError.unauthorized()
+  return admin
+}

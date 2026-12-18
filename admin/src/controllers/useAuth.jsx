@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { AuthModel } from '../models/auth.model.js'
-import { setUnauthorizedHandler } from '../models/http.js'
+import { API_URL, setUnauthorizedHandler } from '../models/http.js'
 
 const AuthContext = createContext(null)
 
@@ -28,7 +28,7 @@ export function AuthProvider({ children }) {
     setStatus('signed-out')
   }, [])
 
-  const value = useMemo(() => ({ admin, status, login, logout }), [admin, status, login, logout])
+  const value = useMemo(() => ({ admin, status, login, logout, apiUrl: API_URL }), [admin, status, login, logout])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 

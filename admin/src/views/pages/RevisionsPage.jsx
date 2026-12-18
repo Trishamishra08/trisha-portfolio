@@ -1,16 +1,12 @@
 import { useState } from 'react'
-import { PublishModel } from '../../models/publish.model.js'
-import { usePublishController } from '../../controllers/usePublishController.js'
-import { useResource } from '../../controllers/useResource.js'
+import { useRevisionsController } from '../../controllers/useRevisionsController.js'
 import { ConfirmDialog } from '../components/Dialog.jsx'
 import { Badge, EmptyState, ErrorNote, PageHeader, Spinner } from '../components/ui.jsx'
 import { formatDate } from '../format.js'
 
 export default function RevisionsPage() {
-  const { data, loading, error, reload } = useResource(() => PublishModel.revisions(), [])
-  const { busy, restore } = usePublishController({ onDone: reload })
+  const { revisions, loading, error, busy, restore } = useRevisionsController()
   const [target, setTarget] = useState(null)
-  const revisions = data ?? []
 
   return (
     <>
