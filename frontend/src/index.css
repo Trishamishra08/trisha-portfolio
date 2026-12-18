@@ -1,29 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Outfit", system-ui, sans-serif;
+  /* wide, techno capitals for display; a serif for the gold italic accents */
+  --font-display: "Unbounded", "Outfit", system-ui, sans-serif;
   --font-sans: "Space Grotesk", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
-  --color-base: #fcfaf5;
+  --color-base: #faf6ee;
 
-  /* White base · cream accents · blue · black */
-  --color-paper: #ffffff;
-  --color-cream: #f6f0e4;
-  --color-cream-deep: #ece2cc;
-  --color-ink: #0a0e1a;
-  --color-ink-soft: #1a2033;
-  --color-navy: #0f1b4d;
-  --color-brand: #2748f0;
-  --color-brand-light: #6b88ff;
-  --color-sky: #dde5ff;
-  --color-mute: #5b6275;
+  /* Warm paper · champagne · gold · warm black */
+  --color-paper: #fffdf8;
+  --color-cream: #f5ecd9;
+  --color-cream-deep: #e9d9b4;
+  --color-ink: #14110b;
+  --color-ink-soft: #241e14;
+  --color-navy: #3a2a12;
+  --color-brand: #9a6b1f;       /* deep gold: passes 4.5:1 on white, for text and buttons */
+  --color-brand-light: #e0b866; /* bright gold for use on ink */
+  --color-gold: #c9973f;        /* decorative fills */
+  --color-sky: #f1e2bf;         /* champagne */
+  --color-mute: #6d6353;
 
   --animate-marquee: marquee 30s linear infinite;
   --animate-float: float 9s ease-in-out infinite;
   --animate-spin-slow: spin 22s linear infinite;
+  --animate-shimmer: shimmer 6s ease-in-out infinite;
   @keyframes marquee { to { transform: translateX(-50%); } }
   @keyframes float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.06); } }
+  @keyframes shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 }
+
+/* Metallic gold lettering: a light band slowly sweeps across it */
+.text-gold {
+  background: linear-gradient(100deg, #7d5414 0%, #c4923a 22%, #f6e0a4 42%, #d7a94b 58%, #8a5d17 80%, #c4923a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  animation: var(--animate-shimmer);
+}
+.bg-gold-sheen { background: linear-gradient(120deg, #8a5d17, #c9973f 35%, #f3d896 50%, #c9973f 65%, #8a5d17); }
 
 html { scroll-behavior: auto; }
 html.lenis, html.lenis body { height: auto; }
@@ -43,6 +57,7 @@ body {
 .text-stroke { -webkit-text-stroke: 1.5px var(--color-ink); color: transparent; }
 .text-stroke-brand { -webkit-text-stroke: 1.5px var(--color-brand); color: transparent; }
 .text-stroke-cream { -webkit-text-stroke: 1.5px var(--color-cream); color: transparent; }
+.text-stroke-gold { -webkit-text-stroke: 1.5px var(--color-gold); color: transparent; }
 
 .section-label {
   display: inline-flex; align-items: center; gap: .75rem;

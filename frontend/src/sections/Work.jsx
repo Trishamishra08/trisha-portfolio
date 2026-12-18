@@ -6,9 +6,9 @@ import Media from '../components/ui/Media'
 import { mockups } from '../components/mockups/registry'
 
 const palette = {
-  brand: { bg: '#2442d8', fg: '#ffffff' },
-  cream: { bg: '#f6f0e4', fg: '#0a0e1a' },
-  ink: { bg: '#0a0e1a', fg: '#f6f0e4' },
+  brand: { bg: '#c9973f', fg: '#14110b' },
+  cream: { bg: '#f5ecd9', fg: '#14110b' },
+  ink: { bg: '#14110b', fg: '#f5ecd9' },
 }
 
 /** one continuous sideways gradient: each scene sits on its own colour, blends flow between them */
@@ -68,7 +68,7 @@ function Scene({ p, i, n, progress }) {
       <motion.div
         style={{ x: nameX, WebkitTextStroke: `1.5px ${t.fg}` }}
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-display text-[26vw] leading-none font-black tracking-tighter whitespace-nowrap text-transparent opacity-30 select-none"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-display text-[19vw] leading-none font-black tracking-tight uppercase whitespace-nowrap text-transparent opacity-30 select-none"
       >
         {p.name}
       </motion.div>

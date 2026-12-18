@@ -3,7 +3,7 @@
 function Chrome({ url, children }) {
   return (
     <div className="overflow-hidden rounded-2xl bg-white text-ink shadow-[0_40px_80px_-20px_rgba(0,0,0,0.45)] ring-1 ring-black/10">
-      <div className="flex items-center gap-2 border-b border-ink/10 bg-[#f3f4f8] px-4 py-2.5">
+      <div className="flex items-center gap-2 border-b border-ink/10 bg-[#f6f1e6] px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff6b6b]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#ffd166]" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#4ade80]" />
@@ -19,36 +19,36 @@ export function ExnshopMock() {
   return (
     <Chrome url="exnshop.app/orders/4821">
       <div className="grid aspect-[16/10] grid-cols-[1.5fr_1fr] text-[10px]">
-        <div className="relative overflow-hidden bg-[#e9eeff]">
+        <div className="relative overflow-hidden bg-[#f7efdc]">
           <svg viewBox="0 0 300 200" className="absolute inset-0 h-full w-full">
             {Array.from({ length: 10 }).map((_, i) => (
-              <line key={'v' + i} x1={i * 33} y1="0" x2={i * 33} y2="200" stroke="#cdd7ff" strokeWidth="1" />
+              <line key={'v' + i} x1={i * 33} y1="0" x2={i * 33} y2="200" stroke="#ead9b3" strokeWidth="1" />
             ))}
             {Array.from({ length: 7 }).map((_, i) => (
-              <line key={'h' + i} x1="0" y1={i * 33} x2="300" y2={i * 33} stroke="#cdd7ff" strokeWidth="1" />
+              <line key={'h' + i} x1="0" y1={i * 33} x2="300" y2={i * 33} stroke="#ead9b3" strokeWidth="1" />
             ))}
-            <rect x="60" y="40" width="70" height="40" rx="6" fill="#dbe3ff" />
-            <rect x="170" y="110" width="80" height="50" rx="6" fill="#dbe3ff" />
+            <rect x="60" y="40" width="70" height="40" rx="6" fill="#f0e2c2" />
+            <rect x="170" y="110" width="80" height="50" rx="6" fill="#f0e2c2" />
             <path
               id="route"
               d="M40 160 C 90 160, 80 100, 140 100 S 210 60, 260 40"
               fill="none"
-              stroke="#2748f0"
+              stroke="#b8862f"
               strokeWidth="3"
               strokeDasharray="6 6"
               strokeLinecap="round"
             >
               <animate attributeName="stroke-dashoffset" from="0" to="-48" dur="2s" repeatCount="indefinite" />
             </path>
-            <circle cx="40" cy="160" r="7" fill="#0a0e1a" />
-            <circle cx="260" cy="40" r="7" fill="#2748f0" />
-            <circle cx="260" cy="40" r="7" fill="none" stroke="#2748f0">
+            <circle cx="40" cy="160" r="7" fill="#14110b" />
+            <circle cx="260" cy="40" r="7" fill="#b8862f" />
+            <circle cx="260" cy="40" r="7" fill="none" stroke="#b8862f">
               <animate attributeName="r" values="7;22" dur="1.6s" repeatCount="indefinite" />
               <animate attributeName="opacity" values="0.8;0" dur="1.6s" repeatCount="indefinite" />
             </circle>
             <g>
-              <circle r="9" fill="#fff" stroke="#0a0e1a" strokeWidth="2" />
-              <circle r="3.5" fill="#2748f0" />
+              <circle r="9" fill="#fff" stroke="#14110b" strokeWidth="2" />
+              <circle r="3.5" fill="#b8862f" />
               <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
                 <mpath href="#route" />
               </animateMotion>
@@ -122,7 +122,7 @@ export function JaipurioMock() {
               <div className="mt-1 flex items-center gap-3">
                 <svg viewBox="0 0 36 36" className="h-12 w-12 -rotate-90">
                   <circle cx="18" cy="18" r="15" fill="none" stroke="#e1d6bd" strokeWidth="4" />
-                  <circle cx="18" cy="18" r="15" fill="none" stroke="#2748f0" strokeWidth="4" strokeLinecap="round" strokeDasharray="94" strokeDashoffset="94">
+                  <circle cx="18" cy="18" r="15" fill="none" stroke="#b8862f" strokeWidth="4" strokeLinecap="round" strokeDasharray="94" strokeDashoffset="94">
                     <animate attributeName="stroke-dashoffset" values="94;4;94" dur="5s" repeatCount="indefinite" />
                   </circle>
                 </svg>

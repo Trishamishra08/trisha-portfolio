@@ -5,8 +5,8 @@ const ease = [0.22, 1, 0.36, 1]
 export function Reveal({ delay = 0, y = 40, ...props }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y, filter: 'blur(8px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.9, ease, delay }}
       {...props}
@@ -24,9 +24,9 @@ export function SplitWords({ text, className = '', delay = 0, stagger = 0.06 }) 
         return (
           <span key={i} aria-hidden className="mr-[0.25em] -mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom">
             <motion.span
-              className={`inline-block ${accent ? 'font-serif font-normal text-brand italic' : ''}`}
-              initial={{ y: '110%', rotate: 4 }}
-              whileInView={{ y: 0, rotate: 0 }}
+              className={`inline-block ${accent ? 'text-gold pr-[0.08em] font-serif font-normal normal-case italic' : ''}`}
+              initial={{ y: '110%', rotate: 4, filter: 'blur(10px)' }}
+              whileInView={{ y: 0, rotate: 0, filter: 'blur(0px)' }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.9, ease, delay: delay + i * stagger }}
             >
@@ -44,7 +44,7 @@ export function SectionHead({ num, label, title, dark = false }) {
   return (
     <div className="mb-14 md:mb-24">
       <div className="flex items-center gap-5">
-        {num && <span className={`font-serif text-3xl italic ${dark ? 'text-brand-light' : 'text-brand'}`}>{num}</span>}
+        {num && <span className="text-gold pr-1 font-serif text-3xl italic">{num}</span>}
         <motion.span
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
@@ -55,7 +55,7 @@ export function SectionHead({ num, label, title, dark = false }) {
         <span className={`text-xs font-semibold tracking-[0.3em] uppercase ${dark ? 'text-cream/60' : 'text-mute'}`}>{label}</span>
       </div>
       <h2
-        className={`mt-10 max-w-5xl font-display text-5xl leading-[1] font-extrabold tracking-tight md:text-7xl lg:text-[5.5rem] ${dark ? 'text-cream' : ''}`}
+        className={`mt-10 max-w-5xl font-display text-[7.4vw] leading-[1.05] font-bold tracking-tight uppercase md:text-6xl lg:text-7xl ${dark ? 'text-cream' : ''}`}
       >
         <SplitWords text={title} />
       </h2>

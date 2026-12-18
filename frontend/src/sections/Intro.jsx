@@ -7,7 +7,7 @@ function Letter({ ch, i, progress }) {
   // letters fill one after another: light → bold, left to right
   const s = 0.03 + i * 0.055
   const e = s + 0.3
-  const color = useTransform(progress, [s, e], ['#dbe3ff', '#2748f0'])
+  const color = useTransform(progress, [s, e], ['#ead9b3', '#9a6b1f'])
   const fontWeight = useTransform(progress, [s, e], [150, 900])
   const y = useTransform(progress, [s, e], [30, 0])
   return (
@@ -52,7 +52,7 @@ export default function Intro({ section, site }) {
         <motion.h1
           style={{ scale: wordScale, opacity: wordOpacity }}
           aria-label={word}
-          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center font-display text-[15.5vw] leading-none tracking-tighter select-none mix-blend-multiply"
+          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center font-display text-[10vw] leading-none tracking-tight select-none mix-blend-multiply"
         >
           <span aria-hidden>
             {word.split('').map((c, i) => (

@@ -31,7 +31,7 @@ export default function Skills({ section, num, site }) {
                     whileInView={{ opacity: 1, scale: 1, y: 0 }}
                     viewport={{ once: true, margin: '-30px' }}
                     transition={{ type: 'spring', stiffness: 200, damping: 16, delay: gi * 0.05 + i * 0.05 }}
-                    whileHover={{ y: -4, backgroundColor: '#2748f0', borderColor: '#2748f0', color: '#fff' }}
+                    whileHover={{ y: -4, backgroundColor: '#e0b866', borderColor: '#e0b866', color: '#14110b' }}
                     className="rounded-full border border-white/20 px-5 py-2.5 text-sm font-medium"
                   >
                     {it}

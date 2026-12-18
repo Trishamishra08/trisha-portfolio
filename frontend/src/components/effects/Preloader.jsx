@@ -82,10 +82,10 @@ export default function Preloader({ onDone }) {
               {settings.preloaderText}
             </motion.p>
             <div className="mt-6 h-px w-full overflow-hidden bg-cream/20">
-              <div className="h-full bg-brand transition-[width] duration-100" style={{ width: `${count}%` }} />
+              <div className="bg-gold-sheen h-full transition-[width] duration-100" style={{ width: `${count}%` }} />
             </div>
           </div>
-          <div className="text-right font-display text-[22vw] leading-none font-black tabular-nums md:text-[14vw]">{String(count).padStart(3, '0')}</div>
+          <div className="text-gold text-right font-display text-[22vw] leading-none font-black tabular-nums md:text-[14vw]">{String(count).padStart(3, '0')}</div>
         </motion.div>
       )}
     </AnimatePresence>

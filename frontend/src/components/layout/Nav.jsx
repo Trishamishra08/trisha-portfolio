@@ -40,13 +40,13 @@ export default function Nav({ ready }) {
 
   return (
     <>
-      <motion.div className="fixed top-0 left-0 z-[80] h-[3px] w-full origin-left bg-brand" style={{ scaleX: progress }} />
+      <motion.div className="bg-gold-sheen fixed top-0 left-0 z-[80] h-[3px] w-full origin-left" style={{ scaleX: progress }} />
       <motion.header
         initial={{ y: -80, opacity: 0 }}
         animate={ready ? { y: 0, opacity: 1 } : {}}
         transition={{ duration: 0.8 }}
         className={`fixed top-0 right-0 left-0 z-[70] flex items-center justify-between px-6 py-4 transition-all duration-500 md:px-12 ${
-          scrolled ? 'bg-white/80 backdrop-blur-md shadow-[0_1px_0_rgba(10,14,26,.08)]' : ''
+          scrolled ? 'bg-paper/80 backdrop-blur-md shadow-[0_1px_0_rgba(154,107,31,.18)]' : ''
         }`}
       >
         <button onClick={() => firstId && scrollToId(anchorId(firstId))} className="flex items-center gap-2 font-display text-xl font-extrabold tracking-tight">

@@ -11,7 +11,7 @@ export default function Ambient() {
   return (
     <div aria-hidden className="fixed inset-0 -z-10 overflow-hidden bg-base">
       <motion.div style={{ x: x1, y: y1 }} className="absolute h-[42rem] w-[42rem] rounded-full bg-cream-deep/70 blur-[110px]" />
-      <motion.div style={{ x: x2, y: y2 }} className="absolute h-[34rem] w-[34rem] rounded-full bg-sky/80 blur-[120px]" />
+      <motion.div style={{ x: x2, y: y2 }} className="absolute h-[34rem] w-[34rem] rounded-full bg-gold/25 blur-[120px]" />
       <div className="absolute inset-0 mx-auto max-w-[1400px] border-x border-ink/[0.05]" />
       <div className="absolute inset-0 mx-auto grid max-w-[1400px] grid-cols-3">
         <span className="border-r border-ink/[0.04]" />

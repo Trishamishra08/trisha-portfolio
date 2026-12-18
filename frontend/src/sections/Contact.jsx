@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useRef, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import GoldScene from '../components/effects/GoldScene'
 import { API_URL, sendMessage } from '../api/client'
 import Section from '../components/ui/Section'
 import { Reveal, SplitWords } from '../components/ui/Reveal'
@@ -10,6 +11,9 @@ export default function Contact({ section, num, site }) {
   const { settings } = site
   const { headingTop, headingBottom, blurb, successText, errorText } = section.content
   const [status, setStatus] = useState('idle')
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
+  const markY = useTransform(scrollYProgress, [0.5, 1], ['40%', '0%'])
 
   async function onSubmit(e) {
     e.preventDefault()
@@ -44,16 +48,14 @@ export default function Contact({ section, num, site }) {
 
   return (
     <Section id="contact" variant="dark" bleed>
-      <motion.div
-        animate={{ rotate: 360 }}
-        transition={{ repeat: Infinity, duration: 50, ease: 'linear' }}
-        className="pointer-events-none absolute -right-48 -bottom-48 h-[40rem] w-[40rem] rounded-full border border-brand/40"
-      />
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-[28rem] w-[50rem] -translate-x-1/2 rounded-full bg-brand/30 blur-[120px]" />
+      <div ref={ref} className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black_78%,transparent_92%)]">
+        <GoldScene progress={scrollYProgress} dark pieces={8} steamAt={['80%', '30%']} />
+      </div>
+      <div className="pointer-events-none absolute -top-32 left-1/2 h-[28rem] w-[50rem] -translate-x-1/2 rounded-full bg-gold/25 blur-[120px]" />
 
       <div className="relative mx-auto max-w-[1400px] px-6 pt-32 pb-10 md:px-12 md:pt-48">
         <div className="flex items-center gap-5">
-          {num && <span className="font-serif text-3xl text-brand-light italic">{num}</span>}
+          {num && <span className="text-gold pr-1 font-serif text-3xl italic">{num}</span>}
           <motion.span
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
@@ -64,7 +66,7 @@ export default function Contact({ section, num, site }) {
           <span className="text-xs font-semibold tracking-[0.3em] text-cream/60 uppercase">{section.label}</span>
         </div>
 
-        <h2 className="mt-10 font-display text-[16vw] leading-[0.88] font-black tracking-tighter md:text-[11vw]">
+        <h2 className="mt-10 font-display text-[10.5vw] leading-[0.95] font-black tracking-tight uppercase md:text-[7.5vw]">
           <SplitWords text={headingTop} stagger={0.1} />
           <br />
           <SplitWords text={headingBottom} delay={0.2} stagger={0.1} />
@@ -80,7 +82,7 @@ export default function Contact({ section, num, site }) {
                   href={l.h}
                   target={l.h.startsWith('http') ? '_blank' : undefined}
                   rel="noreferrer"
-                  className="rounded-full border border-white/30 px-6 py-3 font-semibold transition hover:border-brand hover:bg-brand"
+                  className="rounded-full border border-white/30 px-6 py-3 font-semibold transition hover:border-brand-light hover:bg-brand-light hover:text-ink"
                 >
                   {l.l} ↗
                 </a>
@@ -96,7 +98,7 @@ export default function Contact({ section, num, site }) {
               <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
               <button
                 disabled={status === 'sending'}
-                className="mt-4 rounded-full bg-brand px-10 py-4 font-semibold text-white transition hover:bg-white hover:text-ink disabled:opacity-60"
+                className="bg-gold-sheen mt-4 rounded-full px-10 py-4 font-semibold text-ink shadow-[0_10px_30px_-10px_rgba(224,184,102,0.6)] transition hover:brightness-110 disabled:opacity-60"
               >
                 {status === 'sending' ? 'Sending…' : 'Send message →'}
               </button>
@@ -108,7 +110,17 @@ export default function Contact({ section, num, site }) {
           </Reveal>
         </div>
 
-        <footer className="mt-28 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-6 text-sm text-cream/60">
+        {/* giant wordmark that rises into place as the page ends */}
+        <div aria-hidden className="mt-28 overflow-hidden select-none">
+          <motion.div
+            style={{ y: markY }}
+            className="text-gold text-center font-display text-[17vw] leading-[0.85] font-black tracking-tight whitespace-nowrap uppercase md:text-[14vw]"
+          >
+            {settings.firstName}
+          </motion.div>
+        </div>
+
+        <footer className="mt-6 flex flex-wrap justify-between gap-4 border-t border-white/15 pt-6 text-sm text-cream/60">
           <span>
             © {YEAR} {settings.firstName} {settings.lastName}
           </span>

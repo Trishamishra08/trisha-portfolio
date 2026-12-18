@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { initLenis } from './hooks/useLenis'
 import Preloader from './components/effects/Preloader'
 import Cursor from './components/effects/Cursor'
@@ -17,7 +18,7 @@ export default function App() {
   // numbers follow display order, so hiding or moving a section renumbers the rest
   const numbered = site.sections.filter((s) => s.enabled && registry[s.key]?.numbered).map((s) => s.key)
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Preloader onDone={() => setReady(true)} />
       <Cursor />
       <Ambient />
@@ -33,6 +34,6 @@ export default function App() {
           return <C key={section.key} section={section} num={num} site={site} ready={ready} />
         })}
       </main>
-    </>
+    </MotionConfig>
   )
 }

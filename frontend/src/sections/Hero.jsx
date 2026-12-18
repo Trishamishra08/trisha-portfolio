@@ -3,6 +3,7 @@ import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { scrollToId } from '../hooks/useLenis'
 import Media from '../components/ui/Media'
 import HeroShape from '../components/effects/HeroShape'
+import GoldScene from '../components/effects/GoldScene'
 
 const Hero3D = lazy(() => import('../components/effects/Hero3D'))
 const ease = [0.22, 1, 0.36, 1]
@@ -21,7 +22,12 @@ function canUse3D() {
 function Line({ children, delay, ready, className = '' }) {
   return (
     <span className="block overflow-hidden pb-[0.12em]">
-      <motion.span className={`block ${className}`} initial={{ y: '115%' }} animate={ready ? { y: 0 } : {}} transition={{ duration: 1.1, ease, delay }}>
+      <motion.span
+        className={`block ${className}`}
+        initial={{ y: '115%', filter: 'blur(14px)', letterSpacing: '0.12em' }}
+        animate={ready ? { y: 0, filter: 'blur(0px)', letterSpacing: '0em' } : {}}
+        transition={{ duration: 1.3, ease, delay }}
+      >
         {children}
       </motion.span>
     </span>
@@ -44,14 +50,23 @@ export default function Hero({ section, site, ready: loaded }) {
   const yText = useTransform(scrollYProgress, [0, 1], [0, 140])
   const yShape = useTransform(scrollYProgress, [0, 1], [0, -200])
   const fade = useTransform(scrollYProgress, [0, 0.85], [1, 0])
+  const pushIn = useTransform(scrollYProgress, [0, 1], [1, 1.18]) // slow camera push-in as you scroll
   const hasWork = site.sections.some((s) => s.key === 'work' && s.enabled)
   const hasContact = site.sections.some((s) => s.key === 'contact' && s.enabled)
 
   return (
     <section id="hero" ref={ref} className="relative flex min-h-screen flex-col justify-between overflow-hidden pt-28">
+      {/* warm glow the shape sits in, like a spotlit product */}
+      <div aria-hidden className="pointer-events-none absolute top-[10%] right-[-10%] z-0 h-[44rem] w-[44rem] rounded-full bg-[radial-gradient(circle,rgba(224,184,102,0.35),transparent_65%)]" />
+      <GoldScene progress={scrollYProgress} ready={ready} />
+      {/* soft paper wash so the ribbons never fight the copy */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_55%_45%_at_25%_62%,rgba(250,246,238,0.92),rgba(250,246,238,0.6)_55%,transparent_80%)]"
+      />
       <motion.div
-        style={{ y: yShape }}
-        className="absolute top-[14%] right-[-18%] z-0 h-[22rem] w-[22rem] sm:right-[-6%] md:right-[2%] md:h-[34rem] md:w-[34rem] lg:h-[40rem] lg:w-[40rem]"
+        style={{ y: yShape, scale: pushIn }}
+        className="absolute top-[14%] right-[-18%] z-[1] h-[22rem] w-[22rem] sm:right-[-6%] md:right-[2%] md:h-[34rem] md:w-[34rem] lg:h-[40rem] lg:w-[40rem]"
       >
         {banner ? (
           <Media media={banner} sizes="(min-width: 1024px) 40rem, (min-width: 768px) 34rem, 22rem" className="h-full w-full rounded-[3rem] object-cover" />
@@ -80,11 +95,11 @@ export default function Hero({ section, site, ready: loaded }) {
           </motion.p>
         )}
 
-        <h1 className="font-display text-[19vw] leading-[0.86] font-black tracking-tighter sm:text-[16vw] lg:text-[13vw]">
+        <h1 className="font-display text-[14vw] leading-[0.95] font-black tracking-tight uppercase sm:text-[12vw] lg:text-[10vw]">
           <Line ready={ready} delay={0.15}>
             {settings.firstName}
           </Line>
-          <Line ready={ready} delay={0.3} className="font-serif font-normal text-brand italic">
+          <Line ready={ready} delay={0.3} className="text-gold pr-[0.1em] font-serif text-[1.15em] font-normal normal-case italic">
             {settings.lastName}
           </Line>
         </h1>
@@ -130,7 +145,7 @@ export default function Hero({ section, site, ready: loaded }) {
             {[...settings.marquee, ...settings.marquee].map((m, i) => (
               <span key={i} className="flex items-center gap-12 whitespace-nowrap">
                 {m}
-                <span className="text-xl text-brand not-italic">✦</span>
+                <span className="text-gold text-xl not-italic">✦</span>
               </span>
             ))}
           </div>

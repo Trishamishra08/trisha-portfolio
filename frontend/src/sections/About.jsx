@@ -23,7 +23,7 @@ function Counter({ to, suffix }) {
 
 function Word({ children, progress, range }) {
   const opacity = useTransform(progress, range, [0.18, 1])
-  const color = useTransform(progress, range, ['#0a0e1a', '#2748f0'])
+  const color = useTransform(progress, range, ['#14110b', '#9a6b1f'])
   return (
     <motion.span style={{ opacity, color }} className="mr-[0.28em] inline-block">
       {children}

@@ -19,33 +19,35 @@ function Scene() {
 
   return (
     <>
-      <ambientLight intensity={0.9} />
-      <directionalLight position={[3, 4, 5]} intensity={2.2} />
-      <directionalLight position={[-4, -2, -3]} intensity={0.8} color="#6b88ff" />
+      {/* warm key + cool-cream rim: faceted gold reads like a polished object */}
+      <ambientLight intensity={0.7} color="#fff3d6" />
+      <directionalLight position={[3, 4, 5]} intensity={2.6} color="#fff1cc" />
+      <directionalLight position={[-4, -2, -3]} intensity={1.1} color="#f5ecd9" />
+      <pointLight position={[0, 0, 4]} intensity={6} distance={10} color="#ffd98a" />
 
       <group ref={group}>
         <mesh>
           <icosahedronGeometry args={[1.5, 1]} />
-          <meshStandardMaterial color="#2748f0" flatShading roughness={0.35} metalness={0.2} />
+          <meshStandardMaterial color="#c9973f" flatShading roughness={0.28} metalness={0.55} />
         </mesh>
         <mesh scale={1.22}>
           <icosahedronGeometry args={[1.5, 1]} />
-          <meshBasicMaterial color="#0a0e1a" wireframe />
+          <meshBasicMaterial color="#14110b" wireframe transparent opacity={0.45} />
         </mesh>
         <mesh rotation={[Math.PI / 2.4, 0, 0]}>
-          <torusGeometry args={[2.3, 0.04, 16, 100]} />
-          <meshStandardMaterial color="#f6f0e4" />
+          <torusGeometry args={[2.3, 0.05, 16, 120]} />
+          <meshStandardMaterial color="#e0b866" roughness={0.2} metalness={0.6} />
         </mesh>
       </group>
 
       <group ref={orbit}>
         <mesh position={[2.9, 0, 0]}>
           <sphereGeometry args={[0.22, 24, 24]} />
-          <meshStandardMaterial color="#f6f0e4" />
+          <meshStandardMaterial color="#f1d38c" roughness={0.25} metalness={0.5} />
         </mesh>
         <mesh position={[-2.6, 0.8, 0]}>
           <octahedronGeometry args={[0.28]} />
-          <meshStandardMaterial color="#0a0e1a" flatShading />
+          <meshStandardMaterial color="#14110b" flatShading />
         </mesh>
       </group>
     </>
