@@ -1,0 +1,31 @@
+# dependencies & builds
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# env: only the examples are committed
+.env
+.env.*
+!.env.example
+
+# backend local uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?
+
+# deploy
+.vercel
+.claude/settings.local.json
