@@ -40,4 +40,14 @@ public class Project extends ListItem implements HasCover {
   @Pattern(regexp = "exnshop|jaipurio|sada|image", message = "Unknown mock-up") private String mockup = "image";
 
   @Column(name = "cover_id") @JsonSerialize(using = ToStringSerializer.class) private Long cover;
+
+  /** A short video of the live site (MP4 or WebM), played in the showcase's browser frame. */
+  @Column(name = "clip_id") @JsonSerialize(using = ToStringSerializer.class) private Long clip;
+
+  /** Up to four extra screenshots (media ids) that float beside the clip. */
+  @Convert(converter = StringListConverter.class) @Column(columnDefinition = "TEXT")
+  @Size(max = 4, message = "Up to four screens") private List<@Pattern(regexp = "^[0-9]+$", message = "Not an image id") String> screens = new ArrayList<>();
+
+  /** How the screens are drawn: in phone frames, or as small browser windows. */
+  @Column(name = "screen_style") @Pattern(regexp = "phone|wide", message = "Choose phone or wide") private String screenStyle = "phone";
 }

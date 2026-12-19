@@ -41,11 +41,11 @@ for (const s of site.sections) {
 }
 console.log('sections', site.sections.length)
 
-// uploads a bundled picture (frontend/public/...) to the media library and returns its id
+// uploads a bundled picture or clip (frontend/public/...) to the media library and returns its id
 async function upload(media) {
   const form = new FormData()
   const bytes = await readFile(new URL('../frontend/public' + media.url, import.meta.url))
-  form.append('file', new Blob([bytes], { type: 'image/jpeg' }), media.url.split('/').pop())
+  form.append('file', new Blob([bytes], { type: media.url.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg' }), media.url.split('/').pop())
   form.append('alt', media.alt ?? '')
   const res = await fetch(API + '/api/v1/admin/media', { method: 'POST', headers: { Origin: ORIGIN, Cookie: cookie }, body: form })
   const json = await res.json()
@@ -53,14 +53,21 @@ async function upload(media) {
   return json.data.id
 }
 
-// projects are matched by slug so their ids and uploaded covers survive; new ones are added.
-// A bundled cover is uploaded only when the project has none yet.
+// projects are matched by slug so their ids and uploaded media survive; new ones are added.
+// A bundled cover, clip or set of screens is uploaded only when the project has none yet,
+// so whatever was chosen in the admin panel is never replaced.
 const projects = await call('GET', '/admin/projects')
 for (const p of site.projects) {
-  const { cover, ...fields } = p
+  const { cover, clip, screens, screenStyle, ...fields } = p
   const found = projects.find((x) => x.slug === p.slug)
-  const bundled = cover?.url?.startsWith('/') && !found?.cover
-  if (bundled) fields.cover = await upload(cover)
+  const local = (m) => m?.url?.startsWith('/')
+  if (local(cover) && !found?.cover) fields.cover = await upload(cover)
+  if (local(clip) && !found?.clip) fields.clip = await upload(clip)
+  if (screens?.length && screens.every(local) && !found?.screens?.length) {
+    fields.screens = []
+    for (const m of screens) fields.screens.push(await upload(m))
+    fields.screenStyle = screenStyle
+  }
   if (found) await call('PATCH', `/admin/projects/${found.id}`, fields)
   else await call('POST', '/admin/projects', fields)
 }

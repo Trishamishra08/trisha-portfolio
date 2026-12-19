@@ -87,7 +87,7 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(MaxUploadSizeExceededException.class)
   ResponseEntity<Map<String, Object>> tooBig(MaxUploadSizeExceededException e) {
-    return reply(HttpStatus.PAYLOAD_TOO_LARGE, "File is larger than 5 MB", null);
+    return reply(HttpStatus.PAYLOAD_TOO_LARGE, "File is too large (videos up to 25 MB, other files 5 MB)", null);
   }
 
   @ExceptionHandler(MissingServletRequestPartException.class)

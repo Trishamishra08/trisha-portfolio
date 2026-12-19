@@ -127,6 +127,7 @@ const listMeta = { published: z.boolean().default(true) }
 
 export const ACCENTS = ['brand', 'cream', 'ink']
 export const MOCKUPS = ['exnshop', 'jaipurio', 'sada', 'image']
+export const SCREEN_STYLES = ['phone', 'wide']
 
 const projectBase = {
   slug: z
@@ -145,9 +146,18 @@ const projectBase = {
   accent: z.enum(ACCENTS),
   /** A built-in CSS mock-up, or "image" to show the uploaded cover. */
   mockup: z.enum(MOCKUPS),
+  /** How the extra screens are drawn: phone frames or small browser windows. */
+  screenStyle: z.enum(SCREEN_STYLES).default('phone'),
 }
-export const ProjectInputSchema = z.object({ ...projectBase, ...listMeta, cover: mediaInput })
-export const ProjectSchema = z.object({ ...projectBase, cover: mediaOutput })
+export const ProjectInputSchema = z.object({
+  ...projectBase,
+  ...listMeta,
+  cover: mediaInput,
+  /** A short MP4/WebM of the live site, played in the showcase. */
+  clip: mediaInput,
+  screens: z.array(objectId).max(4).default([]),
+})
+export const ProjectSchema = z.object({ ...projectBase, cover: mediaOutput, clip: mediaOutput.optional(), screens: z.array(MediaRefSchema).max(4).default([]) })
 
 const serviceBase = { title: text(80).min(1), body: text(400), tags: z.array(text(30)).max(6) }
 export const ServiceInputSchema = z.object({ ...serviceBase, ...listMeta })

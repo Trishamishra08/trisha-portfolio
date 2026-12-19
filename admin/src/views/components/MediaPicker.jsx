@@ -6,9 +6,11 @@ import MediaThumb from './MediaThumb.jsx'
 import UploadForm from './UploadForm.jsx'
 import { Button } from './ui.jsx'
 
-const matches = (m, accept) => (accept === 'pdf' ? m.mime === 'application/pdf' : accept === 'image' ? m.mime.startsWith('image/') : true)
+const matches = (m, accept) =>
+  accept === 'pdf' ? m.mime === 'application/pdf' : accept === 'image' ? m.mime.startsWith('image/') : accept === 'video' ? m.mime.startsWith('video/') : true
+const TITLES = { pdf: 'Choose a PDF', image: 'Choose an image', video: 'Choose a video' }
 
-/** Form control for an image (or PDF) field: shows the current choice, opens the library to pick or upload. */
+/** Form control for an image, video or PDF field: shows the current choice, opens the library to pick or upload. */
 export default function MediaPicker({ value, onChange, accept = 'image' }) {
   const { items, byId, upload } = useMedia()
   const { push } = useToast()
@@ -27,7 +29,7 @@ export default function MediaPicker({ value, onChange, accept = 'image' }) {
       </div>
       {value && !current && <p className="w-full text-sm text-danger">The selected file was not found in the library.</p>}
 
-      <Dialog open={open} onClose={() => setOpen(false)} title={accept === 'pdf' ? 'Choose a PDF' : 'Choose an image'} wide>
+      <Dialog open={open} onClose={() => setOpen(false)} title={TITLES[accept] ?? 'Choose a file'} wide>
         <UploadForm
           accept={accept}
           compact

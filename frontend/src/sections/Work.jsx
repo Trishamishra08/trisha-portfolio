@@ -5,7 +5,6 @@ import { Glow, Kicker, Title } from '../components/ui/Slide'
 import { btn, ease } from '../components/ui/styles'
 import Media from '../components/ui/Media'
 import { mockups } from '../components/mockups/registry'
-import { projectMedia } from '../content/projectMedia'
 
 const STEP = 90 // scroll distance that moves to the next project
 const GAP_MS = 300 // a pause this long ends a scroll gesture; one gesture moves one project
@@ -15,8 +14,7 @@ const pad = (n) => String(n).padStart(2, '0')
 const host = (url) => url?.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
 /** An extra screen that floats in beside the browser frame: a phone, or a small browser card. */
-function Screen({ s, i, rx, ry }) {
-  const phone = s.kind === 'phone'
+function Screen({ s, i, phone, rx, ry }) {
   // a little parallax: the screens drift further than the frame as it tilts
   const x = useTransform(ry, (v) => v * (2 + i))
   const y = useTransform(rx, (v) => -v * (2 + i))
@@ -36,7 +34,7 @@ function Screen({ s, i, rx, ry }) {
       <div className="animate-float" style={{ animationDelay: `${-i * 3}s` }}>
         {phone ? (
           <div className="rounded-[1.6rem] bg-forest-deep p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-cream/20">
-            <img src={s.src} alt={s.alt} loading="lazy" className="aspect-[9/19.5] w-full rounded-[1.2rem] object-cover object-top" />
+            <img src={s.url} alt={s.alt} loading="lazy" className="aspect-[9/19.5] w-full rounded-[1.2rem] object-cover object-top" />
           </div>
         ) : (
           <div className="overflow-hidden rounded-xl bg-forest-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-cream/20">
@@ -45,7 +43,7 @@ function Screen({ s, i, rx, ry }) {
               <span className="h-1.5 w-1.5 rounded-full bg-terra-light/70" />
               <span className="h-1.5 w-1.5 rounded-full bg-cream/40" />
             </div>
-            <img src={s.src} alt={s.alt} loading="lazy" className="aspect-[16/8] w-full object-cover" />
+            <img src={s.url} alt={s.alt} loading="lazy" className="aspect-[16/8] w-full object-cover" />
           </div>
         )}
       </div>
@@ -66,7 +64,10 @@ function Showcase({ p }) {
   const rotateX = useSpring(rx, { stiffness: 120, damping: 18 })
   const rotateY = useSpring(ry, { stiffness: 120, damping: 18 })
   const [hover, setHover] = useState(false)
-  const media = projectMedia[p.slug]
+  const clip = p.clip?.url
+  const phone = p.screenStyle !== 'wide'
+  // phones sit one on each side; a browser card takes the whole corner, so only one fits
+  const screens = (p.screens ?? []).slice(0, phone ? 2 : 1)
   const image = p.cover && (p.mockup === 'image' || !mockups[p.mockup])
   const Mock = mockups[p.mockup]
 
@@ -103,11 +104,11 @@ function Showcase({ p }) {
           <span className="ml-3 truncate rounded-full bg-forest-deep/60 px-3 py-1 text-[11px] text-sand">{host(p.url) || `${p.slug}.app`}</span>
         </div>
         <div ref={shot} className="relative min-h-0 flex-1 overflow-hidden bg-cream">
-          {media?.clip ? (
+          {clip ? (
             <video
-              key={media.clip}
-              src={media.clip}
-              poster={media.poster}
+              key={clip}
+              src={clip}
+              poster={p.cover?.url}
               autoPlay
               muted
               loop
@@ -134,8 +135,8 @@ function Showcase({ p }) {
           )}
         </div>
       </div>
-      {media?.screens?.map((s, i) => (
-        <Screen key={s.src} s={s} i={i} rx={rotateX} ry={rotateY} />
+      {screens.map((s, i) => (
+        <Screen key={s.url} s={s} i={i} phone={phone} rx={rotateX} ry={rotateY} />
       ))}
     </motion.div>
   )

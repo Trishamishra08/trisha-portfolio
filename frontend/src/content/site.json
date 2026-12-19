@@ -228,7 +228,26 @@
         "height": 2916,
         "alt": "HG Enterprises storefront, full home page",
         "lqip": null
-      }
+      },
+      "clip": {
+        "id": "clip-hg",
+        "url": "/clips/hg-enterprises.mp4",
+        "width": 0,
+        "height": 0,
+        "alt": "HG Enterprises: a short recording of the live site",
+        "format": "mp4"
+      },
+      "screens": [
+        {
+          "id": "scr-hg-1",
+          "url": "/images/projects/hg-hero.jpg",
+          "width": 1000,
+          "height": 0,
+          "alt": "HG Enterprises home page hero",
+          "format": "jpg"
+        }
+      ],
+      "screenStyle": "wide"
     },
     {
       "slug": "exnshop",
@@ -254,7 +273,34 @@
       ],
       "accent": "brand",
       "mockup": "exnshop",
-      "cover": null
+      "cover": null,
+      "clip": {
+        "id": "clip-ex",
+        "url": "/clips/exnshop.mp4",
+        "width": 0,
+        "height": 0,
+        "alt": "Exnshop: a short recording of the live site",
+        "format": "mp4"
+      },
+      "screens": [
+        {
+          "id": "scr-ex-1",
+          "url": "/images/projects/exnshop-home.jpg",
+          "width": 420,
+          "height": 0,
+          "alt": "Exnshop mobile home screen",
+          "format": "jpg"
+        },
+        {
+          "id": "scr-ex-2",
+          "url": "/images/projects/exnshop-login.jpg",
+          "width": 420,
+          "height": 0,
+          "alt": "Exnshop mobile login screen",
+          "format": "jpg"
+        }
+      ],
+      "screenStyle": "phone"
     },
     {
       "slug": "jaipurio",
@@ -292,7 +338,34 @@
         "height": 2916,
         "alt": "Jaipurio storefront, full home page",
         "lqip": null
-      }
+      },
+      "clip": {
+        "id": "clip-jp",
+        "url": "/clips/jaipurio.mp4",
+        "width": 0,
+        "height": 0,
+        "alt": "Jaipurio: a short recording of the live site",
+        "format": "mp4"
+      },
+      "screens": [
+        {
+          "id": "scr-jp-1",
+          "url": "/images/projects/jaipurio-home.jpg",
+          "width": 420,
+          "height": 0,
+          "alt": "Jaipurio mobile home screen",
+          "format": "jpg"
+        },
+        {
+          "id": "scr-jp-2",
+          "url": "/images/projects/jaipurio-login.jpg",
+          "width": 420,
+          "height": 0,
+          "alt": "Jaipurio mobile login screen",
+          "format": "jpg"
+        }
+      ],
+      "screenStyle": "phone"
     }
   ],
   "services": [

@@ -49,6 +49,9 @@ export default function Field({ def, value, error, onChange }) {
     case 'media':
       control = <MediaPicker value={value ?? null} onChange={onChange} accept={def.accept} />
       break
+    case 'mediaList':
+      control = <MediaListInput value={value ?? []} onChange={onChange} accept={def.accept} max={def.max ?? 4} />
+      break
     default:
       control = <input {...common} type={def.inputType ?? 'text'} value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={input} />
   }
@@ -59,6 +62,37 @@ export default function Field({ def, value, error, onChange }) {
       {control}
       {def.help && <p id={`${id}-help`} className="text-sm text-mute">{def.help}</p>}
       {error && <p id={`${id}-err`} role="alert" className="text-sm text-danger">{error}</p>}
+    </div>
+  )
+}
+
+/** Several media picks (ids) in order: change, remove, reorder, add up to max. */
+function MediaListInput({ value, onChange, accept, max }) {
+  const set = (i, id) => onChange(id == null ? value.filter((_, j) => j !== i) : value.map((x, j) => (j === i ? id : x)))
+  const move = (i, d) => {
+    const j = i + d
+    if (j < 0 || j >= value.length) return
+    const next = [...value]
+    ;[next[i], next[j]] = [next[j], next[i]]
+    onChange(next)
+  }
+  return (
+    <div className="grid gap-3">
+      {value.map((id, i) => (
+        <div key={`${id}-${i}`} className="flex flex-wrap items-center gap-3 rounded-2xl border border-ink/10 p-3">
+          <span className="w-6 text-sm font-semibold text-mute">{i + 1}</span>
+          <div className="flex-1"><MediaPicker value={id} onChange={(v) => set(i, v)} accept={accept} /></div>
+          <div className="flex gap-1">
+            <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up" className="grid size-9 place-items-center rounded-full border border-ink/15 disabled:opacity-30">↑</button>
+            <button type="button" onClick={() => move(i, 1)} disabled={i === value.length - 1} aria-label="Move down" className="grid size-9 place-items-center rounded-full border border-ink/15 disabled:opacity-30">↓</button>
+          </div>
+        </div>
+      ))}
+      {value.length < max && (
+        <div className="rounded-2xl border border-dashed border-ink/20 p-3">
+          <MediaPicker key={value.length} value={null} onChange={(v) => v && onChange([...value, v])} accept={accept} />
+        </div>
+      )}
     </div>
   )
 }

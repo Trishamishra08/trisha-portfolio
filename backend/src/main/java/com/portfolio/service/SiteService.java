@@ -70,7 +70,11 @@ public class SiteService {
     ids.add(s.getResume());
     ids.add(s.getOgImage());
     secs.forEach(x -> { ids.add(x.getImages().getPortrait()); ids.add(x.getImages().getBanner()); });
-    projs.forEach(p -> ids.add(p.getCover()));
+    projs.forEach(p -> {
+      ids.add(p.getCover());
+      ids.add(p.getClip());
+      p.getScreens().forEach(x -> ids.add(Long.parseLong(x)));
+    });
     ids.remove(null);
     Map<Long, MediaRef> refs = media.findAllById(ids).stream().collect(Collectors.toMap(Media::getId, MediaRef::of));
     Function<Long, MediaRef> ref = id -> id == null ? null : refs.get(id);
@@ -120,6 +124,8 @@ public class SiteService {
 
   private static Map<String, Object> projectView(Project p, Function<Long, MediaRef> ref) {
     return map("slug", p.getSlug(), "name", p.getName(), "kind", p.getKind(), "url", p.getUrl(), "period", p.getPeriod(), "commits", p.getCommits(), "role", p.getRole(),
-        "summary", p.getSummary(), "stack", p.getStack(), "highlights", p.getHighlights(), "accent", p.getAccent(), "mockup", p.getMockup(), "cover", ref.apply(p.getCover()));
+        "summary", p.getSummary(), "stack", p.getStack(), "highlights", p.getHighlights(), "accent", p.getAccent(), "mockup", p.getMockup(), "cover", ref.apply(p.getCover()),
+        "clip", ref.apply(p.getClip()), "screens", p.getScreens().stream().map(x -> ref.apply(Long.parseLong(x))).filter(java.util.Objects::nonNull).toList(),
+        "screenStyle", p.getScreenStyle());
   }
 }

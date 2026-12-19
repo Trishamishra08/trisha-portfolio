@@ -99,7 +99,7 @@ public class SeedService {
       sections.save(sec);
     }
 
-    fill(site.get("projects"), Project::new, projects, "cover");
+    fill(site.get("projects"), Project::new, projects, "cover", "clip", "screens");
     fill(site.get("services"), ServiceItem::new, services);
     fill(site.get("skillGroups"), SkillGroup::new, skills);
     fill(site.get("steps"), Step::new, steps);

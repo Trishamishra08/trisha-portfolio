@@ -138,5 +138,9 @@ public class CollectionService {
 
   private void checkCover(ListItem item) {
     if (item instanceof HasCover c) media.requireExists(c.getCover(), "cover");
+    if (item instanceof Project p) {
+      media.requireKind(p.getClip(), "clip", "video/", "Choose a video for the clip");
+      for (String s : p.getScreens()) media.requireKind(Long.parseLong(s), "screens", "image/", "Screens must be images");
+    }
   }
 }

@@ -17,8 +17,8 @@ spring:
     hibernate.ddl-auto: none        # the schema belongs to Flyway (db/migration), never to Hibernate
   flyway.enabled: true
   servlet.multipart:
-    max-file-size: 5MB
-    max-request-size: 6MB
+    max-file-size: 25MB     # videos; images and PDFs are held to 5 MB in MediaService
+    max-request-size: 26MB
   jackson.default-property-inclusion: always
 
 app:
