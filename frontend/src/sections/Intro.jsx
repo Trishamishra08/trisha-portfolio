@@ -10,8 +10,7 @@ const TRAVEL = 1100 // px of scrolling to fill the whole word
 function Letter({ ch, i, n, progress, accent, active }) {
   const s = 0.04 + i * (0.66 / n)
   const e = s + 0.2
-  const fill = useTransform(progress, [s, e], ['rgba(239,229,208,0.22)', accent ? '#dd9a66' : '#efe5d0'])
-  const fontWeight = useTransform(progress, [s, e], [100, 500]) // thin and faint on arrival, medium when filled
+  const fill = useTransform(progress, [s, e], ['rgba(239,229,208,0)', accent ? '#dd9a66' : '#efe5d0'])
   const y = useTransform(progress, [s, e], [18, 0])
   const scale = useTransform(progress, [s, e], [0.92, 1])
   return (
@@ -22,7 +21,7 @@ function Letter({ ch, i, n, progress, accent, active }) {
       animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: -30 }}
       transition={{ duration: 0.8, ease, delay: active ? 0.5 + i * 0.06 : 0 }}
     >
-      <motion.span className="inline-block" style={{ color: fill, fontWeight, y, scale }}>
+      <motion.span className="inline-block [-webkit-text-stroke:1px_rgba(239,229,208,0.5)]" style={{ color: fill, y, scale }}>
         {ch}
       </motion.span>
     </motion.span>
@@ -81,7 +80,7 @@ export default function Intro({ section, site }) {
       <motion.h1
         aria-label={word}
         style={{ scale: wordScale }}
-        className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center font-sans text-[clamp(2.6rem,8.5vw,7.5rem)] leading-none tracking-[0.12em] uppercase drop-shadow-[0_6px_30px_rgba(11,24,19,0.55)]"
+        className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center font-display text-[clamp(2.2rem,6.4vw,5.6rem)] leading-none tracking-[0.14em] uppercase drop-shadow-[0_6px_30px_rgba(11,24,19,0.55)]"
       >
         <span aria-hidden className="flex">
           {letters.map((c, i) => (
