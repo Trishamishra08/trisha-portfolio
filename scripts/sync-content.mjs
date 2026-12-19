@@ -1,11 +1,18 @@
-// Copies the bundled content (frontend/src/content/site.json) into the running backend's database
-// through the admin API, then publishes it. Uploaded images and project covers are left alone.
+// Brings the bundled content (frontend/src/content/site.json) into the running backend's database
+// through the admin API. The admin panel is the source of truth, so by default this only ADDS what
+// the database lacks: new section labels, new projects, a project's clip / screens / cover when it
+// has none, and list items when a list is empty. Nothing you edited in the admin panel changes, and
+// nothing is published: review it in the admin panel and press Publish.
 //
-//   node scripts/sync-content.mjs
+//   node scripts/sync-content.mjs               add what is missing
+//   node scripts/sync-content.mjs --overwrite   replace settings, section text, project text and
+//                                               lists with site.json, then publish
 //
 // Env: API_URL (default http://localhost:4000), ADMIN_ORIGIN (default http://localhost:5174),
 //      ADMIN_EMAIL / ADMIN_PASSWORD (default: backend/.env, then the dev admin).
 import { readFile } from 'node:fs/promises'
+
+const OVERWRITE = process.argv.includes('--overwrite')
 
 const API = process.env.API_URL ?? 'http://localhost:4000'
 const ORIGIN = process.env.ADMIN_ORIGIN ?? 'http://localhost:5174'
@@ -39,16 +46,29 @@ await call('POST', '/auth/login', {
   password: process.env.ADMIN_PASSWORD ?? local.ADMIN_PASSWORD ?? 'admin-password-123',
 })
 
-// settings: text fields only, so an uploaded résumé or share image stays
-const { resume, ogImage, ...text } = site.settings
-const current = await call('GET', '/admin/settings')
-await call('PUT', '/admin/settings', { ...current, ...text })
-console.log('settings')
+console.log(OVERWRITE ? 'mode: overwrite with site.json' : 'mode: add what is missing (admin edits are kept)')
 
-for (const s of site.sections) {
-  await call('PATCH', `/admin/sections/${s.key}`, { navLabel: s.navLabel, label: s.label, title: s.title, content: s.content })
+// settings: text fields only, so an uploaded résumé or share image stays
+if (OVERWRITE) {
+  const { resume, ogImage, ...text } = site.settings
+  const current = await call('GET', '/admin/settings')
+  await call('PUT', '/admin/settings', { ...current, ...text })
+  console.log('settings replaced')
 }
-console.log('sections', site.sections.length)
+
+const dbSections = await call('GET', '/admin/sections')
+for (const s of site.sections) {
+  if (OVERWRITE) {
+    await call('PATCH', `/admin/sections/${s.key}`, { navLabel: s.navLabel, label: s.label, title: s.title, content: s.content })
+    continue
+  }
+  const have = dbSections.find((x) => x.key === s.key)?.content ?? {}
+  const missing = Object.fromEntries(Object.entries(s.content).filter(([k]) => !(k in have)))
+  if (Object.keys(missing).length) {
+    await call('PATCH', `/admin/sections/${s.key}`, { content: missing })
+    console.log(`section ${s.key}: added ${Object.keys(missing).join(', ')}`)
+  }
+}
 
 // uploads a bundled picture or clip (frontend/public/...) to the media library and returns its id
 async function upload(media) {
@@ -77,17 +97,30 @@ for (const p of site.projects) {
     for (const m of screens) fields.screens.push(await upload(m))
     fields.screenStyle = screenStyle
   }
-  if (found) await call('PATCH', `/admin/projects/${found.id}`, fields)
-  else await call('POST', '/admin/projects', fields)
+  if (!found) {
+    await call('POST', '/admin/projects', fields)
+    console.log(`project ${p.slug}: added`)
+  } else if (OVERWRITE) {
+    await call('PATCH', `/admin/projects/${found.id}`, fields)
+  } else {
+    // only the media it was missing
+    const media = Object.fromEntries(['cover', 'clip', 'screens', 'screenStyle'].filter((k) => k in fields).map((k) => [k, fields[k]]))
+    if (Object.keys(media).length) {
+      await call('PATCH', `/admin/projects/${found.id}`, media)
+      console.log(`project ${p.slug}: added ${Object.keys(media).join(', ')}`)
+    }
+  }
 }
-// keep the order of site.json
-const saved = await call('GET', '/admin/projects')
-const ids = site.projects.map((p) => saved.find((x) => x.slug === p.slug)?.id).filter(Boolean)
-const rest = saved.filter((x) => !ids.includes(x.id)).map((x) => x.id)
-await call('PUT', '/admin/projects/order', { ids: [...ids, ...rest] })
-console.log('projects', site.projects.length)
+// keep the order of site.json (overwrite only: in the admin panel you may have reordered them)
+if (OVERWRITE) {
+  const saved = await call('GET', '/admin/projects')
+  const ids = site.projects.map((p) => saved.find((x) => x.slug === p.slug)?.id).filter(Boolean)
+  const rest = saved.filter((x) => !ids.includes(x.id)).map((x) => x.id)
+  await call('PUT', '/admin/projects/order', { ids: [...ids, ...rest] })
+  console.log('projects', site.projects.length)
+}
 
-// simple lists are replaced
+// simple lists: replaced when overwriting, otherwise filled only when empty
 for (const [collection, items] of [
   ['services', site.services],
   ['skills', site.skillGroups],
@@ -95,10 +128,16 @@ for (const [collection, items] of [
   ['timeline', site.timeline],
   ['stats', site.stats],
 ]) {
-  for (const old of await call('GET', `/admin/${collection}`)) await call('DELETE', `/admin/${collection}/${old.id}`)
+  const existing = await call('GET', `/admin/${collection}`)
+  if (!OVERWRITE && existing.length) continue
+  for (const old of existing) await call('DELETE', `/admin/${collection}/${old.id}`)
   for (const item of items) await call('POST', `/admin/${collection}`, item)
   console.log(collection, items.length)
 }
 
-await call('POST', '/admin/publish', {})
-console.log('published')
+if (OVERWRITE) {
+  await call('POST', '/admin/publish', {})
+  console.log('published')
+} else {
+  console.log('done: nothing published; check the admin panel and press Publish')
+}

@@ -32,14 +32,14 @@ export default function UploadForm({ onUpload, accept = 'any', compact = false }
   }
 
   return (
-    <form onSubmit={submit} className={`grid gap-3 rounded-2xl bg-forest-3/60 p-4 ${compact ? 'md:grid-cols-[1fr_1.4fr_auto]' : 'md:grid-cols-[1fr_1.4fr_auto]'} md:items-end`}>
-      <label htmlFor={`${id}-file`} className="grid gap-1.5 text-sm font-semibold">
+    <form onSubmit={submit} className={`grid grid-cols-1 gap-3 rounded-2xl bg-forest-3/60 p-4 ${compact ? 'md:grid-cols-[1fr_1.4fr_auto]' : 'md:grid-cols-[1fr_1.4fr_auto]'} md:items-end`}>
+      <label htmlFor={`${id}-file`} className="grid min-w-0 gap-1.5 text-sm font-semibold">
         File <span className="font-normal text-sand">{HINT[accept] ?? HINT.any}</span>
-        <input id={`${id}-file`} type="file" accept={ACCEPT[accept]} onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="min-h-11 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-cream file:px-4 file:py-2 file:text-sm file:font-semibold file:text-forest-deep" />
+        <input id={`${id}-file`} type="file" accept={ACCEPT[accept]} onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="min-h-11 w-full min-w-0 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-cream file:px-4 file:py-2 file:text-sm file:font-semibold file:text-forest-deep" />
       </label>
-      <label htmlFor={`${id}-alt`} className="grid gap-1.5 text-sm font-semibold">
+      <label htmlFor={`${id}-alt`} className="grid min-w-0 gap-1.5 text-sm font-semibold">
         Description (alt text)
-        <input id={`${id}-alt`} value={alt} onChange={(e) => setAlt(e.target.value)} maxLength={300} placeholder={isPdf ? 'Optional for PDFs' : accept === 'video' || isVideo ? 'e.g. Scrolling through the Exnshop home page' : 'e.g. Trisha smiling at her desk'} className="min-h-11 rounded-xl border border-cream/15 bg-forest-deep/60 px-3 placeholder:text-cream/35 text-base outline-none focus:border-terra-light" />
+        <input id={`${id}-alt`} value={alt} onChange={(e) => setAlt(e.target.value)} maxLength={300} placeholder={isPdf ? 'Optional for PDFs' : accept === 'video' || isVideo ? 'e.g. Scrolling through the Exnshop home page' : 'e.g. Trisha smiling at her desk'} className="min-h-11 w-full min-w-0 rounded-xl border border-cream/15 bg-forest-deep/60 px-3 placeholder:text-cream/35 text-base outline-none focus:border-terra-light" />
       </label>
       <Button type="submit" disabled={busy}>{busy ? 'Uploading…' : 'Upload'}</Button>
       {error && <p role="alert" className="text-sm text-danger md:col-span-3">{error}</p>}
