@@ -102,7 +102,7 @@ export default function Intro({ section, site }) {
       </div>
 
       {/* three steps of scrolling, as before */}
-      <div className="absolute bottom-8 left-1/2 z-20 w-40 -translate-x-1/2 rounded-full bg-forest/75 px-5 py-2.5 backdrop-blur-sm">
+      <div className="absolute bottom-8 left-6 z-20 w-40 rounded-full sm:bottom-24 md:left-12 xl:right-[calc(50%+min(31vw,11.5rem)+1.5rem)] xl:bottom-8 xl:left-auto bg-forest/75 px-5 py-2.5 backdrop-blur-sm">
         <div className="mb-2 text-center font-display text-xs tracking-[0.25em] text-sand">0{stage} / 03</div>
         <div className="h-px w-full bg-cream/15">
           <motion.div style={{ width: sweep }} className="h-px bg-terra-light" />
