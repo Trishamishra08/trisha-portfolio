@@ -18,6 +18,9 @@ public class SectionContentRules {
 
   private record Text(int max) {}
 
+  /** A button or form label added after launch: when a stored section lacks it, the default is used. */
+  private record Label(int max, String fallback) {}
+
   private record Paragraphs(int count, int max) {}
 
   private static Map<String, Object> rules(Object... kv) {
@@ -28,11 +31,11 @@ public class SectionContentRules {
 
   private static final Map<String, Map<String, Object>> RULES = Map.of(
       "intro", Map.of("word", new Text(14), "leftCaption", new Text(60), "rightCaption", new Text(80), "presentedBy", new Text(40), "skipLabel", new Text(40)),
-      "hero", rules("greeting", new Text(40), "tagline", new Text(400), "ctaPrimary", new Text(40), "ctaSecondary", new Text(40)),
+      "hero", rules("greeting", new Label(40, "Hello, I’m"), "tagline", new Text(400), "ctaPrimary", new Text(40), "ctaSecondary", new Text(40)),
       "about", Map.of("statement", new Text(300), "greeting", new Text(200), "paragraphs", new Paragraphs(6, 800)),
-      "services", Map.of(), "work", rules("visitLabel", new Text(40)), "projectIndex", Map.of(), "skills", Map.of(), "process", Map.of(), "experience", Map.of(),
+      "services", Map.of(), "work", rules("visitLabel", new Label(40, "Visit live site")), "projectIndex", Map.of(), "skills", Map.of(), "process", Map.of(), "experience", Map.of(),
       "contact", rules("headingTop", new Text(40), "headingBottom", new Text(40), "blurb", new Text(300), "successText", new Text(160), "errorText", new Text(200),
-          "navCta", new Text(30), "copyLabel", new Text(30), "copiedLabel", new Text(30), "emailLabel", new Text(30), "elsewhereLabel", new Text(30), "formTitle", new Text(80), "namePlaceholder", new Text(60), "emailPlaceholder", new Text(60), "messagePlaceholder", new Text(80), "sendLabel", new Text(30), "sendingLabel", new Text(30)));
+          "navCta", new Label(30, "Let’s talk"), "copyLabel", new Label(30, "Copy email"), "copiedLabel", new Label(30, "Copied ✓"), "emailLabel", new Label(30, "Email"), "elsewhereLabel", new Label(30, "Elsewhere"), "formTitle", new Label(80, "Tell me about your next project"), "namePlaceholder", new Label(60, "Your name"), "emailPlaceholder", new Label(60, "Your email"), "messagePlaceholder", new Label(80, "The role or project"), "sendLabel", new Label(30, "Send message →"), "sendingLabel", new Label(30, "Sending…")));
 
   /** Checks `content` against the section's rules; returns a trimmed copy or throws 400 listing every problem. */
   public Map<String, Object> validate(String key, Map<String, Object> content, boolean requireAll) {
@@ -46,10 +49,15 @@ public class SectionContentRules {
       String name = rule.getKey();
       Object value = content.get(name);
       if (value == null) {
-        if (requireAll) issues.add(new FieldIssue(name, "Required"));
+        if (rule.getValue() instanceof Label l) out.put(name, l.fallback());
+        else if (requireAll) issues.add(new FieldIssue(name, "Required"));
         continue;
       }
-      if (rule.getValue() instanceof Text t) {
+      if (rule.getValue() instanceof Label l) {
+        if (!(value instanceof String s)) issues.add(new FieldIssue(name, "Must be text"));
+        else if (s.trim().length() > l.max()) issues.add(new FieldIssue(name, "Must be at most " + l.max() + " characters"));
+        else out.put(name, s.trim().isEmpty() ? l.fallback() : s.trim());
+      } else if (rule.getValue() instanceof Text t) {
         if (!(value instanceof String s)) issues.add(new FieldIssue(name, "Must be text"));
         else if (s.trim().length() > t.max()) issues.add(new FieldIssue(name, "Must be at most " + t.max() + " characters"));
         else out.put(name, s.trim());

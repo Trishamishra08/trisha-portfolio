@@ -4,12 +4,21 @@
 //   node scripts/sync-content.mjs
 //
 // Env: API_URL (default http://localhost:4000), ADMIN_ORIGIN (default http://localhost:5174),
-//      ADMIN_EMAIL / ADMIN_PASSWORD (default: the dev admin).
+//      ADMIN_EMAIL / ADMIN_PASSWORD (default: backend/.env, then the dev admin).
 import { readFile } from 'node:fs/promises'
 
 const API = process.env.API_URL ?? 'http://localhost:4000'
 const ORIGIN = process.env.ADMIN_ORIGIN ?? 'http://localhost:5174'
 const site = JSON.parse(await readFile(new URL('../frontend/src/content/site.json', import.meta.url), 'utf8'))
+
+// the admin the backend creates on start, from backend/.env when there is one
+const local = Object.fromEntries(
+  (await readFile(new URL('../backend/.env', import.meta.url), 'utf8').catch(() => ''))
+    .split(/\r?\n/)
+    .map((l) => l.match(/^\s*([A-Z_]+)\s*=\s*(.*)$/))
+    .filter(Boolean)
+    .map((m) => [m[1], m[2].trim()]),
+)
 
 let cookie = ''
 async function call(method, path, body) {
@@ -26,8 +35,8 @@ async function call(method, path, body) {
 }
 
 await call('POST', '/auth/login', {
-  email: process.env.ADMIN_EMAIL ?? 'admin@example.com',
-  password: process.env.ADMIN_PASSWORD ?? 'admin-password-123',
+  email: process.env.ADMIN_EMAIL ?? local.ADMIN_EMAIL ?? 'admin@example.com',
+  password: process.env.ADMIN_PASSWORD ?? local.ADMIN_PASSWORD ?? 'admin-password-123',
 })
 
 // settings: text fields only, so an uploaded résumé or share image stays
