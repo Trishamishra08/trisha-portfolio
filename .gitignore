@@ -35,3 +35,7 @@ backend/.devdb
 
 # backend build output
 backend/target/
+
+# docs
+README.md
+readme.md
