@@ -198,6 +198,41 @@
   ],
   "projects": [
     {
+      "slug": "hg-enterprises",
+      "name": "HG Enterprises",
+      "kind": "Jewellery, machines & tools · Web",
+      "url": "https://hgenterprises.in",
+      "period": "Mar – May 2026",
+      "commits": "",
+      "role": "",
+      "summary": "Live e-commerce site with a customer storefront and admin panel: OTP login, Razorpay and COD checkout, order tracking, returns and in-browser video calls to see products live.",
+      "stack": [
+        "MERN Stack",
+        "Tailwind CSS",
+        "Socket.IO",
+        "WebRTC",
+        "Razorpay",
+        "Cloudinary",
+        "Nginx",
+        "PM2"
+      ],
+      "highlights": [
+        "Real-time new-order alerts with Socket.IO, video calls with WebRTC",
+        "Admin CMS for products, banners, pages, enquiries, stores and events",
+        "Deployed on a Linux VPS with Nginx and PM2, with SEO set up"
+      ],
+      "accent": "brand",
+      "mockup": "image",
+      "cover": {
+        "id": "bundled-hg-enterprises",
+        "url": "/images/hg-enterprises.jpg",
+        "width": 1200,
+        "height": 726,
+        "alt": "HG Enterprises storefront home page",
+        "lqip": null
+      }
+    },
+    {
       "slug": "exnshop",
       "name": "Exnshop",
       "kind": "Quick-commerce & e-commerce · Play Store / Web",
@@ -253,41 +288,6 @@
       "accent": "cream",
       "mockup": "jaipurio",
       "cover": null
-    },
-    {
-      "slug": "hg-enterprises",
-      "name": "HG Enterprises",
-      "kind": "Jewellery, machines & tools · Web",
-      "url": "https://hgenterprises.in",
-      "period": "Mar – May 2026",
-      "commits": "",
-      "role": "",
-      "summary": "Live e-commerce site with a customer storefront and admin panel: OTP login, Razorpay and COD checkout, order tracking, returns and in-browser video calls to see products live.",
-      "stack": [
-        "MERN Stack",
-        "Tailwind CSS",
-        "Socket.IO",
-        "WebRTC",
-        "Razorpay",
-        "Cloudinary",
-        "Nginx",
-        "PM2"
-      ],
-      "highlights": [
-        "Real-time new-order alerts with Socket.IO, video calls with WebRTC",
-        "Admin CMS for products, banners, pages, enquiries, stores and events",
-        "Deployed on a Linux VPS with Nginx and PM2, with SEO set up"
-      ],
-      "accent": "brand",
-      "mockup": "image",
-      "cover": {
-        "id": "bundled-hg-enterprises",
-        "url": "/images/hg-enterprises.jpg",
-        "width": 1200,
-        "height": 726,
-        "alt": "HG Enterprises storefront home page",
-        "lqip": null
-      }
     }
   ],
   "services": [

@@ -64,6 +64,11 @@ for (const p of site.projects) {
   if (found) await call('PATCH', `/admin/projects/${found.id}`, fields)
   else await call('POST', '/admin/projects', fields)
 }
+// keep the order of site.json
+const saved = await call('GET', '/admin/projects')
+const ids = site.projects.map((p) => saved.find((x) => x.slug === p.slug)?.id).filter(Boolean)
+const rest = saved.filter((x) => !ids.includes(x.id)).map((x) => x.id)
+await call('PUT', '/admin/projects/order', { ids: [...ids, ...rest] })
 console.log('projects', site.projects.length)
 
 // simple lists are replaced
