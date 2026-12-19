@@ -30,8 +30,7 @@
       "React.js",
       "MySQL",
       "MongoDB",
-      "Docker",
-      "AWS"
+      "Docker"
     ],
     "preloaderText": "Trisha Mishra — Java Developer",
     "footerText": "React · Spring Boot · Tailwind · Framer Motion",
@@ -357,10 +356,8 @@
       "items": [
         "React.js",
         "JavaScript",
-        "TypeScript",
         "HTML5",
         "CSS3",
-        "Bootstrap",
         "Tailwind CSS"
       ]
     },
@@ -384,7 +381,6 @@
         "Git",
         "GitHub",
         "Docker",
-        "AWS",
         "Postman",
         "Nginx",
         "PM2"
