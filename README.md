@@ -98,4 +98,4 @@ All responses use `{ success, data }` or `{ success: false, message, details? }`
 - **database** → any PostgreSQL 14+ (Neon, Supabase, RDS, or the compose file).
 - **images** → local disk (`UPLOAD_DIR`; mount a persistent volume). A Cloudinary/S3 driver can implement `StorageDriver`; none exists yet.
 - Create a Vercel deploy hook and set it as `VERCEL_DEPLOY_HOOK` so Publish rebuilds the site.
-- First deploy: set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (12+ characters); the admin is created on start if missing and the empty database is filled from the bundled content.
+- First deploy: set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (10+ characters); the admin is created on start if missing (and its password updated when it changes) and the empty database is filled from the bundled content.

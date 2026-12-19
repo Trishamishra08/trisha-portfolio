@@ -79,9 +79,43 @@ public class AuthService {
     return admins.findById(id).orElseThrow(() -> ApiException.unauthorized("Unauthorized"));
   }
 
-  /** Creates the admin if missing (used at startup from ADMIN_EMAIL / ADMIN_PASSWORD). Returns whether it created one. */
+  /** The account the development settings create when nothing else is configured. */
+  public static final String DEV_DEFAULT_EMAIL = "admin@example.com";
+
+  public enum Ensured { CREATED, PASSWORD_CHANGED, UNCHANGED }
+
+  /**
+   * Makes the configured admin (ADMIN_EMAIL / ADMIN_PASSWORD) able to sign in: creates the account,
+   * or sets its password when the configured one changed (signing it out everywhere). Once a real
+   * admin is configured, the development default account is removed so its known password stops working.
+   */
+  @Transactional
+  public Ensured ensureAdmin(String email, String password) {
+    checkLength(password);
+    String normalised = email.toLowerCase(Locale.ROOT);
+    Ensured result = Ensured.UNCHANGED;
+    var existing = admins.findByEmail(normalised);
+    if (existing.isEmpty()) {
+      createIfMissing(normalised, password);
+      result = Ensured.CREATED;
+    } else if (!encoder.matches(password, existing.get().getPasswordHash())) {
+      Admin a = existing.get();
+      a.setPasswordHash(encoder.encode(password));
+      a.setTokenVersion(a.getTokenVersion() + 1);
+      admins.save(a);
+      result = Ensured.PASSWORD_CHANGED;
+    }
+    if (!normalised.equals(DEV_DEFAULT_EMAIL)) admins.findByEmail(DEV_DEFAULT_EMAIL).ifPresent(admins::delete);
+    return result;
+  }
+
+  private static void checkLength(String password) {
+    if (password.length() < 10) throw new IllegalArgumentException("ADMIN_PASSWORD must be at least 10 characters");
+  }
+
+  /** Creates the admin if missing. Returns whether it created one. */
   public boolean createIfMissing(String email, String password) {
-    if (password.length() < 12) throw new IllegalArgumentException("ADMIN_PASSWORD must be at least 12 characters");
+    checkLength(password);
     String normalised = email.toLowerCase(Locale.ROOT);
     if (admins.findByEmail(normalised).isPresent()) return false;
     Admin a = new Admin();

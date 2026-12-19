@@ -3,11 +3,12 @@ import { Navigate } from 'react-router'
 import { useAuth } from '../../controllers/useAuth.jsx'
 
 export default function LoginPage() {
-  const { status, login, apiUrl } = useAuth()
+  const { status, login } = useAuth()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [show, setShow] = useState(false)
 
   if (status === 'signed-in') return <Navigate to="/" replace />
 
@@ -39,14 +40,28 @@ export default function LoginPage() {
           </label>
           <label htmlFor="password" className="grid gap-1.5 text-sm font-semibold">
             Password
-            <input id="password" type="password" autoComplete="current-password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className={input} />
+            <span className="relative">
+              <input id="password" type={show ? 'text' : 'password'} autoComplete="current-password" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className={`${input} pr-14`} />
+              <button
+                type="button"
+                onClick={() => setShow((v) => !v)}
+                aria-label={show ? 'Hide password' : 'Show password'}
+                aria-pressed={show}
+                className="absolute inset-y-0 right-1 my-auto grid h-10 w-11 place-items-center rounded-lg text-cream/60 transition hover:text-terra-light"
+              >
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                  {show && <path d="M3 3l18 18" />}
+                </svg>
+              </button>
+            </span>
           </label>
           {error && <p role="alert" className="rounded-xl bg-danger/20 px-4 py-3 text-sm text-cream">{error}</p>}
           <button type="submit" disabled={busy} className="mt-2 min-h-12 rounded-full bg-terra-light font-semibold text-forest-deep transition hover:bg-cream hover:text-forest-deep disabled:opacity-60">
             {busy ? 'Signing in…' : 'Sign in'}
           </button>
         </div>
-        <p className="mt-8 text-xs text-cream/40">API: {apiUrl}</p>
       </form>
     </div>
   )

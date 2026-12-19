@@ -8,6 +8,8 @@ server:
 
 spring:
   application.name: portfolio-api
+  # Local secrets such as ADMIN_EMAIL / ADMIN_PASSWORD, in KEY=value lines. Git ignores this file.
+  config.import: optional:file:.env[.properties]
   datasource:
     url: jdbc:h2:file:./.devdb/portfolio;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
     username: sa

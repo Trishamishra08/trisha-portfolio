@@ -27,7 +27,11 @@ public class StartupRunner implements ApplicationRunner {
     if (props.seed() != null && props.seed().enabled()) seed.seedIfEmpty();
     var admin = props.admin();
     if (admin != null && admin.email() != null && !admin.email().isBlank() && admin.password() != null && !admin.password().isBlank()) {
-      if (auth.createIfMissing(admin.email(), admin.password())) log.info("created admin {}", admin.email());
+      switch (auth.ensureAdmin(admin.email(), admin.password())) {
+        case CREATED -> log.info("created admin {}", admin.email());
+        case PASSWORD_CHANGED -> log.info("updated the password of admin {}", admin.email());
+        case UNCHANGED -> { }
+      }
     }
   }
 }
