@@ -1,0 +1,68 @@
+// Copies the bundled content (frontend/src/content/site.json) into the running backend's database
+// through the admin API, then publishes it. Uploaded images and project covers are left alone.
+//
+//   node scripts/sync-content.mjs
+//
+// Env: API_URL (default http://localhost:4000), ADMIN_ORIGIN (default http://localhost:5174),
+//      ADMIN_EMAIL / ADMIN_PASSWORD (default: the dev admin).
+import { readFile } from 'node:fs/promises'
+
+const API = process.env.API_URL ?? 'http://localhost:4000'
+const ORIGIN = process.env.ADMIN_ORIGIN ?? 'http://localhost:5174'
+const site = JSON.parse(await readFile(new URL('../frontend/src/content/site.json', import.meta.url), 'utf8'))
+
+let cookie = ''
+async function call(method, path, body) {
+  const res = await fetch(API + '/api/v1' + path, {
+    method,
+    headers: { Origin: ORIGIN, Cookie: cookie, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  })
+  const set = res.headers.getSetCookie?.() ?? []
+  if (set.length) cookie = set.map((c) => c.split(';')[0]).join('; ')
+  const json = await res.json().catch(() => null)
+  if (!res.ok) throw new Error(`${method} ${path} → ${res.status} ${JSON.stringify(json)}`)
+  return json?.data
+}
+
+await call('POST', '/auth/login', {
+  email: process.env.ADMIN_EMAIL ?? 'admin@example.com',
+  password: process.env.ADMIN_PASSWORD ?? 'admin-password-123',
+})
+
+// settings: text fields only, so an uploaded résumé or share image stays
+const { resume, ogImage, ...text } = site.settings
+const current = await call('GET', '/admin/settings')
+await call('PUT', '/admin/settings', { ...current, ...text })
+console.log('settings')
+
+for (const s of site.sections) {
+  await call('PATCH', `/admin/sections/${s.key}`, { navLabel: s.navLabel, label: s.label, title: s.title, content: s.content })
+}
+console.log('sections', site.sections.length)
+
+// projects are matched by slug so their covers and ids survive; new ones are added
+const projects = await call('GET', '/admin/projects')
+for (const p of site.projects) {
+  const { cover, ...fields } = p
+  const found = projects.find((x) => x.slug === p.slug)
+  if (found) await call('PATCH', `/admin/projects/${found.id}`, fields)
+  else await call('POST', '/admin/projects', p)
+}
+console.log('projects', site.projects.length)
+
+// simple lists are replaced
+for (const [collection, items] of [
+  ['services', site.services],
+  ['skills', site.skillGroups],
+  ['steps', site.steps],
+  ['timeline', site.timeline],
+  ['stats', site.stats],
+]) {
+  for (const old of await call('GET', `/admin/${collection}`)) await call('DELETE', `/admin/${collection}/${old.id}`)
+  for (const item of items) await call('POST', `/admin/${collection}`, item)
+  console.log(collection, items.length)
+}
+
+await call('POST', '/admin/publish', {})
+console.log('published')

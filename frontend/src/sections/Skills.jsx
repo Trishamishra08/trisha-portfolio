@@ -13,7 +13,7 @@ export default function Skills({ section, num, site }) {
         <Kicker num={num} label={section.label} />
         <Title text={section.title} className="text-[clamp(2rem,4.4vw,3.6rem)]" />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {site.skillGroups.map((g, gi) => (
             <motion.div
               key={g.title}

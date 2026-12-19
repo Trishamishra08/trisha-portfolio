@@ -223,7 +223,8 @@ export default function Deck({ slides, ready, children }) {
   return (
     <DeckContext.Provider value={deck}>
       {children}
-      <main className="fixed inset-0 overflow-hidden bg-forest-deep">
+      {/* a native #anchor jump would scroll this frame and push the slide off screen: keep it pinned */}
+      <main onScroll={(e) => { e.currentTarget.scrollTop = 0; e.currentTarget.scrollLeft = 0 }} className="fixed inset-0 overflow-hidden bg-forest-deep">
         {slides.map((s, i) => {
           const rel = i - index
           // the next slide rises over the current one, which sinks back and dims

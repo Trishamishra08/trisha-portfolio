@@ -6,6 +6,7 @@ import { btn, ease } from '../components/ui/styles'
 
 /** Counts up from zero each time the slide arrives. */
 function Counter({ to, suffix, run }) {
+  const decimals = (String(to).split('.')[1] || '').length
   const ref = useRef(null)
   useEffect(() => {
     if (!ref.current) return
@@ -17,10 +18,10 @@ function Counter({ to, suffix, run }) {
       duration: 1.8,
       delay: 0.8,
       ease: 'easeOut',
-      onUpdate: (v) => ref.current && (ref.current.textContent = Math.round(v) + suffix),
+      onUpdate: (v) => ref.current && (ref.current.textContent = v.toFixed(decimals) + suffix),
     })
     return () => c.stop()
-  }, [run, to, suffix])
+  }, [run, to, suffix, decimals])
   return <span ref={ref}>0{suffix}</span>
 }
 

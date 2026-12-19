@@ -3,107 +3,223 @@
   "settings": {
     "firstName": "Trisha",
     "lastName": "Mishra",
-    "role": "Full-Stack Developer",
-    "stack": "MERN / TypeScript",
+    "role": "Java Developer",
+    "stack": "Spring Boot / Gen AI",
     "monogram": "TM",
-    "availability": { "on": true, "text": "Available for work · 2026" },
-    "socials": { "email": "", "github": "", "linkedin": "" },
-    "seo": {
-      "title": "Trisha Mishra — Full-Stack Developer (MERN / TypeScript)",
-      "description": "Trisha Mishra — full-stack developer building production e-commerce and quick-commerce marketplaces with React, Node.js, TypeScript and MongoDB."
+    "availability": {
+      "on": true,
+      "text": "Available for work · 2026"
     },
-    "marquee": ["React", "TypeScript", "Node.js", "MongoDB", "Socket.io", "Redis", "Docker", "Tailwind", "Razorpay", "Shiprocket", "Nginx", "MinIO"],
-    "preloaderText": "Trisha Mishra — Full-Stack Developer",
-    "footerText": "React · TypeScript · Tailwind · Framer Motion",
+    "socials": {
+      "email": "trishamishra115@gmail.com",
+      "github": "https://github.com/Trishamishra08",
+      "linkedin": "https://www.linkedin.com/in/trisha-mishra"
+    },
+    "seo": {
+      "title": "Trisha Mishra — Java Developer (Spring Boot · Gen AI)",
+      "description": "Trisha Mishra — Java developer working with Spring Boot, REST APIs and Generative AI. Full Stack MERN Developer at AppZeto with 10+ live client projects."
+    },
+    "marquee": [
+      "Java",
+      "Spring Boot",
+      "REST APIs",
+      "LangChain",
+      "LangGraph",
+      "RAG",
+      "AI Agents",
+      "React.js",
+      "MySQL",
+      "MongoDB",
+      "Docker",
+      "AWS"
+    ],
+    "preloaderText": "Trisha Mishra — Java Developer",
+    "footerText": "React · Spring Boot · Tailwind · Framer Motion",
     "resume": null,
     "ogImage": null
   },
   "sections": [
     {
-      "key": "intro", "enabled": true, "navLabel": "", "label": "", "title": "",
+      "key": "intro",
+      "enabled": true,
+      "navLabel": "",
+      "label": "",
+      "title": "",
       "content": {
         "word": "PORTFOLIO",
         "leftCaption": "Portfolio\n2026",
-        "rightCaption": "Full-Stack Developer\nMERN / TypeScript",
+        "rightCaption": "Java Developer\nSpring Boot / Gen AI",
         "presentedBy": "Presented by",
         "skipLabel": "Scroll to begin"
       },
-      "images": { "portrait": { "id": "bundled-portrait", "url": "/images/trisha-portrait.jpg", "width": 1000, "height": 1000, "alt": "Portrait of Trisha Mishra", "lqip": null }, "banner": null }
+      "images": {
+        "portrait": {
+          "id": "bundled-portrait",
+          "url": "/images/trisha-portrait.jpg",
+          "width": 1000,
+          "height": 1000,
+          "alt": "Portrait of Trisha Mishra",
+          "lqip": null
+        },
+        "banner": null
+      }
     },
     {
-      "key": "hero", "enabled": true, "navLabel": "", "label": "", "title": "",
+      "key": "hero",
+      "enabled": true,
+      "navLabel": "",
+      "label": "",
+      "title": "",
       "content": {
-        "tagline": "I build production marketplaces: quick commerce, courier e-commerce and SEO-heavy stores, with storefront, seller panel, admin console, payments and logistics.",
+        "tagline": "Java developer building REST APIs with Spring Boot and Generative AI apps with LangChain and RAG. Currently shipping live client projects at AppZeto.",
         "ctaPrimary": "View my work",
         "ctaSecondary": "Contact me"
       },
-      "images": { "portrait": null, "banner": null }
+      "images": {
+        "portrait": null,
+        "banner": null
+      }
     },
     {
-      "key": "about", "enabled": true, "navLabel": "About", "label": "About", "title": "Commerce, _end _to _end.",
+      "key": "about",
+      "enabled": true,
+      "navLabel": "About",
+      "label": "About",
+      "title": "Java _at _the _core.",
       "content": {
-        "statement": "I build the whole shop: storefront, seller panel and admin console, wired to payments, couriers and real-time delivery.",
-        "greeting": "Hi, I’m Trisha, a full-stack developer working in MERN and TypeScript.",
+        "statement": "A final-year IT student with a strong foundation in Java, building scalable backends and intelligent apps.",
+        "greeting": "Hi, I’m Trisha, currently working as a Full Stack MERN Developer at AppZeto.",
         "paragraphs": [
-          "In 2026 I built three production marketplaces that cover the main shapes of online retail: hyperlocal quick commerce, courier-shipped e-commerce, a niche D2C brand store and an SEO-heavy handicrafts marketplace.",
-          "Each one has a customer storefront, a seller or vendor panel and an admin console, plus payments, logistics, notifications and deployment. I built two of them as the sole developer and led a third in a five-person team.",
-          "I care about the parts that keep a shop running: money that adds up, orders that reach the customer and pages that search engines can read."
+          "Since March 2026 I’ve contributed to 10+ live client projects at AppZeto Technologies, mostly e-commerce and on-demand platforms: secure REST APIs, JWT auth, Razorpay payments, Google Maps delivery flows and Firebase notifications.",
+          "I’m pursuing a B.Tech in IT at IPS Academy, Indore (CGPA 9.1), NPTEL-certified in Database Management Systems, and growing into Java, Spring Boot and Generative AI."
         ]
       },
-      "images": { "portrait": { "id": "bundled-portrait", "url": "/images/trisha-portrait.jpg", "width": 1000, "height": 1000, "alt": "Portrait of Trisha Mishra", "lqip": null }, "banner": null }
+      "images": {
+        "portrait": {
+          "id": "bundled-portrait",
+          "url": "/images/trisha-portrait.jpg",
+          "width": 1000,
+          "height": 1000,
+          "alt": "Portrait of Trisha Mishra",
+          "lqip": null
+        },
+        "banner": null
+      }
     },
     {
-      "key": "services", "enabled": true, "navLabel": "Expertise", "label": "Expertise", "title": "What I _build & _solve",
-      "content": {}, "images": { "portrait": null, "banner": null }
+      "key": "services",
+      "enabled": true,
+      "navLabel": "Expertise",
+      "label": "Expertise",
+      "title": "What I _build.",
+      "content": {},
+      "images": {
+        "portrait": null,
+        "banner": null
+      }
     },
     {
-      "key": "work", "enabled": true, "navLabel": "Work", "label": "Selected work · scroll sideways", "title": "Three marketplaces, _shipped.",
-      "content": {}, "images": { "portrait": null, "banner": null }
+      "key": "work",
+      "enabled": true,
+      "navLabel": "Work",
+      "label": "Selected projects",
+      "title": "Projects, _shipped _live.",
+      "content": {},
+      "images": {
+        "portrait": null,
+        "banner": null
+      }
     },
     {
-      "key": "projectIndex", "enabled": true, "navLabel": "", "label": "Archive", "title": "Project _index",
-      "content": {}, "images": { "portrait": null, "banner": null }
+      "key": "projectIndex",
+      "enabled": true,
+      "navLabel": "",
+      "label": "Archive",
+      "title": "Project _index",
+      "content": {},
+      "images": {
+        "portrait": null,
+        "banner": null
+      }
     },
     {
-      "key": "skills", "enabled": true, "navLabel": "Skills", "label": "Skills", "title": "Tools I _reach _for.",
-      "content": {}, "images": { "portrait": null, "banner": null }
+      "key": "skills",
+      "enabled": true,
+      "navLabel": "Skills",
+      "label": "Skills",
+      "title": "My tech _stack.",
+      "content": {},
+      "images": {
+        "portrait": null,
+        "banner": null
+      }
     },
     {
-      "key": "process", "enabled": true, "navLabel": "Process", "label": "Process", "title": "How I _work.",
-      "content": {}, "images": { "portrait": null, "banner": null }
+      "key": "process",
+      "enabled": true,
+      "navLabel": "Process",
+      "label": "Process",
+      "title": "How I _work.",
+      "content": {},
+      "images": {
+        "portrait": null,
+        "banner": null
+      }
     },
     {
-      "key": "experience", "enabled": true, "navLabel": "Timeline", "label": "Timeline", "title": "2026, one build _at _a _time.",
-      "content": {}, "images": { "portrait": null, "banner": null }
+      "key": "experience",
+      "enabled": true,
+      "navLabel": "Timeline",
+      "label": "Timeline",
+      "title": "Learning _by _building.",
+      "content": {},
+      "images": {
+        "portrait": null,
+        "banner": null
+      }
     },
     {
-      "key": "contact", "enabled": true, "navLabel": "Contact", "label": "Contact", "title": "",
+      "key": "contact",
+      "enabled": true,
+      "navLabel": "Contact",
+      "label": "Contact",
+      "title": "",
       "content": {
         "headingTop": "Let’s build",
         "headingBottom": "_something.",
-        "blurb": "Hiring for a full-stack role, or have a marketplace that needs building? Send a note, I reply fast.",
+        "blurb": "Hiring a Java or full-stack developer? Send a note, I reply fast.",
         "successText": "Thanks! Your message is on its way.",
         "errorText": "Couldn’t send your message right now. Please try again in a moment."
       },
-      "images": { "portrait": null, "banner": null }
+      "images": {
+        "portrait": null,
+        "banner": null
+      }
     }
   ],
   "projects": [
     {
       "slug": "exnshop",
       "name": "Exnshop",
-      "kind": "Quick commerce + e-commerce marketplace",
+      "kind": "Quick-commerce & e-commerce · Play Store / Web",
       "url": "",
       "period": "Sep – Nov 2026",
       "commits": "207 commits",
       "role": "Sole developer",
-      "summary": "One platform, two business models: hyperlocal quick delivery by own riders (like Blinkit) and courier-shipped orders via Shiprocket (like Flipkart). Four apps in one codebase: Customer, Seller, Rider and Admin.",
-      "stack": ["React 18", "TypeScript", "Node / Express", "MongoDB", "Socket.io", "Tailwind", "Framer Motion", "Razorpay", "Shiprocket", "FCM"],
+      "summary": "Multi-vendor platform for browsing, cart, checkout and order tracking, with a storefront, admin panel and an Android app live on the Play Store.",
+      "stack": [
+        "MERN Stack",
+        "TypeScript",
+        "Socket.io",
+        "Razorpay",
+        "Google Maps API",
+        "Firebase",
+        "Tailwind CSS"
+      ],
       "highlights": [
-        "Real-time rider dispatch broadcast with a Google Routes → Directions → Haversine fallback chain",
-        "3-level commission engine with transaction-safe Pending → Paid settlement",
-        "Full return, replacement and RTO lifecycle with two-sided OTP handover and video proof",
-        "Admin ON/OFF service controls enforced by a central API guard"
+        "Secure REST APIs and JWT auth for customers and admin",
+        "Razorpay payments, Google Maps delivery flow, FCM order notifications",
+        "Android app published on the Play Store"
       ],
       "accent": "brand",
       "mockup": "exnshop",
@@ -118,7 +234,18 @@
       "commits": "87 of ~100 commits",
       "role": "Lead contributor · 5-person team",
       "summary": "Rebuilt the legacy jaipurio.in as Jaipurio v2: vendors, affiliates, a 40+ screen admin and a strong SEO focus, shipping marble idols, pottery and decor across India and abroad.",
-      "stack": ["React (Vite)", "Node / Express", "MongoDB", "Redis", "MinIO", "Docker", "Coolify", "Stripe", "PayPal", "DTDC"],
+      "stack": [
+        "React (Vite)",
+        "Node / Express",
+        "MongoDB",
+        "Redis",
+        "MinIO",
+        "Docker",
+        "Coolify",
+        "Stripe",
+        "PayPal",
+        "DTDC"
+      ],
       "highlights": [
         "Migrated the legacy site without losing SEO: 301 map, 410s, server-rendered first paint",
         "City-page engine with deterministic variation and a 700-word publish gate",
@@ -131,19 +258,26 @@
     },
     {
       "slug": "sada-bharat",
-      "name": "Sada Bharat",
-      "kind": "Ayurvedic D2C multi-vendor store",
+      "name": "Sadabharat",
+      "kind": "Multi-vendor e-commerce · Web",
       "url": "",
       "period": "May – Oct 2026",
       "commits": "44 commits",
       "role": "Sole developer",
-      "summary": "An Ayurvedic store where admins, vendors and customers each get their own area, with 70+ React screens, live payments and per-product social link previews.",
-      "stack": ["React (Vite)", "Context API", "Framer Motion", "Lenis", "Node / Express", "MongoDB", "Redis", "Razorpay", "PM2", "Nginx"],
+      "summary": "Sellers register, list products, manage inventory and fulfil orders, with customer storefront and vendor/admin dashboards.",
+      "stack": [
+        "MERN Stack",
+        "JWT",
+        "Razorpay",
+        "Google Maps API",
+        "Firebase FCM",
+        "GitHub",
+        "VPS Deployment"
+      ],
       "highlights": [
-        "Live Razorpay, Shiprocket, FCM push notifications and live chat",
-        "Nginx rule serves per-product previews to WhatsApp and social crawlers",
-        "Lockout after failed logins, single-session enforcement and IP rate limiting",
-        "Order-time price snapshots keep past invoices intact"
+        "JWT auth and role-based access for customers, vendors and admin",
+        "Vendor and admin dashboards for listings, orders and sales",
+        "Razorpay payments and FCM notifications"
       ],
       "accent": "ink",
       "mockup": "sada",
@@ -151,34 +285,186 @@
     }
   ],
   "services": [
-    { "title": "Marketplaces & Catalogs", "body": "Multi-vendor stores, variant matrices, category trees, GST inheritance and product approval workflows.", "tags": ["Multi-vendor", "Variants", "GST"] },
-    { "title": "Quick-Commerce Logistics", "body": "Real-time rider dispatch, distance-based fees, seller-acceptance timeouts and delivery OTP verification.", "tags": ["Socket.io", "Google Routes", "OTP"] },
-    { "title": "Payments & Finance", "body": "Commission engines, wallets, payouts, settlements and one abstraction over seven payment providers.", "tags": ["Razorpay", "Cashfree", "Stripe"] },
-    { "title": "Returns, RTO & Couriers", "body": "Return, replacement and RTO lifecycles with two-sided OTP handover, plus Shiprocket and DTDC shipping.", "tags": ["Shiprocket", "DTDC", "Labels"] },
-    { "title": "Technical SEO", "body": "Server-rendered first paint, honest sitemaps, 301/410 migration maps and a quality-gated city-page engine.", "tags": ["SEO", "301 / 410", "Sitemaps"] },
-    { "title": "DevOps & Security", "body": "Docker, Coolify, Nginx, VPS and SSL, 2FA, RBAC, byte-checked uploads and repo hardening.", "tags": ["Docker", "Nginx", "RBAC"] }
+    {
+      "title": "Java & Spring Boot",
+      "body": "REST APIs, layered MVC services and SQL data models.",
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "MySQL"
+      ]
+    },
+    {
+      "title": "Generative AI",
+      "body": "RAG pipelines and AI agents with LangChain, LangGraph and vector databases.",
+      "tags": [
+        "LangChain",
+        "RAG",
+        "AI Agents"
+      ]
+    },
+    {
+      "title": "Full-stack MERN",
+      "body": "Storefronts, admin panels, carts and order flows for live client projects.",
+      "tags": [
+        "React.js",
+        "Node.js",
+        "MongoDB"
+      ]
+    },
+    {
+      "title": "Payments & integrations",
+      "body": "Razorpay payments, Google Maps delivery flows and Firebase FCM notifications.",
+      "tags": [
+        "Razorpay",
+        "Google Maps",
+        "FCM"
+      ]
+    },
+    {
+      "title": "Secure APIs",
+      "body": "JWT authentication and role-based access for customers, vendors and admins.",
+      "tags": [
+        "JWT",
+        "RBAC",
+        "REST"
+      ]
+    },
+    {
+      "title": "Deployment",
+      "body": "VPS deployment with Nginx and PM2, plus Docker, Git and GitHub.",
+      "tags": [
+        "Nginx",
+        "PM2",
+        "Docker"
+      ]
+    }
   ],
   "skillGroups": [
-    { "title": "Frontend", "items": ["React", "TypeScript", "Vite", "Tailwind", "Framer Motion", "GSAP", "Recharts"] },
-    { "title": "Backend", "items": ["Node.js", "Express", "MongoDB", "Mongoose", "Redis", "Socket.io", "REST"] },
-    { "title": "Integrations", "items": ["Razorpay / X", "Cashfree", "Stripe", "PayPal", "Shiprocket", "DTDC", "Google Maps", "FCM", "Cloudinary"] },
-    { "title": "Engineering", "items": ["MongoDB transactions", "OTP flows", "RBAC", "Docker", "Coolify", "Nginx", "VPS & SSL", "MCP"] }
+    {
+      "title": "Backend Development",
+      "items": [
+        "Java",
+        "Core Java",
+        "Spring Boot",
+        "REST APIs",
+        "Node.js",
+        "Express.js"
+      ]
+    },
+    {
+      "title": "Frontend Development",
+      "items": [
+        "React.js",
+        "JavaScript",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "Bootstrap",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "title": "Generative AI",
+      "items": [
+        "Gen AI",
+        "LangChain",
+        "LangGraph",
+        "AI Agents",
+        "RAG",
+        "Vector Databases",
+        "FastAPI"
+      ]
+    },
+    {
+      "title": "Database & DevOps",
+      "items": [
+        "MySQL",
+        "MongoDB",
+        "Git",
+        "GitHub",
+        "Docker",
+        "AWS",
+        "Postman",
+        "Nginx",
+        "PM2"
+      ]
+    },
+    {
+      "title": "APIs & Integrations",
+      "items": [
+        "Razorpay",
+        "Google Maps API",
+        "Firebase FCM",
+        "JWT Auth",
+        "Socket.io"
+      ]
+    }
   ],
   "steps": [
-    { "title": "Understand the business", "body": "Map sellers, riders, customers and admins: who does what, who gets paid and when." },
-    { "title": "Model the data", "body": "Design schemas and money flows first: commissions, wallets, ledgers, with transactions where it counts." },
-    { "title": "Build role by role", "body": "Ship storefront, seller panel and admin console as one system with shared guards and permissions." },
-    { "title": "Harden & deploy", "body": "Rate limits, 2FA, SSL, Docker and a written VPS deployment SOP so releases stay boring." }
+    {
+      "title": "Understand the problem",
+      "body": "Map the users, the flows and the data before writing code."
+    },
+    {
+      "title": "Design the API",
+      "body": "Model entities and REST endpoints first, with auth and roles built in."
+    },
+    {
+      "title": "Build & integrate",
+      "body": "Frontend, backend, payments, maps and notifications as one system."
+    },
+    {
+      "title": "Test & deploy",
+      "body": "Postman checks, Git workflow and VPS deployment with Nginx and PM2."
+    }
   ],
   "timeline": [
-    { "when": "May – Oct 2026", "title": "Sada Bharat", "sub": "Sole developer · Ayurvedic D2C multi-vendor store", "body": "Admin, vendor and customer areas, live Razorpay, Shiprocket and FCM." },
-    { "when": "Aug – Nov 2026", "title": "Jaipurio v2", "sub": "Lead contributor · Handicrafts marketplace", "body": "Vendors, affiliates, SEO migration, 7-provider payments, MCP server, Docker on Coolify." },
-    { "when": "Sep – Nov 2026", "title": "Exnshop", "sub": "Sole developer · Quick + e-commerce marketplace", "body": "Four role-based apps, real-time dispatch, commission engine and RTO lifecycle." }
+    {
+      "when": "2023 – Present",
+      "title": "B.Tech (IT)",
+      "sub": "IPS Academy, IES (RGPV) · CGPA 9.1",
+      "body": "Final-year Software Engineering student, NPTEL-certified in Database Management Systems."
+    },
+    {
+      "when": "Internship",
+      "title": "Ypsilon IT Solutions",
+      "sub": "Web Development Intern",
+      "body": "Web Development Internship."
+    },
+    {
+      "when": "2025 – 2026",
+      "title": "Hackathons",
+      "sub": "Runner-up · VyapaarX Pitching 2025",
+      "body": "SnowHacks’26, AI Manthan’25, SSH’26, CDGI Hackathon 2026 and Hacktoberfest 2025."
+    },
+    {
+      "when": "Mar 2026 – Present",
+      "title": "AppZeto Technologies",
+      "sub": "Full Stack MERN Developer",
+      "body": "10+ live e-commerce and on-demand projects: REST APIs, JWT, Razorpay, Google Maps and FCM."
+    }
   ],
   "stats": [
-    { "value": 3, "suffix": "", "label": "Production marketplaces" },
-    { "value": 350, "suffix": "+", "label": "Commits across projects" },
-    { "value": 7, "suffix": "", "label": "Payment providers unified" },
-    { "value": 120, "suffix": "+", "label": "Admin & panel screens" }
+    {
+      "value": 10,
+      "suffix": "+",
+      "label": "Live client projects"
+    },
+    {
+      "value": 9.1,
+      "suffix": "",
+      "label": "CGPA · B.Tech IT"
+    },
+    {
+      "value": 6,
+      "suffix": "",
+      "label": "Hackathons & competitions"
+    },
+    {
+      "value": 1,
+      "suffix": "",
+      "label": "App live on Play Store"
+    }
   ]
 }
