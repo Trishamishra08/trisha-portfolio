@@ -41,7 +41,7 @@ const SOCIAL_LABELS = { email: 'Email', github: 'GitHub', linkedin: 'LinkedIn' }
 
 export default function Hero({ section, site }) {
   const { settings } = site
-  const { tagline, ctaPrimary, ctaSecondary } = section.content
+  const { greeting = 'Hello, I’m', tagline, ctaPrimary, ctaSecondary } = section.content
   const { active } = useSlide()
   const { goTo, ids } = useDeck()
   // the hero uses its own banner if one is set, otherwise the portrait from the cover
@@ -94,7 +94,7 @@ export default function Hero({ section, site }) {
 
         <div className="lg:order-1">
           <In delay={0.15}>
-            <p className="text-sm font-semibold tracking-[0.3em] text-terra-light uppercase">Hello, I’m</p>
+            <p className="text-sm font-semibold tracking-[0.3em] text-terra-light uppercase">{greeting}</p>
           </In>
           <In delay={0.25}>
             <h1 className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] tracking-wide uppercase">

@@ -29,7 +29,7 @@ function Editor({ name, id, def }) {
   }
   return (
     <form onSubmit={onSubmit} noValidate>
-      <Link to={`/collections/${name}`} className="text-sm font-semibold text-brand">← {def.label}</Link>
+      <Link to={`/collections/${name}`} className="text-sm font-semibold text-terra-light">← {def.label}</Link>
       <PageHeader title={isNew ? `New ${def.singular}` : def.title(form.values ?? {}) || `Edit ${def.singular}`} />
       <Card>
         <FormFields fields={def.fields} form={form} />

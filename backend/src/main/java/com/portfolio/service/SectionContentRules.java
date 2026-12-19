@@ -20,12 +20,19 @@ public class SectionContentRules {
 
   private record Paragraphs(int count, int max) {}
 
+  private static Map<String, Object> rules(Object... kv) {
+    Map<String, Object> m = new LinkedHashMap<>();
+    for (int i = 0; i < kv.length; i += 2) m.put((String) kv[i], kv[i + 1]);
+    return Map.copyOf(m);
+  }
+
   private static final Map<String, Map<String, Object>> RULES = Map.of(
       "intro", Map.of("word", new Text(14), "leftCaption", new Text(60), "rightCaption", new Text(80), "presentedBy", new Text(40), "skipLabel", new Text(40)),
-      "hero", Map.of("tagline", new Text(400), "ctaPrimary", new Text(40), "ctaSecondary", new Text(40)),
+      "hero", rules("greeting", new Text(40), "tagline", new Text(400), "ctaPrimary", new Text(40), "ctaSecondary", new Text(40)),
       "about", Map.of("statement", new Text(300), "greeting", new Text(200), "paragraphs", new Paragraphs(6, 800)),
-      "services", Map.of(), "work", Map.of(), "projectIndex", Map.of(), "skills", Map.of(), "process", Map.of(), "experience", Map.of(),
-      "contact", Map.of("headingTop", new Text(40), "headingBottom", new Text(40), "blurb", new Text(300), "successText", new Text(160), "errorText", new Text(200)));
+      "services", Map.of(), "work", rules("visitLabel", new Text(40)), "projectIndex", Map.of(), "skills", Map.of(), "process", Map.of(), "experience", Map.of(),
+      "contact", rules("headingTop", new Text(40), "headingBottom", new Text(40), "blurb", new Text(300), "successText", new Text(160), "errorText", new Text(200),
+          "navCta", new Text(30), "copyLabel", new Text(30), "copiedLabel", new Text(30), "emailLabel", new Text(30), "elsewhereLabel", new Text(30), "formTitle", new Text(80), "namePlaceholder", new Text(60), "emailPlaceholder", new Text(60), "messagePlaceholder", new Text(80), "sendLabel", new Text(30), "sendingLabel", new Text(30)));
 
   /** Checks `content` against the section's rules; returns a trimmed copy or throws 400 listing every problem. */
   public Map<String, Object> validate(String key, Map<String, Object> content, boolean requireAll) {

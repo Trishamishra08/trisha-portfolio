@@ -19,12 +19,12 @@ export default function RevisionsPage() {
       {!loading && !error && revisions.length === 0 && <EmptyState title="Nothing published yet" />}
       <ol className="grid gap-3">
         {revisions.map((r, i) => (
-          <li key={r.id} className="flex flex-wrap items-center gap-4 rounded-3xl border border-ink/10 bg-white px-5 py-4">
+          <li key={r.id} className="flex flex-wrap items-center gap-4 rounded-3xl border border-cream/10 bg-forest-2 px-5 py-4">
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-2 font-semibold">
                 {formatDate(r.createdAt)} {i === 0 && <Badge tone="success">Live</Badge>}
               </p>
-              <p className="truncate text-sm text-mute">
+              <p className="truncate text-sm text-sand">
                 {r.note || 'No note'}
                 {r.publishedBy ? '' : ' · by the seed script'}
               </p>
@@ -34,7 +34,7 @@ export default function RevisionsPage() {
                 type="button"
                 disabled={busy}
                 onClick={() => setTarget(r)}
-                className="min-h-11 rounded-full border border-ink/15 px-5 text-sm font-semibold hover:border-brand hover:text-brand disabled:opacity-50"
+                className="min-h-11 rounded-full border border-cream/15 px-5 text-sm font-semibold hover:border-terra-light hover:text-terra-light disabled:opacity-50"
               >
                 Restore
               </button>

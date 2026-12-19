@@ -16,7 +16,8 @@ function shouldSkip() {
 }
 
 export default function Preloader({ onDone }) {
-  const { settings } = useSite()
+  const { settings, sections } = useSite()
+  const word = sections.find((s) => s.key === 'intro')?.content?.word || 'Portfolio'
   const [skip] = useState(shouldSkip)
   const [count, setCount] = useState(0)
   const [show, setShow] = useState(!skip)
@@ -62,7 +63,7 @@ export default function Preloader({ onDone }) {
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         >
           <div className="flex justify-between text-xs tracking-[0.3em] text-sand uppercase">
-            <span>Portfolio</span>
+            <span>{word}</span>
             <span>{YEAR}</span>
           </div>
           <div>

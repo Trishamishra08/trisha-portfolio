@@ -31,10 +31,10 @@ export default function DashboardPage() {
       <PageHeader title="Dashboard" description="Edit anything, then press Publish (top right) to put it live. Nothing you save is visible to visitors until you publish." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((t) => (
-          <Link key={t.label} to={t.to} className="rounded-3xl border border-ink/10 bg-white p-6 transition hover:border-brand">
-            <p className="text-sm text-mute">{t.label}</p>
+          <Link key={t.label} to={t.to} className="rounded-3xl border border-cream/10 bg-forest-2 p-6 transition hover:border-terra-light">
+            <p className="text-sm text-sand">{t.label}</p>
             <p className="mt-2 font-display text-2xl font-extrabold">{t.value}</p>
-            {t.note && <p className="mt-1 truncate text-xs text-mute">{t.note}</p>}
+            {t.note && <p className="mt-1 truncate text-xs text-sand">{t.note}</p>}
           </Link>
         ))}
       </div>
@@ -43,22 +43,22 @@ export default function DashboardPage() {
           <ul className="grid gap-1">
             {SHORTCUTS.map((s) => (
               <li key={s.to}>
-                <Link to={s.to} className="flex min-h-11 items-center justify-between rounded-xl px-3 font-medium hover:bg-cream">
-                  {s.label} <span className="text-brand">→</span>
+                <Link to={s.to} className="flex min-h-11 items-center justify-between rounded-xl px-3 font-medium hover:bg-forest-3">
+                  {s.label} <span className="text-terra-light">→</span>
                 </Link>
               </li>
             ))}
           </ul>
         </Card>
-        <Card title="Latest messages" actions={<Link to="/messages" className="text-sm font-semibold text-brand">All messages →</Link>}>
+        <Card title="Latest messages" actions={<Link to="/messages" className="text-sm font-semibold text-terra-light">All messages →</Link>}>
           {newMessages.length === 0 ? (
-            <p className="text-mute">No new messages.</p>
+            <p className="text-sand">No new messages.</p>
           ) : (
             <ul className="grid gap-3">
               {newMessages.slice(0, 4).map((m) => (
-                <li key={m.id} className="rounded-2xl bg-cream/60 px-4 py-3">
-                  <p className="font-semibold">{m.name} <span className="font-normal text-mute">· {formatDate(m.createdAt)}</span></p>
-                  <p className="mt-1 line-clamp-2 text-sm text-mute">{m.message}</p>
+                <li key={m.id} className="rounded-2xl bg-forest-3/60 px-4 py-3">
+                  <p className="font-semibold">{m.name} <span className="font-normal text-sand">· {formatDate(m.createdAt)}</span></p>
+                  <p className="mt-1 line-clamp-2 text-sm text-sand">{m.message}</p>
                 </li>
               ))}
             </ul>

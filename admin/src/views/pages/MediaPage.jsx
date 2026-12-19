@@ -32,7 +32,7 @@ export default function MediaPage() {
 
   return (
     <>
-      <PageHeader title="Media library" description="Images and files used across the site. Upload here, or straight from any image field." />
+      <PageHeader title="Media library" description="Images, project clips and files used across the site. Upload here, or straight from any image or clip field." />
       <Card title="Upload">
         <UploadForm
           onUpload={async (file, alt) => {
@@ -52,7 +52,7 @@ export default function MediaPage() {
         {!loading && !error && items.length === 0 && <EmptyState title="No files yet">Upload a portrait or banner to get started.</EmptyState>}
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((m) => (
-            <li key={m.id} className="overflow-hidden rounded-3xl border border-ink/10 bg-white">
+            <li key={m.id} className="overflow-hidden rounded-3xl border border-cream/10 bg-forest-2">
               <MediaThumb media={m} className="aspect-[4/3] w-full" />
               <div className="grid gap-3 p-4">
                 <AltEditor
@@ -66,18 +66,18 @@ export default function MediaPage() {
                     }
                   }}
                 />
-                <p className="text-xs text-mute">
+                <p className="text-xs text-sand">
                   {m.format.toUpperCase()}
                   {m.width ? ` · ${m.width}×${m.height}` : ''} · {size(m.bytes)} · {formatDate(m.createdAt)}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" onClick={() => copy(m.url)} className="min-h-10 rounded-full border border-ink/15 px-4 text-sm font-semibold hover:border-brand hover:text-brand">
+                  <button type="button" onClick={() => copy(m.url)} className="min-h-10 rounded-full border border-cream/15 px-4 text-sm font-semibold hover:border-terra-light hover:text-terra-light">
                     Copy link
                   </button>
-                  <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-full border border-ink/15 px-4 text-sm font-semibold hover:border-brand hover:text-brand">
+                  <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-full border border-cream/15 px-4 text-sm font-semibold hover:border-terra-light hover:text-terra-light">
                     Open
                   </a>
-                  <button type="button" onClick={() => setToDelete(m)} className="min-h-10 rounded-full border border-danger/30 px-4 text-sm font-semibold text-danger hover:bg-danger hover:text-white">
+                  <button type="button" onClick={() => setToDelete(m)} className="min-h-10 rounded-full border border-danger/30 px-4 text-sm font-semibold text-danger hover:bg-danger hover:text-cream">
                     Delete
                   </button>
                 </div>
@@ -126,9 +126,9 @@ function AltEditor({ media, onSave }) {
         maxLength={300}
         onChange={(e) => setAlt(e.target.value)}
         placeholder="Describe this image"
-        className="min-h-10 min-w-0 flex-1 rounded-xl border border-ink/15 px-3 text-sm outline-none focus:border-brand"
+        className="min-h-10 min-w-0 flex-1 rounded-xl border border-cream/15 px-3 text-sm outline-none focus:border-terra-light"
       />
-      {changed && <button type="submit" className="min-h-10 rounded-full bg-ink px-4 text-sm font-semibold text-cream hover:bg-brand">Save</button>}
+      {changed && <button type="submit" className="min-h-10 rounded-full border border-cream/20 bg-forest-3 px-4 text-sm font-semibold text-cream hover:bg-terra-light hover:text-forest-deep">Save</button>}
     </form>
   )
 }

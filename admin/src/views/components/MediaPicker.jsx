@@ -22,7 +22,7 @@ export default function MediaPicker({ value, onChange, accept = 'image' }) {
 
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <MediaThumb media={current} className="h-24 w-32 overflow-hidden rounded-2xl border border-ink/10" />
+      <MediaThumb media={current} className="h-24 w-32 overflow-hidden rounded-2xl border border-cream/10" />
       <div className="flex flex-wrap gap-2">
         <Button tone="ghost" onClick={() => setOpen(true)}>{current ? 'Change' : 'Choose'}</Button>
         {current && <Button tone="ghost" onClick={() => onChange(null)}>Remove</Button>}
@@ -42,16 +42,16 @@ export default function MediaPicker({ value, onChange, accept = 'image' }) {
           }}
         />
         <div className="mt-6 grid max-h-[50vh] grid-cols-2 gap-3 overflow-y-auto sm:grid-cols-3 md:grid-cols-4">
-          {choices.length === 0 && <p className="col-span-full py-8 text-center text-sm text-mute">Nothing in the library yet. Upload one above.</p>}
+          {choices.length === 0 && <p className="col-span-full py-8 text-center text-sm text-sand">Nothing in the library yet. Upload one above.</p>}
           {choices.map((m) => (
             <button
               key={m.id}
               type="button"
               onClick={() => choose(m.id)}
-              className={`group overflow-hidden rounded-2xl border-2 text-left transition ${m.id === value ? 'border-brand' : 'border-transparent hover:border-brand/50'}`}
+              className={`group overflow-hidden rounded-2xl border-2 text-left transition ${m.id === value ? 'border-terra-light' : 'border-transparent hover:border-terra-light/50'}`}
             >
               <MediaThumb media={m} className="aspect-[4/3] w-full" />
-              <span className="block truncate px-2 py-1.5 text-xs text-mute">{m.alt || m.originalName || 'Untitled'}</span>
+              <span className="block truncate px-2 py-1.5 text-xs text-sand">{m.alt || m.originalName || 'Untitled'}</span>
             </button>
           ))}
         </div>

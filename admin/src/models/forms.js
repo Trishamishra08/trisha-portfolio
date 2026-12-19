@@ -6,7 +6,7 @@
  * `name` may be a dot path into nested objects, e.g. "socials.email".
  */
 import {
-  ACCENTS, MOCKUPS, ProjectInputSchema, ServiceInputSchema, SkillGroupInputSchema,
+  MOCKUPS, ProjectInputSchema, ServiceInputSchema, SkillGroupInputSchema,
   StatInputSchema, StepInputSchema, TimelineInputSchema, sectionContent,
 } from '@portfolio/shared'
 import { createCollectionModel } from './collection.model.js'
@@ -78,7 +78,7 @@ export const sectionCommonFields = [
   { name: 'enabled', label: 'Show this section on the site', type: 'toggle' },
   { name: 'navLabel', label: 'Menu label', type: 'text', help: 'Leave empty to keep it out of the menu.' },
   { name: 'label', label: 'Small label', type: 'text', help: 'Shown beside the section number. Leave empty for no number.' },
-  { name: 'title', label: 'Title', type: 'text', help: 'Start a word with _ to set it in the blue italic accent, e.g. "What I _build".' },
+  { name: 'title', label: 'Title', type: 'text', help: 'Start a word with _ to set it in the terracotta accent, e.g. "What I _build".' },
 ]
 
 /** Per-section copy (stored under `content`) and images (stored under `images`). */
@@ -95,6 +95,7 @@ export const sectionForms = {
   },
   hero: {
     content: [
+      { name: 'greeting', label: 'Greeting above your name', type: 'text', help: 'e.g. "Hello, I’m"' },
       { name: 'tagline', label: 'Tagline', type: 'textarea', rows: 3, help: 'Follows your role and stack in bold.' },
       { name: 'ctaPrimary', label: 'Primary button', type: 'text' },
       { name: 'ctaSecondary', label: 'Secondary button', type: 'text' },
@@ -109,6 +110,10 @@ export const sectionForms = {
     ],
     images: [{ name: 'portrait', label: 'About photo', type: 'media', accept: 'image', help: 'Shown at 4:5.' }],
   },
+  work: {
+    content: [{ name: 'visitLabel', label: 'Live-site button', type: 'text', help: 'Shown under each project that has a live URL.' }],
+    images: [],
+  },
   contact: {
     content: [
       { name: 'headingTop', label: 'Heading, first line', type: 'text' },
@@ -116,6 +121,17 @@ export const sectionForms = {
       { name: 'blurb', label: 'Intro text', type: 'textarea', rows: 3 },
       { name: 'successText', label: 'Message sent', type: 'text' },
       { name: 'errorText', label: 'Message failed', type: 'text' },
+      { name: 'navCta', label: 'Menu button (top right)', type: 'text' },
+      { name: 'copyLabel', label: 'Copy-email button', type: 'text' },
+      { name: 'copiedLabel', label: 'Copy-email button after copying', type: 'text' },
+      { name: 'emailLabel', label: 'Email heading', type: 'text' },
+      { name: 'elsewhereLabel', label: 'Links heading', type: 'text' },
+      { name: 'formTitle', label: 'Form title', type: 'text' },
+      { name: 'namePlaceholder', label: 'Name field placeholder', type: 'text' },
+      { name: 'emailPlaceholder', label: 'Email field placeholder', type: 'text' },
+      { name: 'messagePlaceholder', label: 'Message field placeholder', type: 'text' },
+      { name: 'sendLabel', label: 'Send button', type: 'text' },
+      { name: 'sendingLabel', label: 'Send button while sending', type: 'text' },
     ],
     images: [],
   },
@@ -144,10 +160,8 @@ export const collections = {
       { name: 'highlights', label: 'Highlights', type: 'list', help: 'The first three show on the work slide.' },
       { name: 'stack', label: 'Stack', type: 'list', help: 'Items 1, 3 and 5 float as chips beside the visual.' },
       { name: 'period', label: 'Period', type: 'text' },
-      { name: 'commits', label: 'Commits', type: 'text' },
       { name: 'role', label: 'Your role', type: 'text' },
       { name: 'url', label: 'Live URL', type: 'text', inputType: 'url' },
-      { name: 'accent', label: 'Slide colour', type: 'select', options: opts(ACCENTS, { brand: 'Blue', cream: 'Cream', ink: 'Ink (dark)' }) },
       { name: 'mockup', label: 'Visual', type: 'select', options: opts(MOCKUPS, { exnshop: 'Built-in: delivery tracking', jaipurio: 'Built-in: product grid + SEO', sada: 'Built-in: phone store', image: 'Uploaded cover image' }) },
       { name: 'cover', label: 'Cover image', type: 'media', accept: 'image', help: 'Used when Visual is "Uploaded cover image". A tall full-page screenshot scrolls slowly in the showcase.' },
       { name: 'clip', label: 'Clip (video)', type: 'media', accept: 'video', help: 'A short MP4 or WebM of the live site (up to 25 MB). Plays in the browser frame instead of the cover; the cover becomes its poster.' },

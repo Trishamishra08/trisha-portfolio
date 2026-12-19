@@ -306,7 +306,7 @@ export default function Work({ section, num, site }) {
                 </div>
                 {p.url && (
                   <a href={p.url} target="_blank" rel="noreferrer" className={`${btn.solid} mt-5 self-start md:mt-6`}>
-                    Visit live site ↗
+                    {section.content?.visitLabel || 'Visit live site'} ↗
                   </a>
                 )}
               </motion.div>

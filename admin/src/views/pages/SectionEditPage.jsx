@@ -21,7 +21,7 @@ function SectionEditor({ sectionKey: key }) {
   const onSubmit = (e) => form.submit(e).catch((err) => push(err.message, 'error'))
   return (
     <form onSubmit={onSubmit} noValidate>
-      <Link to="/sections" className="text-sm font-semibold text-brand">← All sections</Link>
+      <Link to="/sections" className="text-sm font-semibold text-terra-light">← All sections</Link>
       <PageHeader title={SECTION_LABELS[key] ?? key} />
       <div className="grid gap-6">
         <Card title="Heading and visibility">
@@ -39,8 +39,8 @@ function SectionEditor({ sectionKey: key }) {
         )}
         {def.content.length === 0 && (
           <Card title="Items">
-            <p className="text-mute">
-              This section lists items you manage under <span className="font-semibold text-ink">Content</span> in the menu.
+            <p className="text-sand">
+              This section lists items you manage under <span className="font-semibold text-cream">Content</span> in the menu.
             </p>
           </Card>
         )}

@@ -5,7 +5,8 @@ import { useSite } from '../../state/SiteProvider'
 
 /** Top bar, side dots and slide counter: every control moves the deck, never the page. */
 export default function Nav({ ready, labels }) {
-  const { settings } = useSite()
+  const { settings, sections } = useSite()
+  const navCta = sections.find((s) => s.key === 'contact')?.content?.navCta || 'Let’s talk'
   const { index, count, ids, goTo } = useDeck()
   const [open, setOpen] = useState(false)
   const nav = ids.map((id, i) => ({ id, i, label: labels[id] })).filter((n) => n.label)
@@ -53,7 +54,7 @@ export default function Nav({ ready, labels }) {
             onClick={() => go(contact)}
             className="hidden rounded-full border border-terra-light/60 px-5 py-2 text-sm font-semibold text-terra-light transition hover:bg-terra-light hover:text-forest lg:block"
           >
-            Let’s talk
+            {navCta}
           </button>
         ) : (
           <span className="hidden lg:block" />

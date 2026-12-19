@@ -8,6 +8,9 @@ const YEAR = new Date().getFullYear()
 export default function Contact({ section, num, site }) {
   const { settings } = site
   const { headingTop, headingBottom, blurb, successText, errorText } = section.content
+  // button and form labels, editable in the admin panel; these are the fallbacks
+  const t = { copyLabel: 'Copy email', copiedLabel: 'Copied ✓', emailLabel: 'Email', elsewhereLabel: 'Elsewhere', formTitle: 'Tell me about your next project', namePlaceholder: 'Your name', emailPlaceholder: 'Your email', messagePlaceholder: 'The role or project', sendLabel: 'Send message →', sendingLabel: 'Sending…' }
+  for (const k of Object.keys(t)) if (section.content[k]) t[k] = section.content[k]
   const [status, setStatus] = useState('idle')
   const [copied, setCopied] = useState(false)
   const email = settings.socials.email
@@ -66,7 +69,7 @@ export default function Contact({ section, num, site }) {
             {email && (
               <In delay={0.4} className="mt-7">
                 <button onClick={copyEmail} className={btn.solid}>
-                  {copied ? 'Copied ✓' : 'Copy email'}
+                  {copied ? t.copiedLabel : t.copyLabel}
                 </button>
               </In>
             )}
@@ -74,7 +77,7 @@ export default function Contact({ section, num, site }) {
             <In delay={0.5} className="mt-10 grid gap-8 sm:grid-cols-2">
               {email && (
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.25em] text-terra-light uppercase">Email</p>
+                  <p className="text-xs font-semibold tracking-[0.25em] text-terra-light uppercase">{t.emailLabel}</p>
                   <a href={`mailto:${email}`} className="mt-2 block text-cream hover:text-terra-light">
                     {email}
                   </a>
@@ -82,7 +85,7 @@ export default function Contact({ section, num, site }) {
               )}
               {links.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.25em] text-terra-light uppercase">Elsewhere</p>
+                  <p className="text-xs font-semibold tracking-[0.25em] text-terra-light uppercase">{t.elsewhereLabel}</p>
                   <ul className="mt-2 space-y-1">
                     {links.map((l) => (
                       <li key={l.l}>
@@ -99,14 +102,14 @@ export default function Contact({ section, num, site }) {
 
           <In delay={0.35}>
             <form onSubmit={onSubmit} className="space-y-3 rounded-[1.8rem] border border-cream/10 bg-forest-2 p-6 md:p-8">
-              <p className="mb-2 font-display text-xl tracking-wide uppercase">Tell me about your next project</p>
-              <input name="name" required maxLength={100} autoComplete="name" placeholder="Your name" className={input} />
-              <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder="Your email" className={input} />
-              <textarea name="message" required maxLength={5000} rows={4} placeholder="The role or project" className={input} />
+              <p className="mb-2 font-display text-xl tracking-wide uppercase">{t.formTitle}</p>
+              <input name="name" required maxLength={100} autoComplete="name" placeholder={t.namePlaceholder} className={input} />
+              <input name="email" type="email" required maxLength={200} autoComplete="email" placeholder={t.emailPlaceholder} className={input} />
+              <textarea name="message" required maxLength={5000} rows={4} placeholder={t.messagePlaceholder} className={input} />
               {/* honeypot: hidden from people, bots fill it in */}
               <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-px w-px opacity-0" />
               <button disabled={status === 'sending'} className={`${btn.solid} mt-2 disabled:opacity-60`}>
-                {status === 'sending' ? 'Sending…' : 'Send message →'}
+                {status === 'sending' ? t.sendingLabel : t.sendLabel}
               </button>
               <p role="status" className="text-sm text-sand">
                 {status === 'sent' && successText}

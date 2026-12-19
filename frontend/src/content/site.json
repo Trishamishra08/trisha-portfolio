@@ -72,7 +72,8 @@
       "content": {
         "tagline": "Java developer building REST APIs with Spring Boot and Generative AI apps with LangChain and RAG. Currently shipping live client projects at AppZeto.",
         "ctaPrimary": "View my work",
-        "ctaSecondary": "Contact me"
+        "ctaSecondary": "Contact me",
+        "greeting": "Hello, I’m"
       },
       "images": {
         "portrait": null,
@@ -123,7 +124,9 @@
       "navLabel": "Work",
       "label": "Selected projects",
       "title": "Projects, _shipped _live.",
-      "content": {},
+      "content": {
+        "visitLabel": "Visit live site"
+      },
       "images": {
         "portrait": null,
         "banner": null
@@ -188,7 +191,18 @@
         "headingBottom": "_something.",
         "blurb": "Hiring a Java or full-stack developer? Send a note, I reply fast.",
         "successText": "Thanks! Your message is on its way.",
-        "errorText": "Couldn’t send your message right now. Please try again in a moment."
+        "errorText": "Couldn’t send your message right now. Please try again in a moment.",
+        "navCta": "Let’s talk",
+        "copyLabel": "Copy email",
+        "copiedLabel": "Copied ✓",
+        "emailLabel": "Email",
+        "elsewhereLabel": "Elsewhere",
+        "formTitle": "Tell me about your next project",
+        "namePlaceholder": "Your name",
+        "emailPlaceholder": "Your email",
+        "messagePlaceholder": "The role or project",
+        "sendLabel": "Send message →",
+        "sendingLabel": "Sending…"
       },
       "images": {
         "portrait": null,
