@@ -202,7 +202,7 @@
       "name": "Exnshop",
       "kind": "Quick-commerce & e-commerce · Play Store / Web",
       "url": "",
-      "period": "Aug – Oct 2026",
+      "period": "Jun – Sep 2026",
       "commits": "207 commits",
       "role": "Sole developer",
       "summary": "Multi-vendor platform for browsing, cart, checkout and order tracking, with a storefront, admin panel and an Android app live on the Play Store.",
@@ -252,33 +252,6 @@
       ],
       "accent": "cream",
       "mockup": "jaipurio",
-      "cover": null
-    },
-    {
-      "slug": "sada-bharat",
-      "name": "Sadabharat",
-      "kind": "Multi-vendor e-commerce · Web",
-      "url": "",
-      "period": "Jun – Aug 2026",
-      "commits": "44 commits",
-      "role": "Sole developer",
-      "summary": "Sellers register, list products, manage inventory and fulfil orders, with customer storefront and vendor/admin dashboards.",
-      "stack": [
-        "MERN Stack",
-        "JWT",
-        "Razorpay",
-        "Google Maps API",
-        "Firebase FCM",
-        "GitHub",
-        "VPS Deployment"
-      ],
-      "highlights": [
-        "JWT auth and role-based access for customers, vendors and admin",
-        "Vendor and admin dashboards for listings, orders and sales",
-        "Razorpay payments and FCM notifications"
-      ],
-      "accent": "ink",
-      "mockup": "sada",
       "cover": null
     },
     {
