@@ -155,7 +155,7 @@ export default function Deck({ slides, ready, children }) {
       const s = touch.current
       if (!s || !readyRef.current || locked.current) return
       const y = e.touches[0].clientY
-      if (scrub((s.lastY - y) * 2.2)) s.scrubbed = true
+      if (scrub((s.lastY - y) * 2.8)) s.scrubbed = true
       s.lastY = y
     }
     const onTouchEnd = (e) => {

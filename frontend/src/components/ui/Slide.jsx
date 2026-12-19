@@ -10,7 +10,7 @@ const ARRIVE = 0.45 // entry animations start as the slide finishes arriving
 export function SlideBody({ className = '', children, wide = false }) {
   return (
     <div
-      className={`relative mx-auto flex min-h-full w-full flex-col justify-center px-6 pt-24 pb-20 md:px-12 ${wide ? 'max-w-[1400px]' : 'max-w-[1240px]'} ${className}`}
+      className={`relative mx-auto flex min-h-full w-full flex-col justify-center px-4 pt-18 pb-10 sm:px-6 sm:pt-22 sm:pb-14 md:px-12 md:pt-24 md:pb-20 ${wide ? 'max-w-[1400px]' : 'max-w-[1240px]'} ${className}`}
     >
       {children}
     </div>
@@ -66,10 +66,10 @@ export function Kicker({ num, label, delay = 0 }) {
   const { active } = useSlide()
   if (!num && !label) return null
   return (
-    <div className="mb-6 flex items-center gap-4 text-xs font-semibold tracking-[0.3em] text-sand uppercase">
+    <div className="mb-3 flex items-center gap-3 text-[11px] font-semibold tracking-[0.24em] text-sand uppercase sm:mb-5 sm:gap-4 sm:text-xs sm:tracking-[0.3em] md:mb-6">
       {num && <span className="text-terra-light">{num}</span>}
       <motion.span
-        className="h-px w-12 origin-left bg-terra"
+        className="h-px w-8 origin-left bg-terra sm:w-12"
         initial={{ scaleX: 0 }}
         animate={{ scaleX: active ? 1 : 0 }}
         transition={{ duration: 0.8, ease, delay: active ? ARRIVE + delay : 0 }}

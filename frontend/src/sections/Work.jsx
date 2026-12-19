@@ -18,9 +18,9 @@ function Screen({ s, i, phone }) {
   // a little parallax: the screens drift further than the frame as it tilts
   const place = phone
     ? i === 0
-      ? '-bottom-6 -left-4 w-[24%] min-w-[5rem] max-w-[10.5rem] lg:-left-10'
-      : '-bottom-10 right-[8%] w-[22%] min-w-[4.6rem] max-w-[9.5rem]'
-    : '-bottom-8 -left-4 w-[46%] max-w-[22rem] lg:-left-10'
+      ? '-bottom-3 -left-1.5 w-[20%] min-w-[3.75rem] max-w-[10.5rem] sm:-bottom-6 sm:-left-4 sm:w-[24%] sm:min-w-[5rem] lg:-left-10'
+      : '-bottom-4 right-[5%] w-[18%] min-w-[3.4rem] max-w-[9.5rem] sm:-bottom-10 sm:right-[8%] sm:w-[22%] sm:min-w-[4.6rem]'
+    : '-bottom-3 -left-1.5 w-[42%] max-w-[22rem] sm:-bottom-8 sm:-left-4 sm:w-[46%] lg:-left-10'
   return (
     <motion.div
       initial={{ opacity: 0, y: 90, rotate: i % 2 ? 10 : -10 }}
@@ -30,15 +30,15 @@ function Screen({ s, i, phone }) {
     >
       <div className="animate-float" style={{ animationDelay: `${-i * 3}s` }}>
         {phone ? (
-          <div className="rounded-[1.6rem] bg-forest-deep p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-cream/20">
-            <img src={s.url} alt={s.alt} loading="lazy" className="aspect-[9/19.5] w-full rounded-[1.2rem] object-cover object-top" />
+          <div className="rounded-[1.1rem] bg-forest-deep p-1 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-cream/20 sm:rounded-[1.6rem] sm:p-1.5">
+            <img src={s.url} alt={s.alt} loading="lazy" className="aspect-[9/19.5] w-full rounded-[0.85rem] object-cover object-top sm:rounded-[1.2rem]" />
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl bg-forest-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-cream/20">
-            <div className="flex gap-1 px-2.5 py-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-terra" />
-              <span className="h-1.5 w-1.5 rounded-full bg-terra-light/70" />
-              <span className="h-1.5 w-1.5 rounded-full bg-cream/40" />
+          <div className="overflow-hidden rounded-lg bg-forest-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-cream/20 sm:rounded-xl">
+            <div className="flex gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5">
+              <span className="h-1 w-1 rounded-full bg-terra sm:h-1.5 sm:w-1.5" />
+              <span className="h-1 w-1 rounded-full bg-terra-light/70 sm:h-1.5 sm:w-1.5" />
+              <span className="h-1 w-1 rounded-full bg-cream/40 sm:h-1.5 sm:w-1.5" />
             </div>
             <img src={s.url} alt={s.alt} loading="lazy" className="aspect-[16/8] w-full object-cover" />
           </div>
@@ -83,12 +83,12 @@ function Showcase({ p }) {
       onMouseLeave={leave}
       className="relative h-full"
     >
-      <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[1.4rem] border border-cream/15 bg-forest-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8)]">
-        <div className="flex items-center gap-2 border-b border-cream/10 bg-forest-2 px-4 py-2.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-terra" />
-          <span className="h-2.5 w-2.5 rounded-full bg-terra-light/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-cream/40" />
-          <span className="ml-3 truncate rounded-full bg-forest-deep/60 px-3 py-1 text-[11px] text-sand">{host(p.url) || `${p.slug}.app`}</span>
+      <div className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-cream/15 bg-forest-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8)] sm:rounded-[1.4rem]">
+        <div className="flex items-center gap-1.5 border-b border-cream/10 bg-forest-2 px-3 py-2 sm:gap-2 sm:px-4 sm:py-2.5">
+          <span className="h-2 w-2 rounded-full bg-terra sm:h-2.5 sm:w-2.5" />
+          <span className="h-2 w-2 rounded-full bg-terra-light/70 sm:h-2.5 sm:w-2.5" />
+          <span className="h-2 w-2 rounded-full bg-cream/40 sm:h-2.5 sm:w-2.5" />
+          <span className="ml-2 truncate rounded-full bg-forest-deep/60 px-2.5 py-0.5 text-[10px] text-sand sm:ml-3 sm:px-3 sm:py-1 sm:text-[11px]">{host(p.url) || `${p.slug}.app`}</span>
         </div>
         <div ref={shot} className="relative min-h-0 flex-1 overflow-hidden bg-cream">
           {clip ? (
@@ -211,20 +211,20 @@ export default function Work({ section, num, site }) {
   const word = section.navLabel || 'Work'
 
   return (
-    <div className="relative h-full min-h-[600px] overflow-hidden">
-      <Glow className="right-1/4 -bottom-60 h-[40rem] w-[40rem]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[2%] text-center font-display text-[clamp(6rem,22vw,20rem)] leading-none text-transparent uppercase select-none [-webkit-text-stroke:1px_rgba(239,229,208,0.08)]">
+    <div className="relative flex min-h-full flex-col overflow-hidden lg:h-full lg:min-h-[600px]">
+      <Glow className="right-1/4 -bottom-60 h-[32rem] w-[32rem] sm:h-[40rem] sm:w-[40rem]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[2%] text-center font-display text-[clamp(5rem,22vw,20rem)] leading-none text-transparent uppercase select-none [-webkit-text-stroke:1px_rgba(239,229,208,0.08)]">
         {word}
         <motion.span style={{ clipPath: fill }} className="absolute inset-0 text-terra/[0.06] [-webkit-text-stroke:0]">
           {word}
         </motion.span>
       </div>
 
-      <div className="relative mx-auto flex h-full w-full max-w-[1400px] flex-col px-6 pt-24 pb-8 md:px-12">
-        <div className="flex flex-wrap items-end justify-between gap-5">
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 pt-18 pb-6 sm:px-6 sm:pt-22 sm:pb-8 md:px-12 md:pt-24 lg:h-full">
+        <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-5">
           <div>
             <Kicker num={num} label={section.label} />
-            <Title text={section.title} className="text-[clamp(2rem,4.4vw,3.6rem)]" />
+            <Title text={section.title} className="text-[clamp(1.65rem,4.4vw,3.6rem)]" />
           </div>
 
           {/* the pill: one tab per project, the highlight slides to the one on screen */}
@@ -233,14 +233,14 @@ export default function Work({ section, num, site }) {
             initial={{ opacity: 0, y: 20 }}
             animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.8, ease, delay: active ? 0.7 : 0 }}
-            className="mb-1 flex rounded-full border border-cream/15 bg-forest-2/80 p-1 backdrop-blur-sm"
+            className="mb-0.5 flex shrink-0 rounded-full border border-cream/15 bg-forest-2/80 p-1 backdrop-blur-sm sm:mb-1"
           >
             {projects.map((x, i) => (
               <button
                 key={x.slug}
                 onClick={() => show(i)}
                 aria-current={i === current}
-                className={`relative rounded-full px-3 py-2 text-xs font-semibold transition-colors sm:px-4 ${i === current ? 'text-forest' : 'text-sand hover:text-cream'}`}
+                className={`relative rounded-full px-3 py-1.5 text-xs font-semibold transition-colors sm:px-4 sm:py-2 ${i === current ? 'text-forest' : 'text-sand hover:text-cream'}`}
               >
                 {i === current && <motion.span layoutId="work-pill" className="absolute inset-0 rounded-full bg-terra-light" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
                 <span className="relative">
@@ -252,9 +252,9 @@ export default function Work({ section, num, site }) {
           </motion.nav>
         </div>
 
-        <div className="mt-6 grid min-h-0 flex-1 grid-rows-[auto_1fr] gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:grid-rows-1 lg:gap-12">
+        <div className="mt-4 grid min-h-0 flex-1 content-start gap-4 sm:mt-6 sm:gap-6 lg:content-stretch lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           {/* details */}
-          <div className="relative min-h-0">
+          <div className="relative order-2 min-h-0 min-w-0 lg:order-1">
             <AnimatePresence mode="wait" custom={dir} initial={false}>
               <motion.div
                 key={p.slug}
@@ -268,31 +268,34 @@ export default function Work({ section, num, site }) {
                 animate={active ? 'show' : 'enter'}
                 exit="exit"
                 transition={{ duration: 0.55, ease, delay: active ? 0.1 : 0 }}
-                className="flex h-full flex-col justify-center"
+                className="flex h-full min-w-0 flex-col justify-center"
               >
-                <div className="flex items-baseline gap-3 font-display">
-                  <span className="text-5xl leading-none text-terra-light md:text-7xl">{pad(current + 1)}</span>
-                  <span className="text-lg text-sand">/ {pad(n)}</span>
+                <div className="flex min-w-0 items-baseline justify-between gap-3 font-display lg:justify-start">
+                  <div className="flex shrink-0 items-baseline gap-2 whitespace-nowrap sm:gap-3">
+                    <span className="text-3xl leading-none text-terra-light sm:text-5xl md:text-7xl">{pad(current + 1)}</span>
+                    <span className="text-sm text-sand sm:text-lg">/ {pad(n)}</span>
+                  </div>
+                  <p className="min-w-0 flex-1 truncate text-right text-[10px] font-semibold tracking-[0.16em] text-sand uppercase lg:hidden">{p.kind}</p>
                 </div>
-                <p className="mt-3 text-[11px] font-semibold tracking-[0.2em] text-sand uppercase md:mt-4">{p.kind}</p>
-                <h3 className="mt-2 font-display text-[clamp(1.8rem,3.6vw,3.2rem)] leading-none tracking-wide uppercase">{p.name}</h3>
-                <p className="mt-2 text-xs font-semibold text-terra-light">{[p.period, p.role].filter(Boolean).join(' · ')}</p>
-                <p className="mt-3 line-clamp-3 max-w-lg text-sm leading-relaxed text-sand md:mt-4 md:line-clamp-4 md:text-base">{p.summary}</p>
-                <div className="mt-4 hidden max-w-lg flex-wrap gap-1.5 sm:flex md:mt-5">
+                <p className="mt-3 hidden text-[11px] font-semibold tracking-[0.2em] text-sand uppercase md:mt-4 lg:block">{p.kind}</p>
+                <h3 className="mt-1.5 font-display text-[clamp(1.5rem,3.6vw,3.2rem)] leading-none tracking-wide uppercase sm:mt-2">{p.name}</h3>
+                <p className="mt-1 text-xs font-semibold text-terra-light sm:mt-2">{[p.period, p.role].filter(Boolean).join(' · ')}</p>
+                <p className="mt-2 line-clamp-2 max-w-lg text-xs leading-relaxed text-sand sm:mt-3 sm:line-clamp-3 sm:text-sm md:mt-4 md:line-clamp-4 md:text-base">{p.summary}</p>
+                <div className="mt-2.5 flex max-w-lg flex-wrap gap-1 sm:mt-4 sm:gap-1.5 md:mt-5">
                   {p.stack.map((t, i) => (
                     <motion.span
                       key={t}
                       initial={{ opacity: 0, scale: 0.7 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ type: 'spring', stiffness: 260, damping: 18, delay: 0.25 + i * 0.04 }}
-                      className="rounded-full border border-cream/15 px-2.5 py-1 text-[11px] font-medium text-cream/85"
+                      className="rounded-full border border-cream/15 px-2 py-0.5 text-[10px] font-medium text-cream/85 sm:px-2.5 sm:py-1 sm:text-[11px]"
                     >
                       {t}
                     </motion.span>
                   ))}
                 </div>
                 {p.url && (
-                  <a href={p.url} target="_blank" rel="noreferrer" className={`${btn.solid} mt-5 self-start md:mt-6`}>
+                  <a href={p.url} target="_blank" rel="noreferrer" className={`${btn.solid} mt-3.5 self-start sm:mt-5 md:mt-6`}>
                     {section.content?.visitLabel || 'Visit live site'} ↗
                   </a>
                 )}
@@ -301,7 +304,7 @@ export default function Work({ section, num, site }) {
           </div>
 
           {/* the UI */}
-          <div className="relative min-h-[12rem] [perspective:1200px]">
+          <div className="relative order-1 mb-4 h-[12.5rem] min-w-0 [perspective:1200px] sm:mb-7 sm:h-[17rem] lg:order-2 lg:mb-0 lg:h-full lg:min-h-[18rem]">
             <AnimatePresence mode="popLayout" custom={dir} initial={false}>
               <motion.div
                 key={p.slug}

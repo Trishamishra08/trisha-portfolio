@@ -28,11 +28,11 @@ export default function Nav({ ready, labels }) {
         initial={{ y: -80, opacity: 0 }}
         animate={ready ? { y: 0, opacity: 1 } : {}}
         transition={{ duration: 0.8 }}
-        className="fixed top-0 right-0 left-0 z-[70] flex items-center justify-between px-6 py-4 md:px-12"
+        className="fixed top-0 right-0 left-0 z-[70] flex items-center justify-between bg-gradient-to-b from-forest-deep/85 via-forest-deep/45 to-transparent px-4 py-3 sm:px-6 sm:py-4 md:px-12 lg:bg-none"
       >
-        <button onClick={() => go(0)} className="flex items-center gap-3">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-terra font-display text-sm text-cream">{settings.monogram}</span>
-          <span className="hidden font-display text-lg tracking-wide uppercase sm:inline">
+        <button onClick={() => go(0)} className="flex items-center gap-2.5 sm:gap-3">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-terra font-display text-xs text-cream sm:h-9 sm:w-9 sm:text-sm">{settings.monogram}</span>
+          <span className="font-display text-base tracking-wide uppercase sm:text-lg">
             {settings.firstName}
             <span className="text-terra-light">.</span>
           </span>
@@ -94,19 +94,22 @@ export default function Nav({ ready, labels }) {
             animate={{ clipPath: 'circle(150% at 95% 5%)' }}
             exit={{ clipPath: 'circle(0% at 95% 5%)' }}
             transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-0 z-[72] flex flex-col justify-center gap-4 bg-forest-2 px-8 lg:hidden"
+            className="fixed inset-0 z-[72] flex flex-col overflow-y-auto bg-forest-2 px-6 py-20 sm:px-10 lg:hidden"
           >
-            {nav.map((n, k) => (
-              <motion.button
-                key={n.id}
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0, transition: { delay: 0.25 + k * 0.06 } }}
-                onClick={() => go(n.i)}
-                className={`text-left font-display text-4xl uppercase ${index === n.i ? 'text-terra-light' : 'text-cream'}`}
-              >
-                {n.label}
-              </motion.button>
-            ))}
+            <div className="my-auto flex flex-col gap-2.5 sm:gap-3.5">
+              {nav.map((n, k) => (
+                <motion.button
+                  key={n.id}
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 1, x: 0, transition: { delay: 0.25 + k * 0.05 } }}
+                  onClick={() => go(n.i)}
+                  className={`flex items-baseline gap-4 text-left font-display text-3xl uppercase sm:text-4xl ${index === n.i ? 'text-terra-light' : 'text-cream'}`}
+                >
+                  <span className="text-xs font-semibold tracking-[0.2em] text-terra-light/80">{String(k + 1).padStart(2, '0')}</span>
+                  <span>{n.label}</span>
+                </motion.button>
+              ))}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
