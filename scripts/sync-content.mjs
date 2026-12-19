@@ -41,13 +41,28 @@ for (const s of site.sections) {
 }
 console.log('sections', site.sections.length)
 
-// projects are matched by slug so their covers and ids survive; new ones are added
+// uploads a bundled picture (frontend/public/...) to the media library and returns its id
+async function upload(media) {
+  const form = new FormData()
+  const bytes = await readFile(new URL('../frontend/public' + media.url, import.meta.url))
+  form.append('file', new Blob([bytes], { type: 'image/jpeg' }), media.url.split('/').pop())
+  form.append('alt', media.alt ?? '')
+  const res = await fetch(API + '/api/v1/admin/media', { method: 'POST', headers: { Origin: ORIGIN, Cookie: cookie }, body: form })
+  const json = await res.json()
+  if (!res.ok) throw new Error('upload → ' + res.status + ' ' + JSON.stringify(json))
+  return json.data.id
+}
+
+// projects are matched by slug so their ids and uploaded covers survive; new ones are added.
+// A bundled cover is uploaded only when the project has none yet.
 const projects = await call('GET', '/admin/projects')
 for (const p of site.projects) {
   const { cover, ...fields } = p
   const found = projects.find((x) => x.slug === p.slug)
+  const bundled = cover?.url?.startsWith('/') && !found?.cover
+  if (bundled) fields.cover = await upload(cover)
   if (found) await call('PATCH', `/admin/projects/${found.id}`, fields)
-  else await call('POST', '/admin/projects', p)
+  else await call('POST', '/admin/projects', fields)
 }
 console.log('projects', site.projects.length)
 
