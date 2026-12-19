@@ -6,10 +6,12 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.UUID;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
-/** Stores files in UPLOAD_DIR; the API serves them at /uploads. Fine for development and single-server deploys. */
+/** STORAGE=local: stores files in UPLOAD_DIR; the API serves them at /uploads. Needs a disk that survives restarts. */
 @Component
+@ConditionalOnProperty(name = "app.storage", havingValue = "local")
 public class LocalStorageDriver implements StorageDriver {
   private final Path root;
   private final String publicUrl;

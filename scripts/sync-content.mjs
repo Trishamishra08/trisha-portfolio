@@ -62,7 +62,15 @@ for (const s of site.sections) {
     await call('PATCH', `/admin/sections/${s.key}`, { navLabel: s.navLabel, label: s.label, title: s.title, content: s.content })
     continue
   }
-  const have = dbSections.find((x) => x.key === s.key)?.content ?? {}
+  const db = dbSections.find((x) => x.key === s.key)
+  // bundled photos (intro portrait, about photo) when the section has none yet
+  for (const [slot, m] of Object.entries(s.images ?? {})) {
+    if (m?.url?.startsWith('/') && !db?.images?.[slot]) {
+      await call('PATCH', `/admin/sections/${s.key}`, { images: { [slot]: await upload(m) } })
+      console.log(`section ${s.key}: added ${slot} photo`)
+    }
+  }
+  const have = db?.content ?? {}
   const missing = Object.fromEntries(Object.entries(s.content).filter(([k]) => !(k in have)))
   if (Object.keys(missing).length) {
     await call('PATCH', `/admin/sections/${s.key}`, { content: missing })

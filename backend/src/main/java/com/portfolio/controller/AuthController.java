@@ -72,6 +72,6 @@ public class AuthController {
   }
 
   private ResponseCookie cookie(String name, String value, String path, Duration maxAge) {
-    return ResponseCookie.from(name, value).httpOnly(true).secure(props.cookieSecure()).sameSite("Strict").path(path).maxAge(maxAge).build();
+    return ResponseCookie.from(name, value).httpOnly(true).secure(props.cookieSecure()).sameSite(props.cookieSameSite()).path(path).maxAge(maxAge).build();
   }
 }

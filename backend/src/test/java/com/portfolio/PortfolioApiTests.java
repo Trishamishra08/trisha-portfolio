@@ -10,12 +10,22 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.portfolio.config.AppProperties;
+import com.portfolio.model.Media;
+import com.portfolio.repository.MediaFileRepository;
+import com.portfolio.repository.MediaRepository;
 import com.portfolio.service.AuthService;
+import com.portfolio.storage.LocalFilesImporter;
 import jakarta.servlet.http.Cookie;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
+import java.util.UUID;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -44,6 +54,10 @@ class PortfolioApiTests {
   @Autowired MockMvc mvc;
   @Autowired ObjectMapper json;
   @Autowired AuthService auth;
+  @Autowired AppProperties props;
+  @Autowired MediaRepository media;
+  @Autowired MediaFileRepository files;
+  @Autowired LocalFilesImporter importer;
 
   private Cookie[] session;
 
@@ -371,7 +385,7 @@ class PortfolioApiTests {
     // free it, then it can go
     call(admin(patch("/api/v1/admin/sections/about")).content("{\"images\":{\"portrait\":null}}"));
     assertThat(status(call(admin(delete("/api/v1/admin/media/" + mediaId))))).isEqualTo(200);
-    assertThat(status(call(get(path)))).as("the file is gone from disk").isEqualTo(404);
+    assertThat(status(call(get(path)))).as("the file is gone from storage").isEqualTo(404);
   }
 
   @Test @Order(31)
@@ -399,5 +413,74 @@ class PortfolioApiTests {
     assertThat(m.get("format").asText()).isEqualTo("pdf");
     assertThat(m.get("width").asInt()).isZero();
     call(admin(delete("/api/v1/admin/media/" + m.get("id").asText())));
+  }
+
+  /* ───────── files kept in the database ───────── */
+
+  @Test @Order(34)
+  void aClipNearTheSizeLimitIsKeptInTheDatabaseAndServedWholeOrInParts() throws Exception {
+    byte[] clip = new byte[24 * 1024 * 1024];
+    new Random(7).nextBytes(clip);
+    System.arraycopy(new byte[] {0, 0, 0, 24, 'f', 't', 'y', 'p'}, 0, clip, 0, 8);
+    MvcResult up = call(multipart("/api/v1/admin/media").file(new MockMultipartFile("file", "clip.mp4", "video/mp4", clip)).cookie(session()).header("Origin", ORIGIN));
+    assertThat(status(up)).isEqualTo(201);
+    JsonNode m = body(up).get("data");
+    String path = java.net.URI.create(m.get("url").asText()).getPath();
+    assertThat(path).startsWith("/files/");
+    String name = path.substring("/files/".length());
+    assertThat(files.existsById(name)).isTrue();
+    assertThat(Files.exists(Path.of(props.uploadDir(), name))).as("nothing is written to disk").isFalse();
+
+    MvcResult whole = call(get(path));
+    assertThat(status(whole)).isEqualTo(200);
+    assertThat(whole.getResponse().getContentType()).isEqualTo("video/mp4");
+    assertThat(whole.getResponse().getHeader("Cache-Control")).contains("max-age=31536000", "immutable");
+    assertThat(Arrays.equals(whole.getResponse().getContentAsByteArray(), clip)).as("same bytes back").isTrue();
+
+    MvcResult part = call(get(path).header("Range", "bytes=1000-1999"));
+    assertThat(status(part)).isEqualTo(206);
+    assertThat(part.getResponse().getHeader("Content-Range")).isEqualTo("bytes 1000-1999/" + clip.length);
+    assertThat(part.getResponse().getContentAsByteArray()).isEqualTo(Arrays.copyOfRange(clip, 1000, 2000));
+
+    assertThat(status(call(admin(delete("/api/v1/admin/media/" + m.get("id").asText()))))).isEqualTo(200);
+    assertThat(files.existsById(name)).isFalse();
+    assertThat(status(call(get(path)))).isEqualTo(404);
+  }
+
+  private Media localRow(String name) {
+    Media m = new Media();
+    m.setUrl("http://api.test/uploads/" + name);
+    m.setPublicId(name);
+    m.setProvider("local");
+    m.setMime("image/png");
+    m.setFormat("png");
+    return media.save(m);
+  }
+
+  @Test @Order(35)
+  void filesUploadedToDiskEarlierAreCopiedIntoTheDatabaseOnStart() throws Exception {
+    byte[] image = png(20, 10);
+    String name = UUID.randomUUID() + ".png";
+    Path dir = Files.createDirectories(Path.of(props.uploadDir()));
+    Path file = Files.write(dir.resolve(name), image);
+    Media present = localRow(name);
+    Media lost = localRow(UUID.randomUUID() + ".png");
+    try {
+      importer.run(null);
+      importer.run(null); // a second start changes nothing
+
+      Media moved = media.findById(present.getId()).orElseThrow();
+      assertThat(moved.getProvider()).isEqualTo("database");
+      assertThat(moved.getUrl()).isEqualTo("http://api.test/files/" + name);
+      MvcResult served = call(get("/files/" + name));
+      assertThat(served.getResponse().getContentType()).isEqualTo("image/png");
+      assertThat(served.getResponse().getContentAsByteArray()).isEqualTo(image);
+      assertThat(Files.exists(file)).as("the original stays on disk").isTrue();
+      assertThat(media.findById(lost.getId()).orElseThrow().getProvider()).as("a row whose file is missing is left alone").isEqualTo("local");
+    } finally {
+      files.deleteById(name);
+      media.deleteAllById(List.of(present.getId(), lost.getId()));
+      Files.deleteIfExists(file);
+    }
   }
 }

@@ -7,6 +7,7 @@ spring:
 
 app:
   cookie-secure: true
+  cookie-same-site: ${COOKIE_SAME_SITE:Strict}   # None when the admin and the API are on different sites
   ip-hash-salt: ${IP_HASH_SALT}
   jwt:
     access-secret: ${JWT_ACCESS_SECRET}

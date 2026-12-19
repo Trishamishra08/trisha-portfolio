@@ -26,8 +26,10 @@ spring:
 app:
   public-url: ${PUBLIC_URL:http://localhost:4000}
   cors-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:5174}
-  upload-dir: ${UPLOAD_DIR:uploads}
+  storage: ${STORAGE:database}    # uploaded files live in the database (media_files); "local" = UPLOAD_DIR
+  upload-dir: ${UPLOAD_DIR:uploads}   # files from before database storage are imported from here on start
   cookie-secure: false
+  cookie-same-site: ${COOKIE_SAME_SITE:Strict}
   ip-hash-salt: ${IP_HASH_SALT:dev-ip-hash-salt-0000}
   jwt:
     access-secret: ${JWT_ACCESS_SECRET:dev-access-secret-dev-access-secret-0000}

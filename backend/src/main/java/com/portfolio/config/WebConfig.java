@@ -7,7 +7,7 @@ import org.springframework.http.CacheControl;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/** Serves uploaded files at /uploads (local storage driver), cached for a year because names are unique. */
+/** Serves files at /uploads (local storage, and links published before database storage), cached for a year because names are unique. */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
   private final AppProperties props;

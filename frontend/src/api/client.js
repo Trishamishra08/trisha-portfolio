@@ -10,6 +10,7 @@ async function request(path, init) {
   return res.json()
 }
 
-export const fetchSite = (signal) => request('/site', { signal })
+// no-cache: always ask the server (a cheap 304 when nothing changed), so a publish shows on the next load
+export const fetchSite = (signal) => request('/site', { signal, cache: 'no-cache' })
 
 export const sendMessage = (body) => request('/messages', { method: 'POST', body: JSON.stringify(body) })

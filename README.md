@@ -38,7 +38,7 @@ Without `VITE_API_URL` the public site runs purely on `frontend/src/content/site
 
 | Command | What it does |
 | --- | --- |
-| `npm test` | 22 backend integration tests on H2, plus one end-to-end run on a real PostgreSQL |
+| `npm test` | 24 backend integration tests on H2, plus one end-to-end run on a real PostgreSQL |
 | `npm run build` | Production builds of the site and the admin (`dist/`) |
 | `npm run build:backend` | Packages the API into `backend/target/portfolio-api-1.0.0.jar` |
 | `npm run lint` | oxlint over frontend, admin and shared |
@@ -55,26 +55,27 @@ backend/src/main/java/com/portfolio/
 ├─ model/           M: JPA entities, one per table, with their validation rules
 ├─ dto/             V: what the browser may see (requests, and responses that differ from the entity)
 ├─ security/        JWT cookie filter, origin check, rate limiter, Spring Security config
-├─ storage/         StorageDriver interface + local-disk driver
+├─ storage/         StorageDriver interface, database driver (default) + local-disk driver
 ├─ exception/       ApiException + one handler that shapes every error response
 └─ config/          typed, validated configuration (AppProperties), static /uploads
 backend/src/main/resources/
 ├─ application.yml          development defaults (H2)
 ├─ application-prod.yml     production: PostgreSQL, secrets from the environment, no fallbacks
-└─ db/migration/V1__init.sql   the schema (Flyway); Hibernate never creates or alters tables
+└─ db/migration/V*.sql      the schema (Flyway); Hibernate never creates or alters tables
 ```
 
 ### Database
 
-PostgreSQL in production, H2 (PostgreSQL mode) in development and most tests. Both run the same Flyway migration. Tables: `admins`, `media`, `site_settings`, `sections`, `projects`, `services`, `skill_groups`, `steps`, `timeline_items`, `stats`, `messages`, `snapshots`.
+PostgreSQL in production, H2 (PostgreSQL mode) in development and most tests. Both run the same Flyway migrations. Tables: `admins`, `media`, `media_files`, `site_settings`, `sections`, `projects`, `services`, `skill_groups`, `steps`, `timeline_items`, `stats`, `messages`, `snapshots`.
 
 - Images are foreign keys to `media` with `ON DELETE RESTRICT`: the database itself refuses to delete a file that is in use (the API checks first and says where it is used).
+- Uploaded files live in the database too: `media` describes a file (type, size, alt text), `media_files` holds its bytes, and the API serves them at `/files/{name}`. `STORAGE=local` keeps them in `UPLOAD_DIR` instead. Files uploaded to disk before this are copied in when the API starts; publish once afterwards so the site uses the new links.
 - Short lists (a project's tech stack, a section's paragraphs) are stored as JSON text in one column; everything else is a real column.
-- To change the schema, add `V2__something.sql`; never edit `V1`.
+- To change the schema, add the next `V<n>__something.sql`; never edit one that has already run.
 
 ## API
 
-Public: `GET /api/v1/site`, `POST /api/v1/messages`, `GET /health`.
+Public: `GET /api/v1/site`, `POST /api/v1/messages`, `GET /files/{name}`, `GET /health`.
 Auth: `POST /api/v1/auth/login | refresh | logout`, `GET /api/v1/auth/me`.
 Admin (signed in): `settings`, `sections` (+ `/order`), `projects | services | skills | steps | timeline | stats` (CRUD + `/order`), `media` (upload, alt text, usage, delete), `messages`, `preview`, `publish`, `revisions`.
 
@@ -82,20 +83,20 @@ All responses use `{ success, data }` or `{ success: false, message, details? }`
 
 ## Security
 
-- Admin sessions: 15-minute access and 7-day refresh JWTs in `httpOnly`, `SameSite=Strict` cookies (`Secure` in production). Logout revokes every refresh token.
+- Admin sessions: 15-minute access and 7-day refresh JWTs in `httpOnly`, `SameSite=Strict` cookies (`Secure` in production; `COOKIE_SAME_SITE=None` when the admin and the API are on different sites). Logout revokes every refresh token.
 - Passwords are BCrypt (cost 12). Five failed logins lock the account for 15 minutes; unknown emails take the same time as wrong passwords.
 - Rate limits per IP: login, contact form, and the API as a whole. A honeypot field on the contact form.
 - Every request body is validated (Jakarta Validation). Writes from origins outside `CORS_ORIGINS` are refused.
-- Uploads: 5 MB max, type checked from the file's bytes (JPEG, PNG, WebP, PDF; never SVG), re-encoded to strip EXIF/GPS and capped at 2400 px. WebP uploads are stored as PNG (if transparent) or JPEG.
+- Uploads: 5 MB max (videos 25 MB), type checked from the file's bytes (JPEG, PNG, WebP, PDF, MP4, WebM; never SVG). Images are re-encoded to strip EXIF/GPS and capped at 2400 px. WebP uploads are stored as PNG (if transparent) or JPEG.
 - The site ships a Content-Security-Policy and other security headers (`frontend/vercel.json`).
 
 ## Deploying
 
 - **frontend / admin** → Vercel with Root Directory `frontend` / `admin`. Env: `VITE_API_URL` (the API's public URL); the frontend also takes `CONTENT_API_URL`.
-- **backend** → anywhere that runs Java or Docker. Put it on the same registrable domain as the admin (e.g. `api.example.com` + `admin.example.com`) so the strict cookies work.
+- **backend** → anywhere that runs Java or Docker. Put it on the same registrable domain as the admin (e.g. `api.example.com` + `admin.example.com`) so the strict cookies work, or set `COOKIE_SAME_SITE=None` (e.g. `vercel.app` + `onrender.com`).
   - `docker compose up --build` starts the API and PostgreSQL together (set the secrets listed in `backend/.env.example` in a `.env` file first). The Docker setup is written but not yet run on this machine.
   - Or run the jar: `SPRING_PROFILES_ACTIVE=prod java -jar portfolio-api-1.0.0.jar` with the environment variables from `backend/.env.example`.
 - **database** → any PostgreSQL 14+ (Neon, Supabase, RDS, or the compose file).
-- **images** → local disk (`UPLOAD_DIR`; mount a persistent volume). A Cloudinary/S3 driver can implement `StorageDriver`; none exists yet.
+- **images and clips** → in the database, so the API needs no disk of its own and works on hosts that wipe it on restart. They count towards the database's storage limit.
 - Create a Vercel deploy hook and set it as `VERCEL_DEPLOY_HOOK` so Publish rebuilds the site.
 - First deploy: set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (10+ characters); the admin is created on start if missing (and its password updated when it changes) and the empty database is filled from the bundled content.

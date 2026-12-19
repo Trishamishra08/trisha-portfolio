@@ -1,6 +1,6 @@
 package com.portfolio.storage;
 
-/** Where uploaded bytes live. Local disk today; a Cloudinary or S3 driver can implement the same interface. */
+/** Where uploaded bytes live: the database (default) or local disk, chosen by STORAGE. */
 public interface StorageDriver {
   record Stored(String url, String publicId, String provider) {}
 

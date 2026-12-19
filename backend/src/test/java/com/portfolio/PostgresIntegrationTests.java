@@ -87,6 +87,22 @@ class PostgresIntegrationTests {
     ImageIO.write(img, "png", out);
     JsonNode media = body(mvc.perform(multipart("/api/v1/admin/media").file(new MockMultipartFile("file", "c.png", "image/png", out.toByteArray())).param("alt", "cover").cookie(session).header("Origin", "http://localhost:5174")).andReturn()).get("data");
     String mediaId = media.get("id").asText();
+
+    // its bytes come back out of the database, whole and in parts
+    String path = java.net.URI.create(media.get("url").asText()).getPath();
+    MvcResult served = mvc.perform(get(path)).andReturn();
+    assertThat(path).startsWith("/files/");
+    assertThat(served.getResponse().getContentType()).isEqualTo("image/png");
+    assertThat(ImageIO.read(new java.io.ByteArrayInputStream(served.getResponse().getContentAsByteArray())).getWidth()).isEqualTo(40);
+    assertThat(mvc.perform(get(path).header("Range", "bytes=0-9")).andReturn().getResponse().getStatus()).isEqualTo(206);
+
+    // and so does a clip near the 25 MB limit
+    byte[] clip = new byte[24 * 1024 * 1024];
+    new java.util.Random(7).nextBytes(clip);
+    System.arraycopy(new byte[] {0, 0, 0, 24, 'f', 't', 'y', 'p'}, 0, clip, 0, 8);
+    JsonNode video = body(mvc.perform(multipart("/api/v1/admin/media").file(new MockMultipartFile("file", "c.mp4", "video/mp4", clip)).cookie(session).header("Origin", "http://localhost:5174")).andReturn()).get("data");
+    byte[] back = mvc.perform(get(java.net.URI.create(video.get("url").asText()).getPath())).andReturn().getResponse().getContentAsByteArray();
+    assertThat(java.util.Arrays.equals(back, clip)).isTrue();
     assertThat(mvc.perform(patch("/api/v1/admin/projects/" + projectId).cookie(session).header("Origin", "http://localhost:5174").contentType(MediaType.APPLICATION_JSON).content("{\"cover\":\"" + mediaId + "\",\"published\":true}")).andReturn().getResponse().getStatus()).isEqualTo(200);
 
     // the file is protected while in use (service check + the database's FK)

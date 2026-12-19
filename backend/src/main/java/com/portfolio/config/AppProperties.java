@@ -14,8 +14,12 @@ import org.springframework.validation.annotation.Validated;
 public record AppProperties(
     @NotBlank String publicUrl,
     @NotBlank String uploadDir,
+    /** "database" (default): uploaded files are kept in the database; "local": in UPLOAD_DIR. */
+    @DefaultValue("database") @jakarta.validation.constraints.Pattern(regexp = "database|local", message = "STORAGE must be database or local") String storage,
     List<String> corsOrigins,
     boolean cookieSecure,
+    /** Strict when site, admin and API share one domain; None when admin and API are on different sites (e.g. vercel.app + onrender.com). */
+    @DefaultValue("Strict") @jakarta.validation.constraints.Pattern(regexp = "Strict|Lax|None", message = "COOKIE_SAME_SITE must be Strict, Lax or None") String cookieSameSite,
     @Size(min = 16, message = "IP_HASH_SALT must be at least 16 characters") String ipHashSalt,
     @Valid Jwt jwt,
     Seed seed,
