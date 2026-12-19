@@ -11,6 +11,19 @@ import bundled from '../content/site.json'
 const initial = bundled
 const SiteContext = createContext(initial)
 
+/**
+ * An API that predates project clips sends projects without a clip field at all: keep the bundled
+ * clip and screens for those. A clip removed in the admin panel arrives as null and stays removed.
+ */
+function withBundledMedia(fresh) {
+  const projects = fresh.projects?.map((p) => {
+    if ('clip' in p) return p
+    const b = initial.projects.find((x) => x.slug === p.slug)
+    return b ? { ...p, clip: b.clip, screens: b.screens, screenStyle: b.screenStyle } : p
+  })
+  return { ...fresh, projects }
+}
+
 export function SiteProvider({ children }) {
   const [site, setSite] = useState(initial)
 
@@ -19,7 +32,7 @@ export function SiteProvider({ children }) {
     const ctrl = new AbortController()
     fetchSite(ctrl.signal)
       .then((fresh) => {
-        if (fresh.version !== initial.version) setSite(fresh)
+        if (fresh.version !== initial.version) setSite(withBundledMedia(fresh))
       })
       .catch(() => {
         /* keep bundled content */

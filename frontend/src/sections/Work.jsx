@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useSpring, useTransform } from 'framer-motion'
 import { useDeck, useSlide, useSlideScrub } from '../state/deck'
 import { Glow, Kicker, Title } from '../components/ui/Slide'
 import { btn, ease } from '../components/ui/styles'
@@ -14,10 +14,8 @@ const pad = (n) => String(n).padStart(2, '0')
 const host = (url) => url?.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
 /** An extra screen that floats in beside the browser frame: a phone, or a small browser card. */
-function Screen({ s, i, phone, rx, ry }) {
+function Screen({ s, i, phone }) {
   // a little parallax: the screens drift further than the frame as it tilts
-  const x = useTransform(ry, (v) => v * (2 + i))
-  const y = useTransform(rx, (v) => -v * (2 + i))
   const place = phone
     ? i === 0
       ? '-bottom-6 -left-4 w-[24%] min-w-[5rem] max-w-[10.5rem] lg:-left-10'
@@ -28,7 +26,6 @@ function Screen({ s, i, phone, rx, ry }) {
       initial={{ opacity: 0, y: 90, rotate: i % 2 ? 10 : -10 }}
       animate={{ opacity: 1, y: 0, rotate: i % 2 ? 4 : -4 }}
       transition={{ duration: 0.9, ease, delay: 0.45 + i * 0.15 }}
-      style={{ x, y }}
       className={`absolute z-10 ${place}`}
     >
       <div className="animate-float" style={{ animationDelay: `${-i * 3}s` }}>
@@ -52,17 +49,13 @@ function Screen({ s, i, phone, rx, ry }) {
 }
 
 /**
- * The project's UI: a short clip of the live site playing in a browser frame that tilts toward the
- * mouse, with phone screens (or a second view) floating in beside it. Projects without a clip show
+ * The project's UI: a short clip of the live site playing in a steady browser frame (no tilt on
+ * hover), with phone screens (or a second view) floating in beside it. Projects without a clip show
  * a full-page screenshot that scrolls by itself (hover to drive it), or their built-in mock-up.
  */
 function Showcase({ p }) {
   const frame = useRef(null)
   const shot = useRef(null)
-  const rx = useMotionValue(0)
-  const ry = useMotionValue(0)
-  const rotateX = useSpring(rx, { stiffness: 120, damping: 18 })
-  const rotateY = useSpring(ry, { stiffness: 120, damping: 18 })
   const [hover, setHover] = useState(false)
   const clip = p.clip?.url
   const phone = p.screenStyle !== 'wide'
@@ -73,16 +66,11 @@ function Showcase({ p }) {
 
   const move = (e) => {
     const r = frame.current.getBoundingClientRect()
-    const x = (e.clientX - r.left) / r.width
     const y = (e.clientY - r.top) / r.height
-    ry.set((x - 0.5) * 10)
-    rx.set((0.5 - y) * 8)
     const el = shot.current?.querySelector('img')
     if (el) el.style.objectPosition = `50% ${Math.round(Math.min(1, Math.max(0, (y - 0.1) / 0.8)) * 100)}%`
   }
   const leave = () => {
-    rx.set(0)
-    ry.set(0)
     setHover(false)
   }
 
@@ -93,7 +81,6 @@ function Showcase({ p }) {
       onMouseEnter={() => setHover(true)}
       onMouseMove={move}
       onMouseLeave={leave}
-      style={{ rotateX, rotateY, transformPerspective: 1200 }}
       className="relative h-full"
     >
       <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[1.4rem] border border-cream/15 bg-forest-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8)]">
@@ -136,7 +123,7 @@ function Showcase({ p }) {
         </div>
       </div>
       {screens.map((s, i) => (
-        <Screen key={s.url} s={s} i={i} phone={phone} rx={rotateX} ry={rotateY} />
+        <Screen key={s.url} s={s} i={i} phone={phone} />
       ))}
     </motion.div>
   )
