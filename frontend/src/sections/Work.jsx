@@ -5,16 +5,58 @@ import { Glow, Kicker, Title } from '../components/ui/Slide'
 import { btn, ease } from '../components/ui/styles'
 import Media from '../components/ui/Media'
 import { mockups } from '../components/mockups/registry'
+import { projectMedia } from '../content/projectMedia'
 
 const STEP = 90 // scroll distance that moves to the next project
-const SETTLE_MS = 800 // a change finishes before the next one can start
+const GAP_MS = 300 // a pause this long ends a scroll gesture; one gesture moves one project
+const SETTLE_MS = 300 // quiet time after a change has finished animating
+const MAX_WAIT_MS = 2500 // in case the finish is never reported
 const pad = (n) => String(n).padStart(2, '0')
 const host = (url) => url?.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
+/** An extra screen that floats in beside the browser frame: a phone, or a small browser card. */
+function Screen({ s, i, rx, ry }) {
+  const phone = s.kind === 'phone'
+  // a little parallax: the screens drift further than the frame as it tilts
+  const x = useTransform(ry, (v) => v * (2 + i))
+  const y = useTransform(rx, (v) => -v * (2 + i))
+  const place = phone
+    ? i === 0
+      ? '-bottom-6 -left-4 w-[24%] min-w-[5rem] max-w-[10.5rem] lg:-left-10'
+      : '-bottom-10 right-[8%] w-[22%] min-w-[4.6rem] max-w-[9.5rem]'
+    : '-bottom-8 -left-4 w-[46%] max-w-[22rem] lg:-left-10'
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 90, rotate: i % 2 ? 10 : -10 }}
+      animate={{ opacity: 1, y: 0, rotate: i % 2 ? 4 : -4 }}
+      transition={{ duration: 0.9, ease, delay: 0.45 + i * 0.15 }}
+      style={{ x, y }}
+      className={`absolute z-10 ${place}`}
+    >
+      <div className="animate-float" style={{ animationDelay: `${-i * 3}s` }}>
+        {phone ? (
+          <div className="rounded-[1.6rem] bg-forest-deep p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-cream/20">
+            <img src={s.src} alt={s.alt} loading="lazy" className="aspect-[9/19.5] w-full rounded-[1.2rem] object-cover object-top" />
+          </div>
+        ) : (
+          <div className="overflow-hidden rounded-xl bg-forest-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] ring-1 ring-cream/20">
+            <div className="flex gap-1 px-2.5 py-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-terra" />
+              <span className="h-1.5 w-1.5 rounded-full bg-terra-light/70" />
+              <span className="h-1.5 w-1.5 rounded-full bg-cream/40" />
+            </div>
+            <img src={s.src} alt={s.alt} loading="lazy" className="aspect-[16/8] w-full object-cover" />
+          </div>
+        )}
+      </div>
+    </motion.div>
+  )
+}
+
 /**
- * The project's UI in a browser frame that tilts toward the mouse. A full-page screenshot scrolls
- * slowly by itself; hovering takes over and the page follows the mouse up and down. Projects
- * without a screenshot show their built-in mock-up.
+ * The project's UI: a short clip of the live site playing in a browser frame that tilts toward the
+ * mouse, with phone screens (or a second view) floating in beside it. Projects without a clip show
+ * a full-page screenshot that scrolls by itself (hover to drive it), or their built-in mock-up.
  */
 function Showcase({ p }) {
   const frame = useRef(null)
@@ -24,6 +66,7 @@ function Showcase({ p }) {
   const rotateX = useSpring(rx, { stiffness: 120, damping: 18 })
   const rotateY = useSpring(ry, { stiffness: 120, damping: 18 })
   const [hover, setHover] = useState(false)
+  const media = projectMedia[p.slug]
   const image = p.cover && (p.mockup === 'image' || !mockups[p.mockup])
   const Mock = mockups[p.mockup]
 
@@ -50,32 +93,50 @@ function Showcase({ p }) {
       onMouseMove={move}
       onMouseLeave={leave}
       style={{ rotateX, rotateY, transformPerspective: 1200 }}
-      className="relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-cream/15 bg-forest-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8)]"
+      className="relative h-full"
     >
-      <div className="flex items-center gap-2 border-b border-cream/10 bg-forest-2 px-4 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-terra" />
-        <span className="h-2.5 w-2.5 rounded-full bg-terra-light/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-cream/40" />
-        <span className="ml-3 truncate rounded-full bg-forest-deep/60 px-3 py-1 text-[11px] text-sand">{host(p.url) || `${p.slug}.app`}</span>
-      </div>
-      <div ref={shot} className="relative min-h-0 flex-1 overflow-hidden">
-        {image ? (
-          <Media
-            media={p.cover}
-            sizes="(min-width: 1024px) 50vw, 90vw"
-            className={`absolute inset-0 h-full w-full object-cover ${hover ? '' : 'animate-page-scroll'}`}
-            style={{ objectPosition: '50% 0%' }}
-          />
-        ) : Mock ? (
-          <div className="grid h-full place-items-center bg-[radial-gradient(closest-side,rgba(200,105,63,0.35),transparent)] p-6">
-            <div className="aspect-[16/11] h-[86%] max-w-full animate-float">
-              <Mock />
+      <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[1.4rem] border border-cream/15 bg-forest-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8)]">
+        <div className="flex items-center gap-2 border-b border-cream/10 bg-forest-2 px-4 py-2.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-terra" />
+          <span className="h-2.5 w-2.5 rounded-full bg-terra-light/70" />
+          <span className="h-2.5 w-2.5 rounded-full bg-cream/40" />
+          <span className="ml-3 truncate rounded-full bg-forest-deep/60 px-3 py-1 text-[11px] text-sand">{host(p.url) || `${p.slug}.app`}</span>
+        </div>
+        <div ref={shot} className="relative min-h-0 flex-1 overflow-hidden bg-cream">
+          {media?.clip ? (
+            <video
+              key={media.clip}
+              src={media.clip}
+              poster={media.poster}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={`${p.name}: a short recording of the live site`}
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+          ) : image ? (
+            <Media
+              media={p.cover}
+              sizes="(min-width: 1024px) 50vw, 90vw"
+              className={`absolute inset-0 h-full w-full object-cover ${hover ? '' : 'animate-page-scroll'}`}
+              style={{ objectPosition: '50% 0%' }}
+            />
+          ) : Mock ? (
+            <div className="grid h-full place-items-center bg-forest-3 bg-[radial-gradient(closest-side,rgba(200,105,63,0.35),transparent)] p-6">
+              <div className="aspect-[16/11] h-[86%] max-w-full animate-float">
+                <Mock />
+              </div>
             </div>
-          </div>
-        ) : (
-          <div className="grid h-full place-items-center font-display text-4xl text-sand">{p.name}</div>
-        )}
+          ) : (
+            <div className="grid h-full place-items-center bg-forest-3 font-display text-4xl text-sand">{p.name}</div>
+          )}
+        </div>
       </div>
+      {media?.screens?.map((s, i) => (
+        <Screen key={s.src} s={s} i={i} rx={rotateX} ry={rotateY} />
+      ))}
     </motion.div>
   )
 }
@@ -96,6 +157,8 @@ export default function Work({ section, num, site }) {
   const [dir, setDir] = useState(1)
   const currentRef = useRef(0)
   const acc = useRef(0)
+  const lastScroll = useRef(0)
+  const fired = useRef(false)
   const settleUntil = useRef(0)
 
   const show = useCallback(
@@ -125,7 +188,12 @@ export default function Work({ section, num, site }) {
     useCallback(
       (dy) => {
         const now = performance.now()
-        if (now < settleUntil.current) return true // let the change finish
+        if (now - lastScroll.current > GAP_MS) {
+          fired.current = false
+          acc.current = 0
+        }
+        lastScroll.current = now
+        if (fired.current || now < settleUntil.current) return true // this gesture (and its momentum) is used up
         const target = currentRef.current + Math.sign(dy)
         if (target < 0 || target >= n) {
           acc.current = 0
@@ -135,7 +203,8 @@ export default function Work({ section, num, site }) {
         acc.current += dy
         if (Math.abs(acc.current) >= STEP) {
           acc.current = 0
-          settleUntil.current = now + SETTLE_MS
+          fired.current = true
+          settleUntil.current = now + MAX_WAIT_MS // until the new project has finished coming in
           show(target)
         }
         return true
@@ -203,9 +272,9 @@ export default function Work({ section, num, site }) {
                 key={p.slug}
                 custom={dir}
                 variants={{
-                  enter: (d) => ({ opacity: 0, y: 50 * d, filter: 'blur(8px)' }),
-                  show: { opacity: 1, y: 0, filter: 'blur(0px)' },
-                  exit: (d) => ({ opacity: 0, y: -50 * d, filter: 'blur(8px)' }),
+                  enter: (d) => ({ opacity: 0, y: 50 * d }),
+                  show: { opacity: 1, y: 0 },
+                  exit: (d) => ({ opacity: 0, y: -50 * d }),
                 }}
                 initial="enter"
                 animate={active ? 'show' : 'enter'}
@@ -258,6 +327,9 @@ export default function Work({ section, num, site }) {
                 animate={active ? 'show' : 'enter'}
                 exit="exit"
                 transition={{ duration: 0.8, ease, delay: active ? 0.15 : 0 }}
+                onAnimationComplete={(name) => {
+                  if (name === 'show') settleUntil.current = Math.min(settleUntil.current, performance.now() + SETTLE_MS)
+                }}
                 className="absolute inset-0"
               >
                 <Showcase p={p} />

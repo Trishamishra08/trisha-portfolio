@@ -204,22 +204,20 @@
       "url": "https://hgenterprises.in",
       "period": "Mar – May 2026",
       "commits": "",
-      "role": "",
-      "summary": "Live e-commerce site with a customer storefront and admin panel: OTP login, Razorpay and COD checkout, order tracking, returns and in-browser video calls to see products live.",
+      "role": "Frontend developer",
+      "summary": "Frontend of a live jewellery, machines & tools store: customer storefront and admin panel UI with OTP login, Razorpay and COD checkout, order tracking, returns and in-browser video calls.",
       "stack": [
-        "MERN Stack",
+        "React.js",
         "Tailwind CSS",
         "Socket.IO",
         "WebRTC",
         "Razorpay",
-        "Cloudinary",
-        "Nginx",
-        "PM2"
+        "Cloudinary"
       ],
       "highlights": [
-        "Real-time new-order alerts with Socket.IO, video calls with WebRTC",
-        "Admin CMS for products, banners, pages, enquiries, stores and events",
-        "Deployed on a Linux VPS with Nginx and PM2, with SEO set up"
+        "Responsive storefront and admin panel UI",
+        "Real-time order alerts and video call screens with Socket.IO and WebRTC",
+        "Checkout flows for Razorpay and cash on delivery"
       ],
       "accent": "brand",
       "mockup": "image",
@@ -236,10 +234,10 @@
       "slug": "exnshop",
       "name": "Exnshop",
       "kind": "Quick-commerce & e-commerce · Play Store / Web",
-      "url": "",
+      "url": "https://exnshop.in",
       "period": "Jun – Sep 2026",
       "commits": "207 commits",
-      "role": "Sole developer",
+      "role": "Full stack · Frontend & backend",
       "summary": "Multi-vendor platform for browsing, cart, checkout and order tracking, with a storefront, admin panel and an Android app live on the Play Store.",
       "stack": [
         "MERN Stack",
@@ -265,7 +263,7 @@
       "url": "https://jaipurio.in",
       "period": "Oct – Dec 2026",
       "commits": "87 of ~100 commits",
-      "role": "Lead contributor · 5-person team",
+      "role": "Full stack · Frontend & backend",
       "summary": "Rebuilt the legacy jaipurio.in as Jaipurio v2: vendors, affiliates, a 40+ screen admin and a strong SEO focus, shipping marble idols, pottery and decor across India and abroad.",
       "stack": [
         "React (Vite)",
