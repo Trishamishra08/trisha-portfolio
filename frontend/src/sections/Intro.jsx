@@ -72,10 +72,10 @@ export default function Intro({ section, site }) {
           initial={{ y: 80, opacity: 0 }}
           animate={active ? { y: 0, opacity: 1 } : { y: 80, opacity: 0 }}
           transition={{ duration: 1.2, ease, delay: active ? 0.3 : 0 }}
-          className="h-[62vh] max-h-[40rem] w-[min(62vw,22rem)]"
+          className="h-[72vh] w-[min(62vw,23rem)]"
         >
           <motion.div style={{ scale: photoScale }} className="h-full w-full">
-            <Photo media={section.images.portrait} priority sizes="(min-width: 640px) 22rem, 62vw" className="h-full w-full rounded-t-[12rem] rounded-b-[2rem] border border-cream/10" />
+            <Photo media={section.images.portrait} priority sizes="(min-width: 640px) 23rem, 62vw" className="h-full w-full rounded-t-[12rem] rounded-b-[2rem] border border-cream/10" />
           </motion.div>
         </motion.div>
       </div>
