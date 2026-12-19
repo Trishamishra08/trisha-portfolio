@@ -56,8 +56,8 @@ export default function Intro({ section, site }) {
     ),
   )
 
-  const photoScale = useTransform(progress, [0, 1], [0.92, 1.06])
-  const wordScale = useTransform(progress, [0.75, 1], [1, 1.1])
+  const photoScale = useTransform(progress, [0, 1], [0.97, 1.02])
+  const wordScale = useTransform(progress, [0.75, 1], [1, 1.03])
   const sweep = useTransform(progress, [0, 1], ['0%', '100%'])
   const hint = useTransform(progress, [0, 0.12], [1, 0])
   const letters = word.split('')
@@ -70,7 +70,7 @@ export default function Intro({ section, site }) {
         initial={{ y: 80, opacity: 0 }}
         animate={active ? { y: 0, opacity: 1 } : { y: 80, opacity: 0 }}
         transition={{ duration: 1.2, ease, delay: active ? 0.3 : 0 }}
-        className="absolute inset-x-0 bottom-0 mx-auto h-[72vh] w-[min(62vw,23rem)]"
+        className="absolute inset-x-0 bottom-0 mx-auto h-[80vh] w-[min(62vw,23rem)]"
       >
         <motion.div style={{ scale: photoScale }} className="h-full w-full origin-bottom">
           <Photo media={section.images.portrait} priority sizes="(min-width: 640px) 23rem, 62vw" className="h-full w-full rounded-t-[12rem] border border-cream/10" />
