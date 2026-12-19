@@ -7,14 +7,24 @@ const CLICKABLE = 'a,button,input,textarea,[data-cursor]'
 const FORCE = 5200 // how hard the mouse stirs the smoke
 const IDLE_MS = 6000 // stop simulating this long after the last movement
 
-// smoke colours from the theme: terracotta, light terracotta and a little cream, kept dim so the
-// glow (screen blend on the dark green) never hides the text
+// smoke colours that sit well on the dark green: terracotta, amber gold, sage, dusty rose and
+// cream. The trail drifts smoothly from one to the next, kept dim so the glow (screen blend)
+// never hides the text.
 const PALETTE = [
-  [0.78, 0.41, 0.25],
-  [0.87, 0.6, 0.4],
-  [0.94, 0.9, 0.82],
+  [0.78, 0.41, 0.25], // terracotta
+  [0.9, 0.68, 0.32], // amber gold
+  [0.45, 0.7, 0.56], // sage
+  [0.86, 0.47, 0.5], // dusty rose
+  [0.94, 0.9, 0.82], // cream
 ]
-const tint = (k, strength) => PALETTE[k].map((c) => c * strength)
+/** Colour at position h (0..1) around the palette, blended between neighbours. */
+const tint = (h, strength) => {
+  const f = (((h % 1) + 1) % 1) * PALETTE.length
+  const a = PALETTE[Math.floor(f)]
+  const b = PALETTE[(Math.floor(f) + 1) % PALETTE.length]
+  const t = f - Math.floor(f)
+  return a.map((c, i) => (c + (b[i] - c) * t) * strength)
+}
 
 /**
  * Smoke cursor: the mouse stirs a real fluid simulation, leaving curling terracotta smoke that
@@ -83,9 +93,8 @@ export default function Cursor() {
         if (a < 1) dx *= a
         if (a > 1) dy /= a
         const speed = Math.min(Math.hypot(dx, dy) * 40, 1)
-        hue = (hue + 0.004) % 1
-        const k = hue < 0.45 ? 0 : hue < 0.9 ? 1 : 2
-        if (speed > 0.002) fluid.splat(x, y, dx * FORCE, dy * FORCE, tint(k, 0.025 + speed * 0.09))
+        hue = (hue + 0.006 + speed * 0.02) % 1
+        if (speed > 0.002) fluid.splat(x, y, dx * FORCE, dy * FORCE, tint(hue, 0.04 + speed * 0.13))
       }
       last = { x, y }
       wake()
@@ -96,7 +105,7 @@ export default function Cursor() {
       const y = 1 - e.clientY / window.innerHeight
       for (let i = 0; i < 6; i++) {
         const angle = (i / 6) * Math.PI * 2
-        fluid.splat(x, y, Math.cos(angle) * 260, Math.sin(angle) * 260, tint(i % 2, 0.12))
+        fluid.splat(x, y, Math.cos(angle) * 260, Math.sin(angle) * 260, tint(hue + i / 6, 0.12))
       }
       wake()
     }

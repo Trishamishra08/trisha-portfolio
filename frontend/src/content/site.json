@@ -225,10 +225,10 @@
       "mockup": "image",
       "cover": {
         "id": "bundled-hg-enterprises",
-        "url": "/images/hg-enterprises.jpg",
-        "width": 1200,
-        "height": 726,
-        "alt": "HG Enterprises storefront home page",
+        "url": "/images/hg-enterprises-full.jpg",
+        "width": 1000,
+        "height": 2916,
+        "alt": "HG Enterprises storefront, full home page",
         "lqip": null
       }
     },
@@ -286,8 +286,15 @@
         "Custom MCP server so AI assistants can manage the admin safely"
       ],
       "accent": "cream",
-      "mockup": "jaipurio",
-      "cover": null
+      "mockup": "image",
+      "cover": {
+        "id": "bundled-jaipurio",
+        "url": "/images/jaipurio-full.jpg",
+        "width": 1000,
+        "height": 2916,
+        "alt": "Jaipurio storefront, full home page",
+        "lqip": null
+      }
     }
   ],
   "services": [
