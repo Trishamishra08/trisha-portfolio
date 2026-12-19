@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, useVelocity } from 'framer-motion'
 import { useDeck, useSlide, useSlideScrub } from '../state/deck'
-import { Glow, Kicker, SlideBody, Title } from '../components/ui/Slide'
+import { Glow, Kicker, Title } from '../components/ui/Slide'
 import { ease } from '../components/ui/styles'
 import Media from '../components/ui/Media'
 import { mockups } from '../components/mockups/registry'
@@ -57,11 +57,11 @@ export default function Work({ section, num, site }) {
   const [current, setCurrent] = useState(1)
   useMotionValueEvent(progress, 'change', (v) => setCurrent(Math.round(v * (projects.length - 1)) + 1))
 
-  // arriving from above starts at the first card, coming back up from below at the last
+  // always start at the first card, except when scrolling back up from the very next slide
   const lastIndex = useRef(index)
   useEffect(() => {
     if (index === me && lastIndex.current !== me) {
-      const v = lastIndex.current > me ? 1 : 0
+      const v = lastIndex.current === me + 1 ? 1 : 0
       raw.set(v)
       progress.jump(v)
     }
@@ -84,7 +84,7 @@ export default function Work({ section, num, site }) {
   const word = section.navLabel || 'Work'
 
   return (
-    <div className="relative min-h-full overflow-hidden">
+    <div className="relative h-full min-h-[560px] overflow-hidden">
       <Glow className="right-1/4 -bottom-60 h-[40rem] w-[40rem]" />
 
       {/* big outline word behind the cards that fills as the row slides */}
@@ -95,7 +95,8 @@ export default function Work({ section, num, site }) {
         </motion.span>
       </div>
 
-      <SlideBody wide>
+      {/* sized to the screen, so the slide never needs to scroll up and down */}
+      <div className="relative mx-auto flex h-full w-full max-w-[1400px] flex-col px-6 pt-24 pb-8 md:px-12">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <Kicker num={num} label={section.label} />
@@ -119,8 +120,8 @@ export default function Work({ section, num, site }) {
           </motion.div>
         </div>
 
-        <div ref={viewport} className="mt-8">
-          <motion.div ref={track} style={{ x, skewX: skew }} className="flex w-max gap-5">
+        <div ref={viewport} className="mt-6 min-h-0 flex-1">
+          <motion.div ref={track} style={{ x, skewX: skew }} className="flex h-full w-max gap-5">
             {projects.map((p, i) => (
               <motion.article
                 key={p.slug}
@@ -129,7 +130,7 @@ export default function Work({ section, num, site }) {
                 animate={active ? { opacity: 1, x: 0, rotate: 0 } : { opacity: 0, x: 160, rotate: 4 }}
                 transition={{ duration: 1, ease, delay: active ? 0.45 + i * 0.12 : 0 }}
                 whileHover={{ y: -8 }}
-                className="group relative flex w-[min(82vw,26rem)] shrink-0 flex-col overflow-hidden rounded-[1.8rem] border border-cream/10 bg-forest-2/95 backdrop-blur-sm lg:w-[30rem]"
+                className="group relative flex h-full w-[min(82vw,26rem)] shrink-0 flex-col overflow-hidden rounded-[1.8rem] border border-cream/10 bg-forest-2/95 backdrop-blur-sm lg:w-[30rem]"
               >
                 <div className="flex items-start justify-between p-5 pb-0">
                   <span className="font-display text-5xl leading-none text-terra-light">{String(i + 1).padStart(2, '0')}</span>
@@ -152,7 +153,7 @@ export default function Work({ section, num, site }) {
                     </a>
                   )}
                 </div>
-                <div className="relative mx-4 mt-auto mb-4 h-40 overflow-hidden rounded-2xl bg-forest-3 md:h-[clamp(7rem,22vh,12rem)]">
+                <div className="relative mx-4 mb-4 min-h-24 flex-1 overflow-hidden rounded-2xl bg-forest-3">
                   <div className="absolute -bottom-16 left-1/2 h-32 w-[80%] -translate-x-1/2 rounded-full bg-terra/40 blur-3xl transition duration-500 group-hover:bg-terra/60" />
                   <Preview p={p} />
                 </div>
@@ -160,7 +161,7 @@ export default function Work({ section, num, site }) {
             ))}
           </motion.div>
         </div>
-      </SlideBody>
+      </div>
     </div>
   )
 }

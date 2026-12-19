@@ -208,7 +208,6 @@
       "summary": "Multi-vendor platform for browsing, cart, checkout and order tracking, with a storefront, admin panel and an Android app live on the Play Store.",
       "stack": [
         "MERN Stack",
-        "TypeScript",
         "Socket.io",
         "Razorpay",
         "Google Maps API",
@@ -280,6 +279,21 @@
       ],
       "accent": "ink",
       "mockup": "sada",
+      "cover": null
+    },
+    {
+      "slug": "hg-enterprises",
+      "name": "HG Enterprises",
+      "kind": "Premium jewellery · Web",
+      "url": "",
+      "period": "",
+      "commits": "",
+      "role": "",
+      "summary": "Website for HG Enterprises, a premium jewellery brand.",
+      "stack": [],
+      "highlights": [],
+      "accent": "brand",
+      "mockup": "image",
       "cover": null
     }
   ],
