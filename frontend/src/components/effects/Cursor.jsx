@@ -3,8 +3,10 @@ import { createFluid } from './fluid'
 
 const finePointer = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
+const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 const CLICKABLE = 'a,button,input,textarea,[data-cursor]'
-const FORCE = 5200 // how hard the mouse stirs the smoke
+const FORCE = 5200 // how hard the mouse or touch stirs the smoke
 const IDLE_MS = 6000 // stop simulating this long after the last movement
 
 // smoke colours that sit well on the dark green: terracotta, amber gold, sage, dusty rose and
@@ -27,24 +29,24 @@ const tint = (h, strength) => {
 }
 
 /**
- * Smoke cursor: the mouse stirs a real fluid simulation, leaving curling terracotta smoke that
- * swirls, spreads and fades, like ink dropped in water. A click puffs out a bigger cloud. The
- * cream dot and ring mark the pointer. Falls back to just the dot and ring without WebGL2, on
- * touch screens and with reduced motion.
+ * Smoke cursor & touch fluid: desktop mouse and mobile touch stir a WebGL2 fluid simulation,
+ * leaving curling terracotta/amber/sage/cream smoke that swirls, spreads and fades. Desktop fine
+ * pointers also get the custom dot and ring; touch devices get the fluid trail only.
  */
 export default function Cursor() {
-  const [enabled] = useState(finePointer)
+  const [pointer] = useState(finePointer)
+  const [fluidOn] = useState(() => !reducedMotion())
   const canvas = useRef(null)
   const dot = useRef(null)
   const ring = useRef(null)
 
   useEffect(() => {
-    if (!enabled) return
+    if (!pointer && !fluidOn) return
     const html = document.documentElement
-    html.classList.add('has-cursor')
+    if (pointer) html.classList.add('has-cursor')
 
     let fluid = null
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (fluidOn && canvas.current) {
       try {
         fluid = createFluid(canvas.current)
       } catch {
@@ -77,15 +79,10 @@ export default function Cursor() {
       }
     }
 
-    const move = (e) => {
-      const pos = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`
-      dot.current.style.transform = pos
-      ring.current.style.transform = pos
-      ring.current.dataset.big = e.target?.closest?.(CLICKABLE) ? '1' : '0'
+    const pushTrail = (clientX, clientY) => {
       if (!fluid) return
-
-      const x = e.clientX / window.innerWidth
-      const y = 1 - e.clientY / window.innerHeight
+      const x = clientX / window.innerWidth
+      const y = 1 - clientY / window.innerHeight
       if (last) {
         const a = fluid.aspect()
         let dx = x - last.x
@@ -99,53 +96,97 @@ export default function Cursor() {
       last = { x, y }
       wake()
     }
-    const down = (e) => {
+
+    const puff = (clientX, clientY) => {
       if (!fluid) return
-      const x = e.clientX / window.innerWidth
-      const y = 1 - e.clientY / window.innerHeight
+      const x = clientX / window.innerWidth
+      const y = 1 - clientY / window.innerHeight
+      hue = (hue + 0.08) % 1
       for (let i = 0; i < 6; i++) {
         const angle = (i / 6) * Math.PI * 2
         fluid.splat(x, y, Math.cos(angle) * 260, Math.sin(angle) * 260, tint(hue + i / 6, 0.12))
       }
       wake()
     }
+
+    const move = (e) => {
+      if (pointer && dot.current && ring.current) {
+        const pos = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`
+        dot.current.style.transform = pos
+        ring.current.style.transform = pos
+        ring.current.dataset.big = e.target?.closest?.(CLICKABLE) ? '1' : '0'
+      }
+      pushTrail(e.clientX, e.clientY)
+    }
+    const down = (e) => puff(e.clientX, e.clientY)
     const leave = () => {
       last = null
-      dot.current.style.transform = ring.current.style.transform = 'translate(-200px, -200px)'
+      if (dot.current && ring.current) dot.current.style.transform = ring.current.style.transform = 'translate(-200px, -200px)'
+    }
+
+    const touchStart = (e) => {
+      const t = e.touches[0]
+      if (!t) return
+      last = { x: t.clientX / window.innerWidth, y: 1 - t.clientY / window.innerHeight }
+      puff(t.clientX, t.clientY)
+    }
+    const touchMove = (e) => {
+      const t = e.touches[0]
+      if (!t) return
+      pushTrail(t.clientX, t.clientY)
+    }
+    const touchEnd = () => {
+      last = null
     }
     const resize = () => fluid?.resize()
 
-    window.addEventListener('mousemove', move)
-    window.addEventListener('mousedown', down)
+    if (pointer) {
+      window.addEventListener('mousemove', move)
+      window.addEventListener('mousedown', down)
+      document.addEventListener('mouseleave', leave)
+    }
+    window.addEventListener('touchstart', touchStart, { passive: true })
+    window.addEventListener('touchmove', touchMove, { passive: true })
+    window.addEventListener('touchend', touchEnd, { passive: true })
+    window.addEventListener('touchcancel', touchEnd, { passive: true })
     window.addEventListener('resize', resize)
-    document.addEventListener('mouseleave', leave)
     return () => {
       cancelAnimationFrame(raf)
-      window.removeEventListener('mousemove', move)
-      window.removeEventListener('mousedown', down)
+      if (pointer) {
+        window.removeEventListener('mousemove', move)
+        window.removeEventListener('mousedown', down)
+        document.removeEventListener('mouseleave', leave)
+        html.classList.remove('has-cursor')
+      }
+      window.removeEventListener('touchstart', touchStart)
+      window.removeEventListener('touchmove', touchMove)
+      window.removeEventListener('touchend', touchEnd)
+      window.removeEventListener('touchcancel', touchEnd)
       window.removeEventListener('resize', resize)
-      document.removeEventListener('mouseleave', leave)
-      html.classList.remove('has-cursor')
     }
-  }, [enabled])
+  }, [pointer, fluidOn])
 
-  if (!enabled) return null
+  if (!pointer && !fluidOn) return null
   return (
     <>
-      <canvas ref={canvas} aria-hidden className="pointer-events-none fixed inset-0 z-[94] h-full w-full mix-blend-screen" />
-      <div
-        ref={ring}
-        aria-hidden
-        data-big="0"
-        className="pointer-events-none fixed top-0 left-0 z-[95] h-7 w-7 rounded-full border border-cream/50 transition-[width,height,border-color] duration-300 data-[big=1]:h-14 data-[big=1]:w-14 data-[big=1]:border-terra-light"
-        style={{ transform: 'translate(-200px, -200px)' }}
-      />
-      <div
-        ref={dot}
-        aria-hidden
-        className="pointer-events-none fixed top-0 left-0 z-[96] h-1.5 w-1.5 rounded-full bg-cream"
-        style={{ transform: 'translate(-200px, -200px)' }}
-      />
+      {fluidOn && <canvas ref={canvas} aria-hidden className="pointer-events-none fixed inset-0 z-[94] h-full w-full mix-blend-screen" />}
+      {pointer && (
+        <>
+          <div
+            ref={ring}
+            aria-hidden
+            data-big="0"
+            className="pointer-events-none fixed top-0 left-0 z-[95] h-7 w-7 rounded-full border border-cream/50 transition-[width,height,border-color] duration-300 data-[big=1]:h-14 data-[big=1]:w-14 data-[big=1]:border-terra-light"
+            style={{ transform: 'translate(-200px, -200px)' }}
+          />
+          <div
+            ref={dot}
+            aria-hidden
+            className="pointer-events-none fixed top-0 left-0 z-[96] h-1.5 w-1.5 rounded-full bg-cream"
+            style={{ transform: 'translate(-200px, -200px)' }}
+          />
+        </>
+      )}
     </>
   )
 }

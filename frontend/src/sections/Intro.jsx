@@ -81,7 +81,7 @@ export default function Intro({ section, site }) {
         <motion.h1
           aria-label={word}
           style={{ scale: wordScale }}
-          className="pointer-events-none flex items-center justify-center font-display text-[clamp(2.5rem,11.5vw,9.5rem)] leading-none tracking-wide uppercase drop-shadow-[0_6px_30px_rgba(11,24,19,0.55)] md:absolute md:inset-0 md:z-10 md:items-end md:px-3 md:pb-[16vh]"
+          className="pointer-events-none flex items-center justify-center font-display text-[clamp(2.5rem,11.5vw,9.5rem)] leading-none tracking-wide uppercase drop-shadow-[0_6px_30px_rgba(11,24,19,0.55)] md:absolute md:inset-0 md:z-10 md:items-center md:px-3"
         >
           <span aria-hidden className="flex">
             {letters.map((c, i) => (

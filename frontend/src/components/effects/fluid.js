@@ -7,6 +7,8 @@
 
 const SIM_RES = 128
 const DYE_RES = 720
+const MOBILE_SIM_RES = 96
+const MOBILE_DYE_RES = 512
 const PRESSURE_ITERATIONS = 20
 const CURL = 28
 const PRESSURE = 0.8
@@ -120,7 +122,7 @@ void main () {
 
 export function createFluid(canvas) {
   const gl = canvas.getContext('webgl2', { alpha: true, depth: false, stencil: false, antialias: false, premultipliedAlpha: true })
-  if (!gl || !gl.getExtension('EXT_color_buffer_float')) return null
+  if (!gl || (!gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float'))) return null
 
   const compile = (type, src) => {
     const s = gl.createShader(type)
@@ -218,8 +220,9 @@ export function createFluid(canvas) {
   let velocity, dye, pressure, divergence, curl
   const build = () => {
     ;[velocity, dye, pressure, divergence, curl].forEach((t) => t?.free())
-    const [sw, sh] = resolution(SIM_RES)
-    const [dw, dh] = resolution(DYE_RES)
+    const mobile = window.innerWidth < 768
+    const [sw, sh] = resolution(mobile ? MOBILE_SIM_RES : SIM_RES)
+    const [dw, dh] = resolution(mobile ? MOBILE_DYE_RES : DYE_RES)
     velocity = pair(sw, sh, gl.RG16F, gl.RG)
     dye = pair(dw, dh, gl.RGBA16F, gl.RGBA)
     pressure = pair(sw, sh, gl.R16F, gl.RED)
