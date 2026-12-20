@@ -25,9 +25,9 @@ export default function Nav({ ready, labels }) {
         transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
       />
       <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={ready ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration: 0.8 }}
+        initial={false}
+        animate={ready ? { y: 0, opacity: 1 } : { y: -80, opacity: 0 }}
+        transition={{ duration: 0.6 }}
         className="fixed top-0 right-0 left-0 z-[70] flex items-center justify-between bg-gradient-to-b from-forest-deep/85 via-forest-deep/45 to-transparent px-4 py-3 sm:px-6 sm:py-4 md:px-12 lg:bg-none"
       >
         <button onClick={() => go(0)} className="flex items-center gap-2.5 sm:gap-3">

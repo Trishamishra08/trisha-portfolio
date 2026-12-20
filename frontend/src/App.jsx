@@ -11,7 +11,7 @@ const anchorId = (key) => (key === 'projectIndex' ? 'project-index' : key)
 
 export default function App() {
   const site = useSite()
-  const [ready, setReady] = useState(false)
+  const [ready, setReady] = useState(true)
 
   // every enabled section becomes one full-screen slide; numbers follow display order
   const { slides, labels } = useMemo(() => {

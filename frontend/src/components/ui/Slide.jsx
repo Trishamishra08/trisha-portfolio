@@ -90,7 +90,7 @@ export function Photo({ media, className = '', sizes, priority = false }) {
   return (
     <div className={`relative overflow-hidden bg-forest-3 ${className}`}>
       {media ? (
-        <Media media={media} sizes={sizes} priority={priority} className="h-full w-full object-cover" />
+        <Media media={media} sizes={sizes} priority={priority} className="h-full w-full object-cover object-[50%_18%]" />
       ) : (
         <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
           <span className="font-display text-5xl text-terra-light">{settings.monogram}</span>

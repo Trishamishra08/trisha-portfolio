@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/fetch-content.mjs",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-admin.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

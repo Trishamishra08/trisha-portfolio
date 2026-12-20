@@ -18,9 +18,9 @@ function Screen({ s, i, phone }) {
   // a little parallax: the screens drift further than the frame as it tilts
   const place = phone
     ? i === 0
-      ? '-bottom-3 -left-1.5 w-[20%] min-w-[3.75rem] max-w-[10.5rem] sm:-bottom-6 sm:-left-4 sm:w-[24%] sm:min-w-[5rem] lg:-left-10'
-      : '-bottom-4 right-[5%] w-[18%] min-w-[3.4rem] max-w-[9.5rem] sm:-bottom-10 sm:right-[8%] sm:w-[22%] sm:min-w-[4.6rem]'
-    : '-bottom-3 -left-1.5 w-[42%] max-w-[22rem] sm:-bottom-8 sm:-left-4 sm:w-[46%] lg:-left-10'
+      ? '-bottom-3 left-1 w-[17%] min-w-[3.1rem] max-w-[10.5rem] sm:-bottom-6 sm:-left-4 sm:w-[24%] sm:min-w-[5rem] lg:-left-10'
+      : '-bottom-3 right-2 w-[16%] min-w-[2.9rem] max-w-[9.5rem] sm:-bottom-10 sm:right-[8%] sm:w-[22%] sm:min-w-[4.6rem]'
+    : '-bottom-3 left-1 w-[38%] max-w-[22rem] sm:-bottom-8 sm:-left-4 sm:w-[46%] lg:-left-10'
   return (
     <motion.div
       initial={{ opacity: 0, y: 90, rotate: i % 2 ? 10 : -10 }}
@@ -220,7 +220,7 @@ export default function Work({ section, num, site }) {
         </motion.span>
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 pt-18 pb-6 sm:px-6 sm:pt-22 sm:pb-8 md:px-12 md:pt-24 lg:h-full">
+      <div className="relative mx-auto flex w-full max-w-[1400px] flex-1 flex-col px-4 pt-16 pb-4 sm:px-6 sm:pt-22 sm:pb-8 md:px-12 md:pt-24 lg:h-full">
         <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-5">
           <div>
             <Kicker num={num} label={section.label} />
@@ -304,7 +304,7 @@ export default function Work({ section, num, site }) {
           </div>
 
           {/* the UI */}
-          <div className="relative order-1 mb-4 h-[12.5rem] min-w-0 [perspective:1200px] sm:mb-7 sm:h-[17rem] lg:order-2 lg:mb-0 lg:h-full lg:min-h-[18rem]">
+          <div className="relative order-1 mb-2 aspect-[16/10] w-full min-w-0 [perspective:1200px] sm:mb-7 lg:order-2 lg:mb-0 lg:aspect-auto lg:h-full lg:min-h-[18rem]">
             <AnimatePresence mode="popLayout" custom={dir} initial={false}>
               <motion.div
                 key={p.slug}

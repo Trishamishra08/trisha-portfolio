@@ -34,41 +34,41 @@ export default function About({ section, num, site }) {
     <div className="relative min-h-full overflow-hidden">
       <SlideBody>
         <Glow className="top-1/2 -left-40 h-[40rem] w-[40rem] -translate-y-1/2" />
-      <div className="relative grid items-center gap-5 sm:gap-8 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-16">
+      <div className="relative grid items-center gap-4 sm:gap-8 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-16">
         <motion.div
           initial={{ x: -60, opacity: 0, rotate: -4 }}
           animate={active ? { x: 0, opacity: 1, rotate: 0 } : { x: -60, opacity: 0, rotate: -4 }}
           transition={{ duration: 1.1, ease, delay: active ? 0.4 : 0 }}
-          className="relative mx-auto w-36 sm:w-52 md:w-full"
+          className="relative mx-auto w-24 sm:w-44 md:w-full"
         >
-          <div className="absolute inset-0 translate-x-2 translate-y-2 rounded-2xl border border-terra/50 sm:translate-x-3 sm:translate-y-3 md:rounded-[2rem]" />
-          <Photo media={section.images.portrait} sizes="(min-width: 768px) 22rem, 40vw" className="aspect-square w-full rounded-2xl sm:aspect-[4/5] md:rounded-[2rem]" />
+          <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-2xl border border-terra/50 sm:translate-x-3 sm:translate-y-3 md:rounded-[2rem]" />
+          <Photo media={section.images.portrait} sizes="(min-width: 768px) 22rem, 30vw" className="aspect-square w-full rounded-2xl sm:aspect-[4/5] md:rounded-[2rem]" />
         </motion.div>
 
         <div>
           <Kicker num={num} label={section.label} />
-          <Title text={section.title} className="text-[clamp(1.75rem,4.4vw,3.6rem)]" />
+          <Title text={section.title} className="text-[clamp(1.65rem,4.4vw,3.6rem)]" />
           {statement && (
             <In delay={0.3}>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-cream sm:mt-4 sm:text-lg md:mt-6 md:text-xl">{statement}</p>
+              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-cream sm:mt-4 sm:text-lg md:mt-6 md:text-xl">{statement}</p>
             </In>
           )}
           {greeting && (
             <In delay={0.4}>
-              <p className="mt-2.5 text-sm font-semibold text-terra-light sm:mt-4 sm:text-base md:mt-5">{greeting}</p>
+              <p className="mt-2 text-xs font-semibold text-terra-light sm:mt-4 sm:text-base md:mt-5">{greeting}</p>
             </In>
           )}
           {paragraphs.map((p, i) => (
             <In key={i} delay={0.45 + i * 0.08}>
-              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-sand sm:mt-3 sm:text-sm md:text-base">{p}</p>
+              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-sand sm:mt-3 sm:text-sm md:text-base">{p}</p>
             </In>
           ))}
 
           {site.stats.length > 0 && (
-            <In delay={0.6} className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-cream/10 bg-cream/10 sm:grid-cols-4 sm:rounded-2xl md:mt-8">
+            <In delay={0.6} className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-cream/10 bg-cream/10 sm:grid-cols-4 sm:rounded-2xl md:mt-8">
               {site.stats.map((s) => (
-                <div key={s.label} className="bg-forest px-3 py-2.5 sm:px-4 sm:py-4">
-                  <div className="font-display text-2xl text-terra-light md:text-3xl">
+                <div key={s.label} className="bg-forest px-3 py-2 sm:px-4 sm:py-4">
+                  <div className="font-display text-xl text-terra-light sm:text-2xl md:text-3xl">
                     <Counter to={s.value} suffix={s.suffix} run={active} />
                   </div>
                   <div className="mt-0.5 text-[11px] leading-snug text-sand sm:mt-1 sm:text-xs">{s.label}</div>
@@ -78,7 +78,7 @@ export default function About({ section, num, site }) {
           )}
 
           {resume && (
-            <In delay={0.7} className="mt-5 md:mt-8">
+            <In delay={0.7} className="mt-4 md:mt-8">
               <a href={resume.url} target="_blank" rel="noreferrer" className={btn.ghost}>
                 Résumé <span aria-hidden>↗</span>
               </a>
